@@ -2,61 +2,6 @@ import {byId, count, countries, element, link, options} from './common.js';
 import {t} from './language.js';
 import {loadSpecies, normalizeSpecies, photoPath, speciesHref} from './species-data.js';
 
-const cases = {
-  bumps: {
-    title: 'Raised bumps and lesions',
-    text: 'The Don Khai report describes raised bumps on the body of a fish caught on 21 April 2026.',
-    url: 'https://csite.thaipbs.or.th/newsdetail/54495',
-    credit: 'Original Thai PBS C-Site report and photographs',
-  },
-  redness: {
-    title: 'Redness near mouth and fins',
-    text: 'A May 2025 fisheries examination at Sob Kham described red bumps near the fins, tail, barbels and mouth.',
-    url: 'https://theactive.thaipbs.or.th/news/pollution-20250521-2',
-    credit: 'Thai PBS The Active examination report',
-  },
-  fin: {
-    title: 'Fin erosion and a hole',
-    text: 'On 24 November 2026, fisheries staff in Hat Kham described fin erosion and a hole on one side of a juvenile fish. The report leaves the fin unspecified.',
-    url: 'https://www.tnews.co.th/social/social-news/664416',
-    credit: 'Nong Khai field examination report',
-  },
-};
-
-function drawSchematic() {
-  const canvas = byId('observation-drawing');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const fish = new Path2D('M131 148 C166 122 236 102 317 103 C351 79 386 51 403 42 C411 67 423 95 444 103 C532 112 602 140 658 144 C704 129 724 106 751 94 C749 132 739 150 718 161 C744 175 757 195 761 226 C729 215 695 184 655 181 C621 184 591 188 566 191 C546 218 520 228 486 226 C497 210 503 198 504 193 C451 195 394 194 353 190 C318 220 302 227 260 228 C278 207 285 194 284 183 C215 181 175 174 141 167 C118 169 111 157 131 148 Z');
-  ctx.fillStyle = '#E2E8F0';
-  ctx.fill(fish);
-  ctx.strokeStyle = '#64748B';
-  ctx.lineWidth = 2.25;
-  ctx.stroke(fish);
-  for (const path of ['M151 159 C124 173 95 179 64 184','M149 163 C131 181 112 197 84 208','M200 137 C199 158 208 172 225 178','M256 153 C356 144 477 163 616 161']) {
-    ctx.stroke(new Path2D(path));
-  }
-  ctx.beginPath();
-  ctx.arc(173, 142, 5, 0, 2 * Math.PI);
-  ctx.fillStyle = '#526176';
-  ctx.fill();
-}
-
-drawSchematic();
-const signButtons = [...document.querySelectorAll('[data-sign]')];
-let selectedSign = 'bumps';
-function showSign(key) {
-  selectedSign = key;
-  const sign = cases[key];
-  byId('sign-title').textContent = t(sign.title);
-  byId('sign-text').textContent = t(sign.text);
-  byId('sign-source').href = sign.url;
-  byId('sign-source').textContent = t(sign.credit);
-  for (const button of signButtons) button.setAttribute('aria-pressed', String(button.dataset.sign === key));
-}
-for (const button of signButtons) button.addEventListener('click', () => showSign(button.dataset.sign));
-document.addEventListener('mekong-language', () => showSign(selectedSign));
-
 function speciesCard(row) {
   const item = element('article', null, 'species-entry');
   const path = photoPath(row.photo);

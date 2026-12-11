@@ -1,28 +1,6 @@
-.fish-feature { display: grid; grid-template-columns: 1.03fr 1fr; align-items: center; gap: clamp(1.25rem, 4vw, 4rem); padding-block: clamp(2rem, 6vw, 4.4rem) 3rem; }
-.fish-feature h1, .profile-hero h1 { font: 600 clamp(2.7rem, 5.8vw, 5.15rem)/1.01 Georgia, "Myanmar Sangam MN", Thonburi, serif; letter-spacing: -.058em; margin: 0 0 1.12rem; }
-.feature-lead { color: var(--ink); max-width: 60ch; font-size: clamp(1rem, 1.7vw, 1.16rem); }
-.case-identity { border-top: 1px solid var(--line); margin: 1.25rem 0; }
-.case-identity > div { padding: .54rem 0; border-bottom: 1px solid var(--line); }
-.case-identity dt { font-weight: 700; font-size: .86rem; }
-.case-identity dd { margin: .1rem 0 0; color: var(--muted); font-size: .9rem; }
-.feature-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.15rem; font-size: .91rem; font-weight: 620; }
-.feature-specimen, .observation-figure, .profile-image { margin: 0; min-width: 0; }
-.feature-specimen img { width: 100%; height: auto; display: block; padding-block: clamp(1.1rem, 5vw, 3.2rem); background: white; border-block: 1px solid var(--line); }
-.feature-specimen figcaption, .observation-figure figcaption, .profile-image figcaption { display: block; color: var(--muted); font-size: .82rem; margin: .6rem 0 0; max-width: 66ch; }
-.feature-specimen figcaption strong, .feature-specimen figcaption span { display: block; }
-.feature-specimen figcaption strong { color: var(--ink); font-size: .91rem; margin-bottom: .2rem; }
-.feature-evidence-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: clamp(1.5rem, 4vw, 3.4rem); align-items: start; }
-.feature-evidence .section-header { align-items: start; }
-.observation-image { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-#observation-drawing { width: 100%; height: auto; display: block; background: var(--pale); }
-.sign-point { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%,-50%); border: 2px solid white; box-shadow: 0 0 0 1px var(--red); background: var(--red); color: white; border-radius: 50%; font: 700 1rem Inter, system-ui, sans-serif; width: 34px; height: 34px; cursor: pointer; }
-.sign-point[aria-pressed=true] { color: var(--red); background: white; border-color: var(--red); }
-.sign-description { border-left: 2px solid var(--red); padding-left: .85rem; margin-top: .9rem; min-height: 7.6rem; }
-.sign-description p, .case-details p { margin: 0 0 .55rem; }
-.sign-description a, .case-details a { font-size: .87rem; }
-.case-details > div, .case-details > details { padding-block: .65rem; border-top: 1px solid var(--line); }
-.case-details summary { color: var(--dark-red); cursor: pointer; font-weight: 640; }
-.case-details details[open] p { margin-top: .45rem; }
+.profile-image { margin: 0; min-width: 0; }
+.profile-image figcaption { color: var(--muted); font-size: .82rem; margin: .6rem 0 0; max-width: 66ch; }
+.profile-hero h1 { font: 600 clamp(2.7rem, 5.8vw, 5.15rem)/1.01 Georgia, "Myanmar Sangam MN", Thonburi, serif; letter-spacing: -.058em; margin: 0 0 1.12rem; }
 .species-filters { grid-template-columns: minmax(0,1.8fr) minmax(0,1fr); border: 1px solid var(--line); border-radius: 7px; max-width: 58rem; }
 .catalog-tally { color: var(--muted); font-size: .88rem; margin: 1rem 0 .45rem; min-height: 1.6rem; }
 .species-list { border-top: 1px solid var(--line); }
@@ -55,8 +33,7 @@
 .data-field dt { color: var(--muted); font-size: .83rem; font-weight: 675; }
 .data-field dd { margin: 0; }
 @media (max-width: 765px) {
-  .fish-feature, .feature-evidence-grid, .profile-hero, .profile-body { grid-template-columns: minmax(0,1fr); }
-  .fish-feature { padding-bottom: 1.85rem; }
+  .profile-hero, .profile-body { grid-template-columns: minmax(0,1fr); }
   .species-entry { grid-template-columns: 100px minmax(0,1fr); gap: .65rem .9rem; }
   .species-entry.without-photo { grid-template-columns: minmax(0,1fr); gap: .45rem; }
   .species-entry a { grid-column: 2; justify-self: start; }
@@ -66,5 +43,4 @@
 @media (max-width: 425px) {
   .species-filters { grid-template-columns: 1fr; }
   .observation-figure figcaption { font-size: .78rem; }
-  .sign-point { width: 27px; height: 27px; font-size: .84rem; }
 }

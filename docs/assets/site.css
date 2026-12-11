@@ -1,3 +1,9 @@
+@font-face { font-family: "Noto Sans Myanmar"; src: url("vendor/noto-sans-myanmar-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; unicode-range: U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+116D0-116FF; }
+@font-face { font-family: "Noto Sans Myanmar"; src: url("vendor/noto-sans-myanmar-600.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; unicode-range: U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+116D0-116FF; }
+@font-face { font-family: "Noto Sans Myanmar"; src: url("vendor/noto-sans-myanmar-700.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; unicode-range: U+1000-109F,U+A9E0-A9FF,U+AA60-AA7F,U+116D0-116FF; }
+@font-face { font-family: "Noto Sans Thai"; src: url("vendor/noto-sans-thai-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Noto Sans Thai"; src: url("vendor/noto-sans-thai-600.woff2") format("woff2"); font-style: normal; font-weight: 600; font-display: swap; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Noto Sans Thai"; src: url("vendor/noto-sans-thai-700.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; unicode-range: U+0E00-0E7F; }
 @font-face { font-family: Inter; src: url("vendor/inter-latin.woff2") format("woff2"); font-style: normal; font-weight: 100 900; font-display: swap; }
 :root {
   color-scheme: light;
@@ -9,7 +15,7 @@
   --paper: #fff;
   --pale: #F8FAFC;
   --pink: #FEF2F2;
-  font-family: Inter, "Myanmar Sangam MN", Thonburi, system-ui, sans-serif;
+  font-family: Inter, "Noto Sans Myanmar", "Noto Sans Thai", "Myanmar Sangam MN", Thonburi, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
   color: var(--ink);
   background: var(--paper);
 }
@@ -228,3 +234,10 @@ html[lang=th] h1, html[lang=th] h2 { letter-spacing: -.025em; line-height: 1.22;
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
 }
+
+html[lang=my] { line-height: 1.85; }
+html[lang=th] { line-height: 1.7; }
+html[lang=zh-Hans] { line-height: 1.65; }
+.language button[lang=my] { font-family: Inter, "Noto Sans Myanmar", sans-serif; }
+.language button[lang=th] { font-family: "Noto Sans Thai", sans-serif; }
+.language button[lang=zh-Hans] { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; }

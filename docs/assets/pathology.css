@@ -1,0 +1,77 @@
+.pathology-intro { padding-block: clamp(2.1rem, 5vw, 4rem) clamp(1.9rem, 4vw, 3.2rem); }
+.pathology-intro h1 { font: 600 clamp(2.4rem, 5vw, 4.55rem)/1.08 Georgia, serif; letter-spacing: -.045em; margin: .38rem 0 .85rem; }
+.pathology-intro > p:not(.eyebrow) { margin: 0; max-width: 65ch; font-size: clamp(1rem, 1.8vw, 1.17rem); color: var(--muted); }
+.path-intro-links, .path-case-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .9rem; font-weight: 650; }
+.path-intro-links { margin-top: 1rem; }
+.pathology h2, .pathology h3 { margin-block: 0 .5rem; }
+.path-section-heading { margin-bottom: 1rem; }
+.path-section-heading h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); line-height: 1.24; letter-spacing: -.035em; }
+.path-section-heading p { color: var(--muted); margin-block: 0; }
+.path-section { margin-top: clamp(2.25rem, 5vw, 4rem); }
+.path-anatomy { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); gap: 1rem; align-items: stretch; }
+.path-plate, .path-case, .path-photo-card, .path-record { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: white; }
+.path-plate { display: grid; align-content: center; }
+.path-stage { position: relative; isolation: isolate; }
+.path-stage img { width: 100%; height: auto; display: block; }
+.path-highlight { position: absolute; inset: 0; pointer-events: none; mask: url("bagarius-anatomy.webp") center / 100% 100% no-repeat; }
+.path-region { position: absolute; pointer-events: none; border-radius: 50%; border: 1px solid #b91c1c95; background: #b91c1c22; left: var(--zone-x, 33%); top: var(--zone-y, 31%); width: var(--zone-w, 27%); height: var(--zone-h, 36%); transition: left 180ms ease, top 180ms ease, width 180ms ease, height 180ms ease; }
+.path-point { position: absolute; display: grid; place-items: center; inset: var(--y) auto auto var(--x); width: 44px; height: 44px; padding: 0; transform: translate(-50%, -50%); border: 0; background: transparent; color: white; cursor: pointer; isolation: isolate; font: 700 .82rem/1 Inter, sans-serif; }
+.path-point::before { content: ""; position: absolute; z-index: -1; width: 29px; height: 29px; background: var(--dark-red); border: 2px solid white; border-radius: 50%; box-shadow: 0 1px 4px #11182740; transition: background 140ms ease, transform 140ms ease; }
+.path-point:hover::before, .path-point:focus-visible::before { transform: scale(1.1); }
+.path-point[aria-pressed=true] { color: var(--dark-red); }
+.path-point[aria-pressed=true]::before { background: white; border-color: var(--red); box-shadow: 0 0 0 3px #b91c1c26; }
+.path-plate-caption { padding: .7rem clamp(.8rem, 2vw, 1.2rem); border-top: 1px solid var(--line); font-size: .79rem; line-height: 1.6; color: var(--muted); }
+.path-case { border-top: 3px solid var(--red); padding: clamp(1rem, 2.5vw, 1.5rem); background: var(--pale); }
+.path-evidence-label { margin: 0 0 .55rem; color: var(--dark-red); font-size: .75rem; font-weight: 700; }
+.path-case h3, .path-photo-card h3, .path-record h3 { font-size: clamp(1.12rem, 1.8vw, 1.34rem); line-height: 1.35; }
+.path-case dl { margin: .7rem 0; }
+.path-case dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: .65rem; padding-block: .33rem; border-top: 1px solid var(--line); font-size: .82rem; }
+.path-case dt { font-weight: 650; color: var(--muted); }
+.path-case dd { margin: 0; }
+.path-case p:not(.path-evidence-label), .path-photo-card p, .path-record p { margin: .35rem 0 .65rem; }
+.path-case .path-case-links { row-gap: .15rem; }
+.path-small, .path-record-meta { color: var(--muted); font-size: .81rem; }
+.path-photo-grid, .path-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.path-photo-card figcaption, .path-photo-source, .path-record { padding: clamp(.95rem, 2.5vw, 1.4rem); }
+.path-photo-image { display: grid; align-items: center; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
+.path-photo-image img { width: 100%; height: auto; display: block; }
+.path-photo-source { background: var(--pale); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.path-photo-source .eyebrow { margin-top: 0; }
+.path-photo-source > a { display: inline-block; margin: .18rem 0; font-weight: 650; }
+.path-water { grid-column: 1 / -1; }
+.path-record details { border-top: 1px solid var(--line); margin-top: .75rem; padding-top: .66rem; }
+.path-record summary { color: var(--dark-red); cursor: pointer; font-weight: 650; font-size: .9rem; }
+.path-record details ul { padding-inline-start: 1.35rem; font-size: .91rem; }
+.path-record details li { margin-block: .5rem; }
+.path-record time, .path-result { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.path-record-meta { font-weight: 600; }
+.path-chart-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-block: .9rem .25rem; }
+.path-chart-head h4 { font-size: 1rem; margin: 0; }
+.path-chart-body { position: relative; margin: .8rem .75rem 2.45rem 3.15rem; height: clamp(140px, 25vw, 210px); border: solid var(--line); border-width: 0 0 1px 1px; }
+.path-grid { position: absolute; pointer-events: none; left: 0; right: 0; top: var(--y); border-top: 1px solid var(--line); }
+.path-grid span { position: absolute; right: calc(100% + .45rem); top: 0; transform: translateY(-50%); color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.path-tick { position: absolute; left: var(--x); top: calc(100% + .28rem); transform: translateX(-50%); color: var(--muted); font-size: .71rem; white-space: nowrap; }
+.path-mark { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 18px; height: 20px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.path-mark span, .path-legend .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #49647e; }
+.path-mark[data-censored] span, .path-legend .triangle { width: 0; height: 0; display: inline-block; background: transparent; border: solid transparent; border-width: 8px 5px 0; border-top-color: #a72121; border-radius: 0; }
+.path-mark:hover, .path-mark:focus-visible { z-index: 1; outline: 2px solid var(--dark-red); }
+.path-legend { display: flex; flex-wrap: wrap; gap: .15rem 1rem; font-size: .81rem; color: var(--muted); }
+.path-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.path-chart-readout { min-height: 1.85em; font-size: .85rem; color: var(--ink); }
+.path-record .table-scroll { overflow-x: auto; }
+.path-record #path-water-rows table { width: 100%; }
+html:is([lang=my], [lang=th], [lang=zh-Hans]) .pathology-intro h1 { font-family: inherit; line-height: 1.45; letter-spacing: 0; }
+html:is([lang=my], [lang=th], [lang=zh-Hans]) .path-section-heading h2 { line-height: 1.5; letter-spacing: 0; }
+@media (max-width: 760px) {
+  .path-anatomy, .path-photo-grid, .path-evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .path-water { grid-column: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .path-section { animation: path-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 24%; }
+    @keyframes path-enter { from { opacity: .72; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .path-point::before, .path-region { transition: none; }
+}

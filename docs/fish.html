@@ -7,51 +7,127 @@
   <title>Fish | Mekong River Research</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/species.css">
+  <link rel="stylesheet" href="assets/pathology.css">
   <script type="module" src="assets/fish-page.js"></script>
+  <script type="module" src="assets/pathology.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="fish.html" aria-current="page">Fish</a><a href="map.html">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="fish.html" aria-current="page">Fish</a><a href="map.html">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main">
-    <section class="container fish-feature" aria-labelledby="fish-feature-title">
-      <div class="feature-intro">
-        <p class="eyebrow">Fish health case review</p>
-        <h1 id="fish-feature-title">Mekong “Zombie Fish”</h1>
-        <p class="feature-lead" data-i18n="featured-case-summary">Fishers and fisheries staff in Thailand reported raised bumps, sores and damaged fins on fish known locally as Pla Khae (ปลาแค้).</p>
-        <dl class="case-identity">
-          <div><dt data-i18n="Identification">Identification</dt><dd data-i18n="featured-case-identification">Bagarius is a candidate genus. The species in recent case reports remains unresolved.</dd></div>
-          <div><dt data-i18n="Observation locations">Observation locations</dt><dd>Don Khai, Loei · Hat Kham, Nong Khai · Sob Kham, Chiang Rai</dd></div>
-        </dl>
-        <div class="feature-actions"><a class="button primary" href="#species-catalog">Browse fish species</a><a href="fish-documentary.html">Read the case review</a></div>
-      </div>
-      <figure class="feature-specimen">
-        <img src="assets/bagarius-vegrandis-reference.webp" alt="Identified reference specimen of Bagarius vegrandis, shown from the side" width="1089" height="329" fetchpriority="high">
-        <figcaption><strong>Reference specimen · <i>Bagarius vegrandis</i></strong><span>Reference photograph from a published survey of Mekong tributaries in Vietnam.</span> <a href="https://doi.org/10.32508/stdjns.v6i2.1121">Huy, Pham &amp; Tran, figure 2 (35)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
-      </figure>
+    <section class="container pathology-intro" aria-labelledby="fish-feature-title">
+      <p class="eyebrow" data-i18n="path-intro-kicker">Fish health case review</p>
+      <h1 id="fish-feature-title" data-i18n="path-intro-title">Mekong “Zombie Fish”</h1>
+      <p data-i18n="path-intro-lead">Thai case reports describe raised nodules and damaged fins on fish known locally as Pla Khae (ปลาแค้). The exact species remains unresolved.</p>
+      <div class="path-intro-links"><a href="#species-catalog" data-i18n="Browse fish species">Browse fish species</a><a href="fish-documentary.html" data-i18n="Read the case review">Read the case review</a></div>
     </section>
 
-    <section class="container feature-evidence research-section reveal" aria-labelledby="visible-title">
-      <div class="section-header"><div><h2 id="visible-title">What the case records document</h2><p>Select a region of the schematic to inspect the reported signs and the corresponding source.</p></div><a href="map.html?location=Hat%20Kham">Open observation locations</a></div>
-      <div class="feature-evidence-grid">
-        <figure class="observation-figure">
-          <div class="observation-image">
-            <canvas id="observation-drawing" width="840" height="300" role="img" aria-label="Simplified fish outline with three selectable anatomical regions"></canvas>
-            <button class="sign-point" style="--x:51%;--y:39%" data-sign="bumps" aria-controls="sign-description" aria-pressed="true" aria-label="Raised bumps">1</button>
-            <button class="sign-point" style="--x:21%;--y:55%" data-sign="redness" aria-controls="sign-description" aria-pressed="false" aria-label="Redness">2</button>
-            <button class="sign-point" style="--x:68%;--y:67%" data-sign="fin" aria-controls="sign-description" aria-pressed="false" aria-label="Fin damage">3</button>
+    <section class="container pathology" id="pathology" aria-labelledby="visible-title">
+      <div class="path-section-heading">
+        <h2 id="visible-title" data-i18n="path-plate-title">Anatomy of the reported signs</h2>
+        <p data-i18n="path-plate-lead">Select a marked region to read the observation and open its original report.</p>
+      </div>
+      <div class="path-anatomy">
+        <figure class="path-plate">
+          <div class="path-stage">
+            <img src="assets/bagarius-anatomy.webp" width="1920" height="625" alt="Lateral scientific illustration of a Bagarius catfish with barbels, a flattened head, a high dorsal fin and a forked tail." data-alt="path-plate-alt" fetchpriority="high">
+            <span class="path-highlight" aria-hidden="true"><span class="path-region" id="path-region"></span></span>
+            <button class="path-point" type="button" style="--x:12%;--y:64%" data-sign="head" aria-controls="sign-description" aria-pressed="false" aria-label="Mouth and barbels">1</button>
+            <button class="path-point" type="button" style="--x:46%;--y:53%" data-sign="body" aria-controls="sign-description" aria-pressed="true" aria-label="Body and skin">2</button>
+            <button class="path-point" type="button" style="--x:59%;--y:75%" data-sign="fin" aria-controls="sign-description" aria-pressed="false" aria-label="Fins">3</button>
+            <button class="path-point" type="button" style="--x:80%;--y:58%" data-sign="tail" aria-controls="sign-description" aria-pressed="false" aria-label="Tail">4</button>
           </div>
-          <figcaption>Illustrated regions combine descriptions from separate case reports. Original photographs are available from the publishers.</figcaption>
-          <div class="sign-description" id="sign-description" aria-live="polite">
-            <h3 id="sign-title">Raised bumps and lesions</h3>
-            <p id="sign-text">The Don Khai report describes raised bumps on the body of a fish caught on 21 April 2026.</p>
-            <a id="sign-source" href="https://csite.thaipbs.or.th/newsdetail/54495">Original Thai PBS C-Site report and photographs</a>
-          </div>
+          <figcaption class="path-plate-caption"><span data-i18n="path-plate-caption">Lateral illustration based on a published reference specimen. Markers indicate regions described in separate reports.</span> <a href="https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121">Huy et al. (2022)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
         </figure>
-        <div class="case-details">
-          <div><h3>Reported laboratory findings</h3><p>Reports from Chiang Rai describe digenean flukes in bumps and inflammation in examined material. Later reporting on a Loei specimen also describes flukes. These findings apply to the examined samples. <a href="https://www.thaipbsworld.com/environment/mekong-river-fish-deformations-caused-by-parasite,-not-toxins">Thai PBS World</a> · <a href="https://en.thairath.co.th/news/local/2928555">Loei follow-up</a>.</p></div>
-          <div><h3>Water-quality context</h3><p>In its 9–12 November 2026 round, Office 9 reported surface-water arsenic at or below 0.010 mg/L at all 12 stations in four Thai provinces, including Loei and Nong Khai. These observations and monitoring samples have no specimen-level link. <a href="https://epo09.pcd.go.th/th/news/detail/194560">Office 9 report</a> · <a href="./#water-quality">Water-quality charts</a>.</p></div>
-          <details><summary>Possible explanations and evidence gaps</summary><p>Parasites, infection, physical injury and contaminant exposure are among the possibilities discussed in the literature and reports. Paired fish, pathology and chemistry data would be needed to establish causes or prevalence. The supplied photograph remains in local review because its publication rights are unresolved. <a href="fish-documentary.html#explanations">Research references and case limitations</a>.</p></details>
+        <div class="path-case" id="sign-description" aria-live="polite" aria-atomic="true">
+          <p class="path-evidence-label" id="sign-status">Reported sighting or event</p>
+          <h3 id="sign-title">Raised bumps on the body</h3>
+          <dl>
+            <div><dt id="sign-date-label">Catch date</dt><dd><time id="sign-date" datetime="2026-04-21">21 Apr 2026</time></dd></div>
+            <div><dt data-i18n="Location">Location</dt><dd id="sign-location">Don Khai, Chiang Khan, Loei, Thailand</dd></div>
+          </dl>
+          <p id="sign-text">A fisher caught a Pla Khae with raised bumps across its body.</p>
+          <div class="path-case-links"><a id="sign-source" href="https://www.khaosodenglish.com/news/2026/04/22/abnormal-fish-found-in-mekong-near-loei-sent-for-tests/amp/">Khaosod English</a><a id="sign-photo" href="https://csite.thaipbs.or.th/newsdetail/54495" data-i18n="path-view-photos">View original photos</a></div>
+          <p class="path-small" id="sign-credit">Photos by ชาญณรงค์ วงษ์ลา (Channarong Wongla), Thai PBS C-Site.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="container pathology path-section" aria-labelledby="photo-title">
+      <div class="path-section-heading"><h2 id="photo-title" data-i18n="path-photo-title">Reference and case photographs</h2></div>
+      <div class="path-photo-grid">
+        <figure class="path-photo-card">
+          <div class="path-photo-image"><img src="assets/bagarius-vegrandis-reference.webp" alt="Lateral photograph of the reference Bagarius vegrandis specimen in figure 2, panel 35" data-alt="path-photo-alt" width="1089" height="329" loading="lazy" decoding="async"></div>
+          <figcaption><h3><span data-i18n="path-normal">Normal-form reference</span> · <i>Bagarius vegrandis</i></h3><p data-i18n="path-normal-scope">Cropped reference photograph from a Mekong tributary survey in Vietnam. The case fish are identified by their local name.</p><p class="path-small"><a href="https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121">Hoang Duc Huy, Hung Manh Pham &amp; Ngan Trong Tran (2022), Fig. 2 (35)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></figcaption>
+        </figure>
+        <article class="path-photo-card path-photo-source">
+          <p class="eyebrow" data-i18n="path-external-photos">Original case photographs</p>
+          <h3 data-i18n="path-abnormal">Abnormal Pla Khae at Don Khai</h3>
+          <p data-i18n="path-abnormal-copy">Thai PBS C-Site published photographs showing raised bumps on the fish from Don Khai, Loei.</p>
+          <p class="path-small"><span data-i18n="path-photo-by">Photographs by</span> <span lang="th">ชาญณรงค์ วงษ์ลา</span> (Channarong Wongla)</p>
+          <a href="https://csite.thaipbs.or.th/newsdetail/54495" data-i18n="path-photo-open">Open Thai PBS C-Site photographs</a>
+          <p class="path-small" data-i18n="path-photo-rights">Permission to republish the case photographs and the submitted project image remains unverified.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="container pathology path-section" id="scientific-evidence" aria-labelledby="path-evidence-title">
+      <div class="path-section-heading">
+        <h2 id="path-evidence-title" data-i18n="path-evidence">Scientific evidence</h2>
+        <p data-i18n="path-evidence-lead">The findings below apply to the individual fish or monitoring station identified in each record.</p>
+      </div>
+      <div class="path-evidence-grid">
+        <article class="path-record">
+          <h3 data-i18n="path-observations">Physical observations</h3>
+          <p data-i18n="path-observations-copy">Reports from Loei and Chiang Rai describe raised bumps. Fisheries staff at Hat Kham described fin erosion and a hole on one side of a juvenile fish.</p>
+          <details><summary data-i18n="path-observations-more">Observation dates and sources</summary>
+            <ul>
+              <li><time datetime="2025-05-20">2025-05-20</time> · <span data-i18n="path-obs-sob">Sob Kham, Chiang Rai. Fisheries briefing described red nodules at the fins, tail, barbels and mouth.</span> <a href="https://theactive.thaipbs.or.th/news/pollution-20250521-2">Thai PBS The Active</a></li>
+              <li><time datetime="2026-04-21">2026-04-21</time> · <span data-i18n="path-obs-don">Don Khai, Loei. Catch with raised body bumps.</span> <a href="https://www.khaosodenglish.com/news/2026/04/22/abnormal-fish-found-in-mekong-near-loei-sent-for-tests/amp/">Khaosod English</a></li>
+              <li><time datetime="2026-11-24">2026-11-24</time> · <span data-i18n="path-obs-hat">Hat Kham, Nong Khai. External inspection reported fin erosion and a hole. The specific fin remains unknown.</span> <a href="https://www.tnews.co.th/social/social-news/664416">Tnews</a></li>
+            </ul>
+          </details>
+        </article>
+        <article class="path-record">
+          <h3 data-i18n="path-laboratory">Laboratory findings</h3>
+          <p class="path-record-meta"><time datetime="2025-05-20">2025-05-20</time> · <span data-i18n="path-lab-meta">Sob Kham fisheries briefing · One fish, 20 cm, 85 g</span></p>
+          <p><i>Digenea</i> <span data-i18n="path-lab-digenea">were reported in the red nodules, and</span> <i>Aeromonas hydrophila</i> <span data-i18n="path-lab-bacteria">was reported at some sites on the same fish.</span></p>
+          <details><summary data-i18n="path-lab-more">Specimen details and other reports</summary>
+            <p data-i18n="path-lab-extra">The Chiang Rai Inland Aquaculture Research and Development Center also reported changes in the liver, kidneys, spleen and gills. The published account gives the briefing date. The capture and examination dates are unavailable.</p>
+            <p><a href="https://theactive.thaipbs.or.th/news/pollution-20250521-2">Thai PBS The Active</a></p>
+            <p data-i18n="path-lab-loei">A follow-up report cites Digenea in submitted material from the Loei fish. The Hat Kham article reports plans for metals testing. Results tied to that juvenile remain unavailable.</p>
+            <p><a href="https://en.thairath.co.th/news/local/2928555">Thairath</a> · <a href="https://www.tnews.co.th/social/social-news/664416">Tnews</a></p>
+          </details>
+        </article>
+        <article class="path-record path-water" aria-labelledby="path-water-title">
+          <h3 id="path-water-title" data-i18n="path-water">Water-quality measurements</h3>
+          <p data-i18n="path-water-copy">Surface-water arsenic at station NK02, Wiang, Chiang Saen, Thailand. The monitoring samples have no specimen-level link to the fish cases.</p>
+          <div id="path-water-chart">
+            <p class="path-small" id="path-water-loading" data-i18n="path-loading">Loading station records…</p>
+          </div>
+          <p class="path-small"><a href="https://zenodo.org/records/23330747">Office 1 / Zenodo</a> · <a href="data/pathology-water.csv" download data-i18n="Download CSV">Download CSV</a></p>
+          <details><summary data-i18n="path-water-more">Sampling windows and source rows</summary><div class="table-scroll" id="path-water-rows"></div></details>
+          <details><summary data-i18n="path-office-nine-title">November 2026 monitoring summary</summary>
+            <p data-i18n="path-office-nine">For 9–12 November 2026, Office 9 reported surface-water arsenic at or below 0.010 mg/L at all 12 stations across Loei, Nong Khai, Bueng Kan and Nakhon Phanom.</p>
+            <p><a href="https://epo09.pcd.go.th/th/news/detail/194560" data-i18n="path-office-nine-link">Office 9 monitoring report</a></p>
+          </details>
+        </article>
+        <article class="path-record">
+          <h3 data-i18n="path-factors">Possible contributing factors</h3>
+          <p data-i18n="path-factors-copy">Parasites and bacteria were reported in an examined fish. Injury and contaminant exposure remain hypotheses for investigation.</p>
+          <details><summary data-i18n="path-factors-more">Evidence needed to evaluate exposure</summary>
+            <p data-i18n="path-factors-extra">Comparing environmental exposure with fish health requires linked fish tissue and environmental samples, consistent pathology methods and comparison fish. Visible signs alone give limited information about cause.</p>
+            <p><a href="https://doi.org/10.1017/S0031182022001172" data-i18n="path-factors-link">Review of parasites and contaminants</a></p>
+          </details>
+        </article>
+        <article class="path-record">
+          <h3 data-i18n="path-status">Current research status</h3>
+          <p data-i18n="path-status-copy">Species identification, the prevalence of visible abnormalities and any relationship with contaminants remain unresolved.</p>
+          <details><summary data-i18n="path-status-more">Unresolved specimen evidence</summary>
+            <p data-i18n="path-status-extra">The case sources lack voucher specimens or genetic identifications, survey denominators and paired environmental chemistry. Published lab summaries concern individual fish.</p>
+            <p><a href="fish-documentary.html#explanations" data-i18n="path-research-link">Case review and scientific references</a></p>
+          </details>
+        </article>
       </div>
     </section>
 
