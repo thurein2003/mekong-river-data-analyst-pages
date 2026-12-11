@@ -1,0 +1,99 @@
+{
+  "version": "1.0.0",
+  "published_date": "2026-12-11",
+  "monitoring_version": "1.2.0",
+  "source_license": "Per-record and per-layer terms apply",
+  "features": 2089,
+  "positioned": 2061,
+  "photo_files": 5,
+  "route_links": 218,
+  "river_reaches": 2184,
+  "chart_locations": 41,
+  "chart_records": 2881,
+  "categories": {
+    "agriculture": 445,
+    "dam": 405,
+    "fish": 14,
+    "incident": 2,
+    "industry": 21,
+    "infrastructure": 3,
+    "mine": 816,
+    "protected": 4,
+    "reservoir": 332,
+    "specimen": 4,
+    "station": 43
+  },
+  "countries": {
+    "CN": {
+      "agriculture": 106,
+      "dam": 52,
+      "fish": 1,
+      "incident": 1,
+      "industry": 6,
+      "infrastructure": 1,
+      "mine": 1,
+      "reservoir": 45,
+      "station": 8
+    },
+    "KH": {
+      "agriculture": 73,
+      "dam": 18,
+      "fish": 2,
+      "industry": 7,
+      "mine": 17,
+      "protected": 1,
+      "reservoir": 16
+    },
+    "LA": {
+      "agriculture": 99,
+      "dam": 40,
+      "fish": 3,
+      "industry": 2,
+      "infrastructure": 2,
+      "mine": 457,
+      "protected": 1,
+      "reservoir": 31,
+      "specimen": 2,
+      "station": 6
+    },
+    "MM": {
+      "agriculture": 24,
+      "dam": 3,
+      "fish": 1,
+      "mine": 341
+    },
+    "TH": {
+      "agriculture": 106,
+      "dam": 177,
+      "fish": 4,
+      "incident": 1,
+      "industry": 6,
+      "infrastructure": 1,
+      "protected": 1,
+      "reservoir": 137,
+      "specimen": 2,
+      "station": 29
+    },
+    "VN": {
+      "agriculture": 37,
+      "dam": 115,
+      "fish": 3,
+      "protected": 1,
+      "reservoir": 103
+    }
+  },
+  "files": {
+    "atlas-features.geojson": {
+      "sha256": "3cb21bfc285d5f4355ab70e5fb938faf7bc4a77b9185078f386a246ba11cc12c"
+    },
+    "atlas-records.csv": {
+      "sha256": "bfdb07cb82738e42cc3193680024803e7c5d3aa750c0862b07ce24dae67e16ed"
+    },
+    "atlas-series.json": {
+      "sha256": "d92e27ef6859442d38723856659c10aaf24880181e075de2393253a799ae4383"
+    },
+    "atlas-network.geojson": {
+      "sha256": "7649a07b6addf7dbe2fbca5b4efdcd4a6dcc181258c4294f6a879f568f6bd16e"
+    }
+  }
+}

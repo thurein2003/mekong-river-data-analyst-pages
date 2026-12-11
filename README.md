@@ -36,6 +36,12 @@ The [documentary catalog](https://thurein2003.github.io/mekong-river-data-analys
 - Submitted photo provenance and publication rights are unresolved. The original and its interactive review are retained in the local research workspace. Public case photographs are linked to the publishers.
 
 
+## Environmental Atlas
+
+Open the [Mekong–Lancang Environmental Atlas v1.0.0](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html). Its layer menu starts with the public monitoring stations and fish observations. Additional layers include dams, reservoirs, mines, wastewater and industrial facilities, incidents, habitats, infrastructure, and land cover. The coverage page exposes the geographic inventory and data limits. [Coverage and downloads](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [Release documentation and refresh commands](ATLAS_RELEASE.md)
+
+The atlas preserves the public monitoring v1.2.0 and species v1.0.0 releases. Refresh the atlas indexes after changing the monitoring release. Confirm the updated GIS source catalog, checksums and mapped record counts before publishing.
+
 ## GIS, scientific charts and language controls
 
 Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) or [research charts](https://thurein2003.github.io/mekong-river-data-analyst-pages/research.html). The site runs on GitHub Pages without a build or API key. The language selector remembers English, Burmese, Thai or Simplified Chinese locally. Translations cover navigation, dashboard controls and the Fish page pathology section. Publisher data, source citations and the English documentary body retain their original wording.

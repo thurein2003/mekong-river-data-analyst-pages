@@ -1,54 +1,46 @@
 import {loadSpecies} from './species-data.js';
 import {addSpeciesEvidence, readRegions} from './species-map.js';
-import {byId, countries, count, element, fetchFile, label, link, releaseInfo} from './common.js';
+import {atlasKinds as kinds, markerIcon, symbol, locationName} from './atlas-visual.js';
+import {showAtlasDetails} from './atlas-detail.js';
+import {riverNetwork} from './atlas-network.js';
+import {byId, countries, count, element, fetchFile, link, options, releaseInfo} from './common.js';
 import {t} from './language.js';
 
-const kinds = {station: 'Monitoring stations', fish: 'Documented fish observations', specimen: 'Specimen locations'};
 const geographical = {country: 'Countries', province: 'Provinces and states', basin: 'Mekong basin boundary', river: 'Mekong and tributaries', direction: 'Upstream and downstream'};
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const focusRank = {TH: 0, MM: 1, CN: 2, LA: 3, KH: 4, VN: 5};
 const normalize = value => value.normalize('NFKC').toLocaleLowerCase();
 const positioned = row => Number.isFinite(row.lat) && Number.isFinite(row.lon);
 const displayCountry = code => t(countries[code] || code || '');
-const mapDate = row => row.date || [row.startDate, row.endDate].filter(Boolean).join(' – ');
 const workspace = byId('map-workspace');
 const details = byId('map-detail');
 const featureRows = [];
 let lastTarget;
 
-function field(list, title, value) {
-  if (!value) return;
-  const entry = element('dd');
-  entry.append(value);
-  list.append(element('dt', t(title)), entry);
+function atlasRow(feature) {
+  const p = feature.properties;
+  const [lon, lat] = feature.geometry?.type === 'Point' ? feature.geometry.coordinates : [null, null];
+  return {
+    id: p.id, kind: p.category, name: p.name, nameAsReported: p.local_name,
+    country: p.country, countries: (p.country_codes || p.country).split('|').filter(Boolean),
+    province: p.province, river: p.river, date: p.reported_date, evidence: p.evidence_status,
+    summary: p.description, sourceUrl: p.source_url, sourceLocator: p.source_locator,
+    coordinateScope: p.coordinate_accuracy, lat, lon, feature, properties: p,
+  };
 }
 
-function showDetails(row) {
-  details.hidden = false;
-  byId('map-detail-title').textContent = row.name;
-  const list = element('dl');
-  field(list, 'Country', displayCountry(row.country));
-  field(list, 'River or catchment', row.river);
-  if (row.kind in kinds) {
-    field(list, 'Sampling or observation date', mapDate(row) || t('Date unavailable'));
-    field(list, 'Evidence status', t(row.evidence));
-    field(list, row.kind === 'station' ? 'Example station record' : 'Reported result', row.summary);
-    if (row.recordCount > 1) field(list, 'Records', count(row.recordCount));
-  }
-  field(list, 'Location precision', row.coordinateScope || row.context || t('Coordinates unavailable'));
-  const source = element('div');
-  source.append(link(row.sourceUrl, t('Original source')));
-  if (row.sourceLocator) source.append(element('span', row.sourceLocator, 'subline'));
-  field(list, 'Original source', source);
-  if (row.locationSourceUrl && row.locationSourceUrl !== row.sourceUrl) {
-    field(list, 'Location reference', link(row.locationSourceUrl, t('Location reference')));
-  }
-  byId('map-detail-content').replaceChildren(list);
+function riverKey(value = '') {
+  const key = normalize(value.trim().replace(/\s*\((?:Thailand|Myanmar|China|Laos|Cambodia|Viet ?Nam)\)$/i, '').replace(/ river$/i, ''));
+  if (['mekong', 'mekong main stem', 'lancang', 'lacang', 'lancang jiang', 'lancang (mekong)', 'mekong / lancang', 'lancang / mekong'].includes(key)) return 'mekong';
+  if (['kok', 'mae kok', 'nam kok'].includes(key)) return 'kok';
+  if (['sai', 'sai-ruak', 'sai / ruak', 'ruak'].includes(key)) return 'sai–ruak';
+  return key;
 }
 
-function icon(kind) {
-  return L.divIcon({className: 'record-map-icon', html: `<span class="map-dot ${kind}" aria-hidden="true"></span>`, iconSize: [18, 18], iconAnchor: [9, 9]});
-}
+const areaStyles = {
+  reservoir: {color: '#28669b', fillColor: '#478ec7', weight: 1.2, fillOpacity: .53},
+  protected: {color: '#267146', fillColor: '#67a778', weight: 1.2, fillOpacity: .27},
+};
 
 function geometryStyle({properties: feature}) {
   if (feature.layer === 'river') {
@@ -60,33 +52,47 @@ function geometryStyle({properties: feature}) {
 }
 
 async function start() {
-  const [release, {records, version}, geometry] = await Promise.all([
+  const atlas = fetchFile('data/atlas-features.geojson').then(response => response.json()).catch(error => {
+    console.error(error);
+    return {features: [], photos: {}, routes: {}, unavailable: true};
+  });
+  const [release, {records: verified, version}, geometry, extended] = await Promise.all([
     releaseInfo(),
     fetchFile('data/map-records.json').then(response => response.json()),
-    fetchFile('data/map-boundaries.json').then(response => response.json()),
+    fetchFile('data/map-boundaries.json').then(response => response.json()), atlas,
   ]);
+  const existing = new Set(verified.map(row => row.id));
+  const records = [...verified, ...extended.features.filter(feature => !existing.has(feature.properties.id)).map(atlasRow)];
+  const photos = extended.photos || {};
+  const routes = extended.routes || {};
+  byId('atlas-release').textContent = extended.unavailable ? t('atlas-limited') : `Atlas v${extended.atlas_version} · ${t('Dataset')} v${version}`;
   if (version !== release.version) throw new Error('Map index version mismatch');
-  const map = L.map('basin-map', {scrollWheelZoom: false, minZoom: 3, maxZoom: 18, zoomSnap: .25, zoomAnimation: !reduced.matches});
+  const map = L.map('basin-map', {scrollWheelZoom: false, minZoom: 3, maxZoom: 18, zoomSnap: .25, preferCanvas: true, zoomAnimation: !reduced.matches});
   const basinBounds = L.latLngBounds([[9.1, 94.5], [33.8, 110.6]]);
   const reset = () => map.fitBounds(basinBounds, {padding: [16, 18], animate: !reduced.matches});
   reset();
   L.control.scale({position: 'bottomright', imperial: false}).addTo(map);
   const standard = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxNativeZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
+    maxNativeZoom: 19, zIndex: 1, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
   }).addTo(map);
+  const satellite = L.tileLayer('https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', {
+    maxNativeZoom: 14, zIndex: 1, attribution: '<a href="https://cloudless.eox.at/">EOxCloudless</a> by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)',
+  });
   const terrain = L.imageOverlay('assets/mekong-relief.webp', [[-5, 67], [46, 134]], {
     alt: 'Natural Earth generalized shaded relief of Southeast Asia',
     attribution: '<a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/">Natural Earth shaded relief</a>',
-    pane: 'tilePane',
-  });
+    pane: 'tilePane', zIndex: 0,
+  }).addTo(map);
   const tileStatus = byId('tile-status');
-  standard.on('tileerror', () => {
-    tileStatus.hidden = false;
-    tileStatus.textContent = t('Some street tiles could not load. Geographic layers remain available.');
-  });
-  standard.on('load', () => {
-    if (map.getPane('tilePane').querySelectorAll('.leaflet-tile-loaded').length > 1) tileStatus.hidden = true;
-  });
+  for (const tiles of [standard, satellite]) {
+    tiles.on('tileerror', () => {
+      tileStatus.hidden = false;
+      tileStatus.textContent = t('atlas-tile-error');
+    });
+    tiles.on('load', () => {
+      if (tiles.getContainer()?.querySelectorAll('.leaflet-tile-loaded').length > 1) tileStatus.hidden = true;
+    });
+  }
 
   const clusters = Object.fromEntries(Object.keys(kinds).map(kind => [kind, L.markerClusterGroup({
     showCoverageOnHover: false, maxClusterRadius: 42, animate: !reduced.matches,
@@ -96,19 +102,39 @@ async function start() {
   const markers = new Map();
   const shapes = new Map();
   let selected = null;
+  const lookup = new Map(records.map(row => [row.id, row]));
+  const detailOptions = {photos, routes, choose: {lookup: id => lookup.get(id), open: choose, country: displayCountry, kinds}};
+
+  function showDetails(row) {
+    showAtlasDetails(row, {...detailOptions, category: kinds[row.kind] || geographical[row.kind] || row.kind});
+  }
 
   function show(row) {
     selected = row;
     showDetails(row);
+    network.draw(row, (routes[row.id] || []).filter(entry => entry.direction === 'downstream'));
     if (workspace.clientWidth < 760) {
       details.scrollIntoView({block: 'nearest', behavior: reduced.matches ? 'instant' : 'smooth'});
     }
   }
 
+  const areas = {reservoir: L.featureGroup(), protected: L.featureGroup(), agriculture: L.featureGroup()};
   for (const row of records) {
+    if (row.feature?.geometry && row.feature.geometry.type !== 'Point') {
+      if (!areas[row.kind]) continue;
+      const style = row.kind === 'agriculture'
+        ? {color: '#a15280', fillColor: '#a02d71', weight: .55, fillOpacity: .10 + row.properties.cropland_sample_fraction * .71}
+        : areaStyles[row.kind];
+      const shape = L.geoJSON(row.feature, {style});
+      shape.bindTooltip(element('span', row.name));
+      shape.on('click', () => {lastTarget = byId('basin-map'); show(row);});
+      shapes.set(row.id, shape);
+      areas[row.kind].addLayer(shape);
+      continue;
+    }
     if (!positioned(row)) continue;
-    const marker = L.marker([row.lat, row.lon], {title: row.name, alt: row.name, icon: icon(row.kind)});
-    marker.bindTooltip(element('span', row.name));
+    const marker = L.marker([row.lat, row.lon], {title: locationName(row), alt: locationName(row), icon: markerIcon(row.kind)});
+    marker.bindTooltip(element('span', locationName(row)));
     marker.on('click', () => {lastTarget = marker.getElement(); show(row);});
     markers.set(row.id, marker);
     clusters[row.kind].addLayer(marker);
@@ -120,16 +146,35 @@ async function start() {
       sourceUrl: p.source_url, context: p.context, aliases: p.aliases || [],
     };
     featureRows.push(row);
+    lookup.set(row.id, row);
     const shape = L.geoJSON(feature, {
       style: geometryStyle,
-      pointToLayer: (point, coords) => L.marker(coords, {icon: icon('direction'), title: point.properties.name}),
+      pointToLayer: (point, coords) => L.marker(coords, {icon: markerIcon('direction'), title: point.properties.name}),
     });
     if (p.layer === 'direction' || p.layer === 'river') shape.bindTooltip(element('span', p.name));
     shape.on('click', () => show(row));
     shapes.set(row.id, shape);
     geoLayers[p.layer].addLayer(shape);
   }
-  const layers = {...clusters, ...geoLayers, species: L.featureGroup()};
+  const landCover = L.tileLayer.wms('https://titiler.terrascope.be/wms', {
+    layers: 'esa-worldcover-map-10m-2021-v2_map', version: '1.3.0', uppercase: true, time: '2021-01-01', format: 'image/png', transparent: true, opacity: .56,
+    attribution: '© <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover project 2021</a> / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium',
+  });
+  landCover.on('tileerror', () => {tileStatus.hidden = false; tileStatus.textContent = t('atlas-land-error');});
+  const cropLayer = L.layerGroup();
+  function cropDetail() {
+    cropLayer.clearLayers();
+    cropLayer.addLayer(areas.agriculture.getLayers().length && map.getZoom() < 9 ? areas.agriculture : landCover);
+  }
+  map.on('zoomend', () => {if (map.hasLayer(cropLayer)) {cropDetail(); renderLegend();}});
+  const layers = {...clusters, ...geoLayers, reservoir: areas.reservoir,
+    protected: L.featureGroup([clusters.protected, areas.protected]), species: L.featureGroup(), agriculture: cropLayer};
+  const network = riverNetwork(map, {
+    open: row => {lastTarget = byId('basin-map'); show(row); byId('map-detail-title').focus({preventScroll: true});},
+    add: (row, layer) => {lookup.set(row.id, row); shapes.set(row.id, layer);},
+    routes,
+    error: () => {tileStatus.hidden = false; tileStatus.textContent = t('atlas-flow-error');},
+  });
   const mapState = new URLSearchParams(location.search);
   const speciesSelect = byId('map-species');
   const speciesControl = byId('map-species-control');
@@ -180,8 +225,11 @@ async function start() {
   const toggles = [...document.querySelectorAll('#layer-selector input[type=checkbox]')];
 
   function displayLayer(layer, on) {
+    if (on && layer === 'agriculture') cropDetail();
     if (on) layers[layer].addTo(map);
     else map.removeLayer(layers[layer]);
+    renderLegend();
+    if (layer === 'direction') network.visible(on).then(() => network.draw(selected, routes[selected?.id]));
     if (layer === 'species') {
       speciesControl.hidden = !on;
       speciesStatus.hidden = !on;
@@ -192,16 +240,35 @@ async function start() {
       } else map.attributionControl.removeAttribution('<a href="https://doi.org/10.5281/zenodo.15273072">Sun et al. / HydroBASINS</a>');
     }
   }
+  function renderLegend() {
+    const legend = byId('atlas-symbols');
+    legend.replaceChildren();
+    for (const item of toggles.filter(input => input.checked)) {
+      const kind = item.value;
+      const key = kind === 'agriculture'
+        ? cropLayer.hasLayer(areas.agriculture) ? 'atlas-crop-grid-key' : 'atlas-cropland-key'
+        : kinds[kind] || geographical[kind];
+      if (!key || ['country', 'province'].includes(kind)) continue;
+      const row = element('span');
+      const mark = element('span');
+      mark.innerHTML = symbol(kind) || `<i class="atlas-line-key ${kind}" aria-hidden="true"></i>`;
+      row.append(mark, document.createTextNode(t(key)));
+      legend.append(row);
+    }
+  }
+
   for (const toggle of toggles) {
     displayLayer(toggle.value, toggle.checked);
     toggle.addEventListener('change', () => displayLayer(toggle.value, toggle.checked));
   }
+  const basemaps = {standard, terrain, satellite};
   for (const radio of document.querySelectorAll('[name=basemap]')) {
     radio.addEventListener('change', () => {
       if (!radio.checked) return;
-      const landscape = radio.value === 'terrain';
-      map.removeLayer(landscape ? standard : terrain);
-      (landscape ? terrain : standard).addTo(map);
+      map.removeLayer(standard);
+      map.removeLayer(satellite);
+      if (radio.value !== 'terrain') basemaps[radio.value].addTo(map);
+      if (map.hasLayer(landCover)) landCover.bringToFront();
       tileStatus.hidden = true;
     });
   }
@@ -209,17 +276,23 @@ async function start() {
   function choose(row, button) {
     lastTarget = button;
     for (const marker of markers.values()) marker.closeTooltip();
+    if (!matchesFilters(row)) {
+      country.value = '';
+      refreshRivers();
+      river.value = '';
+      filterRecords();
+    }
     if (markers.has(row.id) || shapes.has(row.id)) {
       const toggle = toggles.find(item => item.value === row.kind);
       toggle.checked = true;
       displayLayer(row.kind, true);
       if (markers.has(row.id)) {
         const marker = markers.get(row.id);
-        map.setView(marker.getLatLng(), row.coordinateType === 'reported-area' ? 12 : 14, {animate: !reduced.matches});
+        map.setView(marker.getLatLng(), row.coordinateType === 'reported-area' ? 11 : row.kind === 'mine' ? 13 : 14, {animate: !reduced.matches});
         clusters[row.kind].zoomToShowLayer(marker, () => marker.openTooltip());
       } else {
         const bounds = shapes.get(row.id).getBounds();
-        if (bounds.isValid()) map.fitBounds(bounds, {maxZoom: 11, padding: [24, 24], animate: !reduced.matches});
+        if (bounds.isValid()) map.fitBounds(bounds, {maxZoom: row.kind === 'agriculture' ? 8 : 11, padding: [24, 24], animate: !reduced.matches});
       }
     }
     show(row);
@@ -227,39 +300,92 @@ async function start() {
   }
 
   const query = byId('location-query');
+  query.setAttribute('aria-label', t('atlas-search'));
   if (mapState.has('location')) query.value = mapState.get('location');
   const results = byId('map-results');
+  const country = byId('atlas-country'), river = byId('atlas-river');
   const searchRecords = [...records].sort((a, b) => (focusRank[a.country] ?? 99) - (focusRank[b.country] ?? 99) || a.name.localeCompare(b.name));
+  const countryMatch = row => !country.value || (row.countries || [row.country]).includes(country.value);
+  const matchesFilters = row => countryMatch(row) && (!river.value || riverKey(row.river) === river.value ||
+    row.kind === 'river' && riverKey(row.name) === river.value);
+  const hasPosition = row => positioned(row) || Boolean(row.feature?.geometry);
+
+  function refreshRivers() {
+    const names = new Map();
+    for (const row of records.filter(countryMatch)) {
+      const key = riverKey(row.river);
+      if (key && !names.has(key)) names.set(key, {mekong: 'Mekong / Lancang', kok: 'Kok', 'sai–ruak': 'Sai–Ruak'}[key] || row.river);
+    }
+    options(river, [...names].sort((a, b) => a[1].localeCompare(b[1])), {all: 'atlas-all-rivers'});
+  }
+
+  function filterRecords() {
+    for (const [kind, cluster] of Object.entries(clusters)) {
+      cluster.clearLayers();
+      const active = records.filter(row => row.kind === kind && markers.has(row.id) && matchesFilters(row));
+      cluster.addLayers(active.map(row => markers.get(row.id)));
+    }
+    for (const [kind, group] of Object.entries(areas)) {
+      group.clearLayers();
+      for (const row of records.filter(row => row.kind === kind && !positioned(row) && shapes.has(row.id) && matchesFilters(row))) group.addLayer(shapes.get(row.id));
+    }
+    if (map.hasLayer(cropLayer)) cropDetail();
+    render();
+  }
+
   function render() {
     const terms = normalize(query.value.trim()).split(/\s+/).filter(Boolean);
-    const found = (terms.length ? [...searchRecords, ...featureRows] : searchRecords).filter(row => {
-      const index = normalize([row.name, row.nameAsReported, row.id, row.river, row.province, countries[row.country], displayCountry(row.country), ...row.aliases || []].filter(Boolean).join(' '));
+    const enabled = new Set(toggles.filter(input => input.checked).map(input => input.value));
+    const found = (terms.length ? [...searchRecords, ...featureRows] : searchRecords.filter(row => enabled.has(row.kind))).filter(row => {
+      if (!matchesFilters(row)) return false;
+      const index = normalize([row.name, row.nameAsReported, row.id, row.river, row.province, row.properties?.subtype,
+        row.properties?.watershed, row.properties?.township, countries[row.country], displayCountry(row.country), ...(row.aliases || [])].filter(Boolean).join(' '));
       return terms.every(term => index.includes(term));
     });
+    if (terms.length) {
+      const phrase = terms.join(' ');
+      const priority = row => {
+        const name = normalize(row.name);
+        return name === phrase ? 0 : name.startsWith(phrase) ? 1 : name.includes(phrase) ? 2 : 3;
+      };
+      found.sort((a, b) => priority(a) - priority(b));
+    }
+    const mapped = found.filter(hasPosition).length;
     byId('map-report').textContent = terms.length
       ? `${count(found.length)} ${t('Matching locations')}${found.length > 24 ? ` · ${t('First 24 shown')}` : ''}`
-      : `${count(records.filter(positioned).length)} ${t('with map positions')} · ${count(records.filter(row => !positioned(row)).length)} ${t('without coordinates')}`;
+      : `${count(mapped)} ${t('with map positions')} · ${count(found.length - mapped)} ${t('without coordinates')}${found.length > 24 ? ` · ${t('First 24 shown')}` : ''}`;
     results.replaceChildren();
-    for (const row of (terms.length ? found.slice(0, 24) : found)) {
-      const button = element('button', row.name, 'map-result');
+    for (const row of found.slice(0, 24)) {
+      const button = element('button', locationName(row), 'map-result');
       button.type = 'button';
       const tag = t(row.kind === 'fish' ? row.evidence : kinds[row.kind] || geographical[row.kind]);
-      const note = [tag, displayCountry(row.country), row.kind in kinds && !positioned(row) ? t('Coordinates unavailable') : ''].filter(Boolean).join(' · ');
+      const note = [tag, displayCountry(row.country), row.kind in kinds && !hasPosition(row) ? t('Coordinates unavailable') : ''].filter(Boolean).join(' · ');
       button.append(element('span', note, 'subline'));
       button.addEventListener('click', () => choose(row, button));
       results.append(button);
     }
     if (!found.length) results.append(element('p', t('No matching places or source records.'), 'subline'));
   }
-  query.addEventListener('input', render);
-  byId('location-search').addEventListener('submit', event => {event.preventDefault(); results.querySelector('button')?.focus();});
+  options(country, Object.entries(countries), {all: 'All countries'});
+  refreshRivers();
+  country.addEventListener('change', () => { refreshRivers(); filterRecords(); });
+  river.addEventListener('change', filterRecords);
+  for (const toggle of toggles) toggle.addEventListener('change', render);
+  query.addEventListener('input', () => {if (selected) closeDetails(false); render();});
+  byId('location-search').addEventListener('submit', event => {
+    event.preventDefault();
+    if (selected) closeDetails(false);
+    results.querySelector('button')?.focus();
+  });
   byId('map-reset').addEventListener('click', reset);
-  byId('map-detail-close').addEventListener('click', () => {
+  function closeDetails(restore = true) {
     markers.get(selected?.id)?.closeTooltip();
     details.hidden = true;
     selected = null;
-    lastTarget?.focus();
-  });
+    network.draw(null);
+    if (restore) (lastTarget?.isConnected ? lastTarget : byId('location-query')).focus({preventScroll: true});
+  }
+  byId('map-detail-close').addEventListener('click', () => closeDetails());
 
   const fullscreen = byId('map-fullscreen');
   const expanded = () => document.fullscreenElement === workspace || workspace.classList.contains('map-expanded');
@@ -287,9 +413,19 @@ async function start() {
       workspace.classList.remove('map-expanded');
       syncFull();
       fullscreen.focus();
-    }
+    } else if (event.key === 'Escape' && selected) closeDetails();
   });
-  document.addEventListener('mekong-language', () => { render(); if (selected) showDetails(selected); syncFull(); if (speciesToggle.checked) updateSpecies(false); });
+  document.addEventListener('mekong-language', () => {
+    options(country, Object.entries(countries), {all: 'All countries'});
+    refreshRivers();
+    query.setAttribute('aria-label', t('atlas-search'));
+    byId('atlas-release').textContent = extended.unavailable ? t('atlas-limited') : `Atlas v${extended.atlas_version} · ${t('Dataset')} v${version}`;
+    render();
+    renderLegend();
+    if (selected) showDetails(selected);
+    syncFull();
+    if (speciesToggle.checked) updateSpecies(false);
+  });
   new ResizeObserver(() => map.invalidateSize({pan: false})).observe(byId('basin-map'));
 
   const credits = byId('map-credits');
@@ -298,6 +434,10 @@ async function start() {
     ' · ', link(geometry.sources.basin.source_url, 'World Bank Major River Basins (CC BY 4.0)'),
     ' · ', link(geometry.sources['gms-rivers'].source_url, 'ADB / EOC and FAO via Open Development Mekong (CC BY 4.0)'),
     ' · ', link('https://www.geonames.org/about.html', 'GeoNames (CC BY 4.0)'),
+    ' · ', link('https://doi.org/10.6084/m9.figshare.25988293.v1', 'Global Dam Watch (CC BY 4.0)'),
+    ' · ', link('https://www.stimson.org/2025/mining-in-mainland-southeast-asia-river-basins-dashboard/', 'Stimson Center'),
+    ' · ', link('https://doi.org/10.6084/m9.figshare.14847786.v1', 'HydroWASTE (CC BY 4.0)'),
+    ' · ', link('https://zenodo.org/records/15299138', 'SWORD v17b (CC BY 4.0)'),
   );
   render();
   syncFull();

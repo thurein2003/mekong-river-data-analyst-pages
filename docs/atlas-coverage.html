@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Mekong–Lancang monitoring, fish observations, dams, mining, land cover and river networks.">
+  <title>Atlas coverage | Mekong River Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/map.css">
+  <script type="module" src="assets/atlas-coverage.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="fish.html">Fish</a><a href="map.html">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <main id="main" class="container sources-main">
+    <header class="atlas-header">
+      <h1 data-i18n="atlas-coverage">Coverage and methods</h1>
+      <p id="atlas-coverage-version" class="release-label">Environmental Atlas</p>
+      <a href="map.html" data-i18n="atlas-return">Return to the atlas</a>
+    </header>
+    <section class="research-section" aria-labelledby="atlas-inventory">
+      <h2 id="atlas-inventory" data-i18n="atlas-inventory">Location records by country</h2>
+      <p id="atlas-tally" role="status"></p>
+      <div id="atlas-coverage-table" class="table-scroll"></div>
+      <p class="subline" data-i18n="atlas-country-note">A dash marks a release gap. The cross-border bridge appears in both countries. Counts include records without coordinates.</p>
+      <p class="atlas-downloads"><a href="data/atlas-records.csv" download data-i18n="atlas-csv">Atlas records CSV</a><a href="data/atlas-features.geojson" download data-i18n="atlas-geojson">Atlas GeoJSON</a><a href="data/atlas-network.geojson" download data-i18n="atlas-network-download">River network GeoJSON</a><a href="data/atlas-release.json" download data-i18n="atlas-manifest">Release manifest</a></p>
+    </section>
+    <section class="research-section" aria-labelledby="atlas-methods">
+      <h2 id="atlas-methods" data-i18n="atlas-methods">Evidence and coverage gaps</h2>
+      <ul>
+        <li><span data-i18n="atlas-gap-mining">Mining footprints include satellite interpretations. Most lack verified operating status and discharge locations.</span> <a href="https://www.stimson.org/2025/mining-in-mainland-southeast-asia-river-basins-dashboard/">Stimson Center</a></li>
+        <li><span data-i18n="atlas-gap-rivers">SWORD routes show modeled water connections. Sources and exposure require their own evidence.</span> <a href="https://zenodo.org/records/15299138">SWORD v17b</a></li>
+        <li><span data-i18n="atlas-gap-images">Satellite imagery is a 2016 composite. WorldCover shows classified 2021 land cover.</span> <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a> · <a href="https://cloudless.eox.at/documentation/faq">EOxCloudless</a></li>
+        <li><span data-i18n="atlas-gap-discharge">Station chemistry and reservoir levels are available. Redistribution permission for MRC discharge records remains unresolved.</span> <a href="https://portal.mrcmekong.org/">MRC Data Portal</a></li>
+      </ul>
+      <p><a href="sources.html?collection=gis" data-i18n="atlas-sources">Map source catalog</a> · <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/ATLAS_RELEASE.md" data-i18n="atlas-full-methods">Full release methods and validation</a></p>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="./">Mekong River Research Dashboard</a><a href="sources.html?collection=gis" data-i18n="atlas-sources">Map source catalog</a></div></footer>
+</body>
+</html>
