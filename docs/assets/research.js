@@ -119,7 +119,13 @@ function startWaterResearch(water, release) {
 
     const heatRows = selected.filter(row => waterWindow(row)[0]);
     const years = [...new Set(heatRows.map(row => waterWindow(row)[0].slice(0, 4)))].sort();
-    const stations = [...new Map(heatRows.map(row => [row.site_id || row.site_name, row.site_name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    const stationIndex = new Map(heatRows.map(row => [row.site_id || row.site_name, row]));
+    const stations = [...stationIndex].sort((a, b) => a[1].site_name.localeCompare(b[1].site_name));
+    const keys = stations.map(([key]) => key);
+    const ticks = stations.map(([key, row]) => {
+      const code = row.site_id ? key.split('-').at(-1).toUpperCase() : row.site_name.slice(0, 13);
+      return `${row.location_country_code} ${code}`;
+    });
     const frequency = new Map();
     for (const row of heatRows) {
       const key = `${row.site_id || row.site_name}|${waterWindow(row)[0].slice(0, 4)}`;
@@ -127,16 +133,17 @@ function startWaterResearch(water, release) {
     }
     byId('heatmap-count').textContent = `${count(heatRows.length)} ${t('dated records')} · ${count(stations.length)} ${t('stations')} · ${pack}`;
     plot('heatmap', years.length ? [{
-      type: 'heatmap', x: years, y: stations.map(([key, title]) => safe(`${title} · ${key}`)),
-      z: stations.map(([key]) => years.map(year => frequency.get(`${key}|${year}`) || 0)),
+      type: 'heatmap', x: years, y: keys,
+      z: keys.map(key => years.map(year => frequency.get(`${key}|${year}`) || 0)),
+      customdata: stations.map(([, row]) => years.map(() => safe(row.site_name))),
       colorscale: [[0, '#F8FAFC'], [.22, '#BDDCEA'], [1, '#175676']], xgap: 2, ygap: 2, zmin: 0,
-      colorbar: {title: {text: t('Records')}, thickness: 13},
-      hovertemplate: '%{y}<br>%{x} · %{z}<extra></extra>',
+      colorbar: {title: {text: t('Records'), side: 'right'}, orientation: 'h', y: -.13, yanchor: 'top', len: .72, thickness: 12},
+      hovertemplate: '%{customdata}<br>%{x} · %{z}<extra></extra>',
     }] : [], {
-      height: Math.min(850, Math.max(360, stations.length * 18 + 90)),
+      height: Math.min(850, Math.max(360, stations.length * 18 + 145)),
       xaxis: {type: 'category', tickformat: '', title: {text: t('Year')}},
-      yaxis: {type: 'category', autorange: 'reversed', title: {text: t('Station')}},
-      margin: {l: 50, r: 10, t: 16, b: 55},
+      yaxis: {type: 'category', autorange: 'reversed', tickvals: keys, ticktext: ticks, title: {text: t('Station')}},
+      margin: {l: 50, r: 16, t: 16, b: 104},
     });
     showHeat(heatRows);
   }
