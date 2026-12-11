@@ -17,6 +17,7 @@ try {
     recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'),
   ]);
   const rows = [...releaseRows, ...references, ...spatial, ...species];
+  const atlasVersion = spatial.find(row => row.release_source_id.startsWith('gis:atlas-'))?.dataset_version;
   const collection = byId('source-collection');
   const wanted = new URLSearchParams(location.search).get('collection');
   const catalogue = row => row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : row.release_source_id.startsWith('species:') ? 'species' : 'release';
@@ -59,7 +60,9 @@ try {
       (!country.value || row.country_codes.split('|').includes(country.value)) &&
       (!status.value || status.value === row.status)).map(([row]) => row);
     show(filtered);
-    byId('source-count').textContent = `${count(filtered.length)}  ${t('of')} ${count(scopeCount)} ${t('sources')}${collection.value === 'species' ? '' : ` · v${release.version}`}`;
+    const version = collection.value === 'gis' && atlasVersion ? `Atlas v${atlasVersion}`
+      : collection.value === 'species' ? '' : `v${release.version}`;
+    byId('source-count').textContent = `${count(filtered.length)} ${t('of')} ${count(scopeCount)} ${t('sources')}${version ? ` · ${version}` : ''}`;
     byId('source-download').disabled = !filtered.length;
   }
   collection.addEventListener('change', draw);
@@ -68,7 +71,11 @@ try {
   status.addEventListener('change', draw);
   byId('source-filters').addEventListener('submit', event => event.preventDefault());
   byId('source-reset').addEventListener('click', () => { search.value = country.value = status.value = collection.value = ''; draw(); search.focus(); });
-  byId('source-download').addEventListener('click', () => downloadCSV(filtered, `source-catalog-v${release.version}.csv`));
+  byId('source-download').addEventListener('click', () => {
+    const filename = collection.value === 'gis' && atlasVersion ? `atlas-source-catalog-v${atlasVersion}.csv`
+      : `source-catalog-v${release.version}.csv`;
+    downloadCSV(filtered, filename);
+  });
   for (const row of rows.filter(row => row.license)) {
     const item = element('li');
     item.append(link(row.source_url, row.title), document.createTextNode(' · '), link(row.license_url, row.license), element('span', row.attribution, 'subline'));
