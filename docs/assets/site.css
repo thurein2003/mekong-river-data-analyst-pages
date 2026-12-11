@@ -223,3 +223,8 @@ html[lang=th] h1, html[lang=th] h2 { letter-spacing: -.025em; line-height: 1.22;
 @media (min-width: 801px) {
   .analysis-filter { grid-template-columns: repeat(5, minmax(0,1fr)); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+}

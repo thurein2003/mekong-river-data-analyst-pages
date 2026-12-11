@@ -1,0 +1,1302 @@
+species_id,fishbase_id,common_name,habitat_types,position,max_length_cm,max_length_type,max_length_cm_ref_no,max_female_length_cm,max_female_length_type,max_female_length_cm_ref_no,max_weight_g,max_weight_g_ref_no,wild_longevity_years,wild_longevity_years_ref_no,captive_longevity_years,captive_longevity_years_ref_no,depth_min_m,depth_max_m,depth_ref_no,main_ref_no,source_url,license
+aaptosyax-grypus,16239,Giant salmon carp,freshwater,pelagic,130,SL,9497,,,,30000,9497,,,,,,,,10431,https://fishbase.se/summary/16239,CC BY-NC 4.0
+abbottina-rivularis,22903,Chinese false gudgeon,freshwater|brackish,benthopelagic,18.9,TL,89110,,,,,,,,,,,,,559,https://fishbase.se/summary/22903,CC BY-NC 4.0
+ablennes-hians,972,Flat needlefish,brackish|marine,reef-associated,140,TL,40637,,,,4800,40637,,,,,0,3,58047,9682,https://fishbase.se/summary/972,CC BY-NC 4.0
+acanthocobitis-botia,12256,Mottled loach,freshwater,demersal,14.87,TL,116967,,,,,,,,,,,,,4832,https://fishbase.se/summary/12256,CC BY-NC 4.0
+acanthopagrus-pacificus,65896,Pacific seabream,brackish|marine,pelagic-neritic,50,SL,86288,34.8,SL,86288,,,,,,,,,,86288,https://fishbase.se/summary/65896,CC BY-NC 4.0
+acanthopsoides-delphax,26858,,freshwater,demersal,6,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26858,CC BY-NC 4.0
+acanthopsoides-gracilentus,26859,,freshwater,demersal,6,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26859,CC BY-NC 4.0
+acanthopsoides-gracilis,26913,,freshwater,demersal,5.4,SL,2091,,,,,,,,,,,,,12041,https://fishbase.se/summary/26913,CC BY-NC 4.0
+acanthopsoides-hapalias,26860,,freshwater,demersal,6,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26860,CC BY-NC 4.0
+acanthopsoides-molobrion,23006,,freshwater,demersal,4.5,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23006,CC BY-NC 4.0
+acanthorhodeus-chankaensis,46831,Khanka spiny bitterling,freshwater|brackish,benthopelagic,14.4,TL,128900,,,,48.1,128900,,,,,,,,82587,https://fishbase.se/summary/46831,CC BY-NC 4.0
+acantopsis-dialuzona,23015,,freshwater,demersal,25,SL,7050,,,,50,124153,,,,,,,,116755,https://fishbase.se/summary/23015,CC BY-NC 4.0
+acantopsis-dinema,68515,Peppered horseface loach,freshwater,demersal,11.67,SL,116755,,,,,,,,,,,,,116755,https://fishbase.se/summary/68515,CC BY-NC 4.0
+acantopsis-ioa,68516,Slender horseface loach,freshwater,demersal,13.2,SL,116755,,,,,,,,,,,,,116755,https://fishbase.se/summary/68516,CC BY-NC 4.0
+acantopsis-rungthipae,68514,Piebald horseface loach,freshwater,demersal,11.97,SL,116755,,,,,,,,,,,,,116755,https://fishbase.se/summary/68514,CC BY-NC 4.0
+acantopsis-thiemmedhi,60780,,freshwater,demersal,11.76,SL,48303,,,,,,,,,,,,,48303,https://fishbase.se/summary/60780,CC BY-NC 4.0
+acentrogobius-caninus,4894,Tropical sand goby,freshwater|brackish|marine,demersal,18.3,TL,122101,,,,51.6,122101,,,,,,,,4343,https://fishbase.se/summary/4894,CC BY-NC 4.0
+acentrogobius-chlorostigmatoides,54133,Greenspot goby,freshwater|brackish,demersal,12.4,TL,127361,,,,29.49,124712,,,,,,,,12693,https://fishbase.se/summary/54133,CC BY-NC 4.0
+acentrogobius-cyanomos,25062,,brackish|marine,benthopelagic,11.5,TL,7050,,,,,,,,,,,,,31807,https://fishbase.se/summary/25062,CC BY-NC 4.0
+acentrogobius-janthinopterus,23581,Robust mangrove goby,freshwater|brackish|marine,reef-associated,12.5,TL,7050,,,,,,,,,,,,,559,https://fishbase.se/summary/23581,CC BY-NC 4.0
+acentrogobius-moloanus,23582,Barcheek Amoya,brackish|marine,demersal,8.17,TL,125282,,,,5.9,125282,,,,,,,,12693,https://fishbase.se/summary/23582,CC BY-NC 4.0
+acentrogobius-viridipunctatus,15776,Spotted green goby,freshwater|brackish|marine,demersal,16.5,TL,11344,,,,,,,,,,,,,4833,https://fishbase.se/summary/15776,CC BY-NC 4.0
+acheilognathus-barbatulus,54928,,freshwater,benthopelagic,8.7,TL,124726,,,,24.35,124726,,,,,,,,94476,https://fishbase.se/summary/54928,CC BY-NC 4.0
+acheilognathus-deignani,48458,,freshwater,benthopelagic,5.2,SL,43281,,,,,,,,,,,,,26580,https://fishbase.se/summary/48458,CC BY-NC 4.0
+achiroides-leucorhynchos,25162,,freshwater|brackish|marine,demersal,8,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/25162,CC BY-NC 4.0
+achiroides-melanorhynchus,25164,,freshwater|brackish|marine,demersal,14,SL,12693,,,,,,,,,,,,,2091,https://fishbase.se/summary/25164,CC BY-NC 4.0
+acrossocheilus-xamensis,57688,,freshwater,benthopelagic,23.53,SL,57459,,,,,,,,,,,,,36949,https://fishbase.se/summary/57688,CC BY-NC 4.0
+aetobatus-ocellatus,12600,Ocellated eagle ray,brackish|marine,benthopelagic,300,WD,114953,,,,200000,89467,,,,,1,100,89467,84291,https://fishbase.se/summary/12600,CC BY-NC 4.0
+aetomylaeus-nichofii,10120,Banded eagle ray,brackish|marine,demersal,65,WD,47613,,,,,,,,,,1,100,6871,6871,https://fishbase.se/summary/10120,CC BY-NC 4.0
+akysis-bilustris,66310,,freshwater,benthopelagic,2.53,SL,87997,,,,,,,,,,,,,87997,https://fishbase.se/summary/66310,CC BY-NC 4.0
+akysis-brachybarbatus,54773,,freshwater,benthopelagic,3.41,SL,79812,,,,,,,,,,,,,30226,https://fishbase.se/summary/54773,CC BY-NC 4.0
+akysis-clinatus,62564,,freshwater,demersal,3.3,SL,56231,,,,,,,,,,,,,56231,https://fishbase.se/summary/62564,CC BY-NC 4.0
+akysis-ephippifer,52539,,freshwater,demersal,3.36,SL,52824,,,,,,,,,,,,,30226,https://fishbase.se/summary/52539,CC BY-NC 4.0
+akysis-fuliginatus,62565,,freshwater,demersal,2.15,SL,56231,,,,,,,,,,,,,56231,https://fishbase.se/summary/62565,CC BY-NC 4.0
+akysis-maculipinnis,26747,,freshwater,benthopelagic,3.13,SL,30226,,,,,,,,,,,,,12693,https://fishbase.se/summary/26747,CC BY-NC 4.0
+akysis-pulvinatus,63540,,freshwater,demersal,2.96,SL,59363,,,,,,,,,,,,,59363,https://fishbase.se/summary/63540,CC BY-NC 4.0
+akysis-recavus,52542,,freshwater,benthopelagic,4,SL,30857,,,,,,,,,,,,,30226,https://fishbase.se/summary/52542,CC BY-NC 4.0
+akysis-variegatus,23309,,freshwater,demersal,4.3,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23309,CC BY-NC 4.0
+akysis-varius,52544,,freshwater,benthopelagic,4,SL,30857,,,,,,,,,,,,,30226,https://fishbase.se/summary/52544,CC BY-NC 4.0
+albula-argentea,58326,Longjaw bonefish,marine,demersal,70,SL,54980,,,,,,,,,,0,90,58302,74924,https://fishbase.se/summary/58326,CC BY-NC 4.0
+albula-glossodonta,11512,Roundjaw bonefish,brackish,reef-associated,90,SL,1602,,,,8610,5450,,,,,0,20,86942,1602,https://fishbase.se/summary/11512,CC BY-NC 4.0
+albulichthys-albuloides,17361,,freshwater|brackish,benthopelagic,30,SL,43281,,,,,,,,,,,,,7050,https://fishbase.se/summary/17361,CC BY-NC 4.0
+alepes-djedaba,1889,Shrimp scad,marine,reef-associated,40,TL,11228,,,,603,128705,,,,,,,,3397,https://fishbase.se/summary/1889,CC BY-NC 4.0
+alepes-kleinii,1903,Razorbelly scad,marine,reef-associated,18.2,TL,122100,,,,,,,,,,5,100,52753,11441,https://fishbase.se/summary/1903,CC BY-NC 4.0
+alepes-melanoptera,1890,Blackfin scad,brackish|marine,pelagic-neritic,25,TL,11441,,,,,,,,,,,,,3287,https://fishbase.se/summary/1890,CC BY-NC 4.0
+alepes-vari,1891,Herring scad,brackish|marine,pelagic-neritic,61,TL,117080,,,,,,,,,,0,10,86942,7300,https://fishbase.se/summary/1891,CC BY-NC 4.0
+allenbatrachus-grunniens,6391,Grunting toadfish,brackish|marine,demersal,30,TL,4833,,,,,,,,,,,,,26916,https://fishbase.se/summary/6391,CC BY-NC 4.0
+allenbatrachus-reticulatus,50449,,brackish|marine,demersal,11,SL,26916,,,,,,,,,,,,,26916,https://fishbase.se/summary/50449,CC BY-NC 4.0
+ambassis-ambassis,61467,Commerson's glassy,freshwater|brackish|marine,demersal,15,SL,52193,,,,,,,,,,,,,33390,https://fishbase.se/summary/61467,CC BY-NC 4.0
+ambassis-buruensis,11783,Buru glass perchlet,freshwater|brackish,demersal,8.2,TL,7050,,,,,,,,,,,,,2847,https://fishbase.se/summary/11783,CC BY-NC 4.0
+ambassis-gymnocephalus,4806,Bald glassy,freshwater|brackish|marine,demersal,16,TL,4180,,,,,,,,,,,,,4180,https://fishbase.se/summary/4806,CC BY-NC 4.0
+ambassis-interrupta,5153,Long-spined glass perchlet,freshwater|brackish|marine,demersal,12,TL,7050,,,,12,7242,,,,,,,,2847,https://fishbase.se/summary/5153,CC BY-NC 4.0
+ambassis-kopsii,5982,Singapore glassy perchlet,freshwater|brackish|marine,demersal,10.2,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/5982,CC BY-NC 4.0
+ambassis-nalua,15133,Scalloped perchlet,freshwater|brackish|marine,demersal,12.5,TL,7050,,,,,,,,,,,,,7300,https://fishbase.se/summary/15133,CC BY-NC 4.0
+ambassis-vachellii,15135,Vachelli's glass perchlet,freshwater|brackish|marine,demersal,6.5,SL,44894,,,,,,,,,,,,,7300,https://fishbase.se/summary/15135,CC BY-NC 4.0
+ambastaia-nigrolineata,50388,,freshwater,demersal,8,SL,30857,,,,,,,,,,,,,27732,https://fishbase.se/summary/50388,CC BY-NC 4.0
+ambastaia-sidthimunki,10910,Dwarf botia,freshwater,demersal,5.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/10910,CC BY-NC 4.0
+amblyceps-caecutiens,60060,,freshwater,benthopelagic,7.3,SL,37785,,,,,,,,,,,,,37785,https://fishbase.se/summary/60060,CC BY-NC 4.0
+amblyceps-foratum,60061,,freshwater,benthopelagic,8.51,SL,37785,,,,,,,,,,,,,37785,https://fishbase.se/summary/60061,CC BY-NC 4.0
+amblyceps-mangois,24792,Indian torrent catfish,freshwater,benthopelagic,12.5,SL,4833,,,,,,,,,,,,,4833,https://fishbase.se/summary/24792,CC BY-NC 4.0
+amblyceps-serratum,60065,,freshwater,benthopelagic,4.53,SL,37785,,,,,,,,,,,,,37785,https://fishbase.se/summary/60065,CC BY-NC 4.0
+amblyotrypauchen-arctocephalus,59255,Armour eelgoby,marine,demersal,15,SL,129446,,,,,,,,,,13,183,122869,129446,https://fishbase.se/summary/59255,CC BY-NC 4.0
+amblypharyngodon-chulabhornae,27058,,freshwater,benthopelagic,4,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27058,CC BY-NC 4.0
+amblyrhynchichthys-micracanthus,62364,,freshwater,benthopelagic,19.67,SL,55878,,,,,,,,,,,,,55878,https://fishbase.se/summary/62364,CC BY-NC 4.0
+amblyrhynchichthys-truncatus,7992,,freshwater,benthopelagic,40,SL,30857,,,,,,,,,,,,,5460,https://fishbase.se/summary/7992,CC BY-NC 4.0
+anabas-testudineus,495,Climbing perch,freshwater|brackish,demersal,25,TL,4833,,,,,,,,8,72465,,,,4833,https://fishbase.se/summary/495,CC BY-NC 4.0
+anematichthys-repasson,16123,,freshwater,benthopelagic,28,SL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/16123,CC BY-NC 4.0
+anguilla-bicolor,1274,Indonesian shortfin eel,freshwater|brackish|marine,demersal,123,TL,6371,,,,,,20,48660,,,,,,94476,https://fishbase.se/summary/1274,CC BY-NC 4.0
+anguilla-marmorata,1275,Giant mottled eel,freshwater|brackish|marine,demersal,70,TL,57749,200,TL,57749,20500,13337,40,48660,,,0,3000,86942,3506,https://fishbase.se/summary/1275,CC BY-NC 4.0
+annamia-normani,26830,,freshwater,demersal,7.8,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/26830,CC BY-NC 4.0
+anodontostoma-chacunda,1619,Chacunda gizzard shad,freshwater|brackish|marine,pelagic-neritic,22,SL,54980,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1619,CC BY-NC 4.0
+anodontostoma-thailandiae,1621,Thai gizzard shad,brackish|marine,pelagic-neritic,18,SL,188,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1621,CC BY-NC 4.0
+anoxypristis-cuspidata,8211,Pointed sawfish,freshwater|brackish|marine,benthopelagic,470,TL,9859,,,,,,,,,,0,40,9859,8630,https://fishbase.se/summary/8211,CC BY-NC 4.0
+antennarius-biocellatus,11113,Brackishwater frogfish,brackish|marine,demersal,14,SL,48635,,,,,,,,,,0,10,90102,6773,https://fishbase.se/summary/11113,CC BY-NC 4.0
+aplocheilus-panchax,4756,Blue panchax,freshwater|brackish,benthopelagic,9,TL,41236,,,,,,,,,,,,,27139,https://fishbase.se/summary/4756,CC BY-NC 4.0
+apocryptodon-madurensis,7328,Madura goby,freshwater|brackish|marine,demersal,9,TL,12693,,,,7,125282,,,,,,,,5218,https://fishbase.se/summary/7328,CC BY-NC 4.0
+arius-acutirostris,24978,,freshwater|brackish,benthopelagic,40,NG,94495,,,,,,,,,,,,,4833,https://fishbase.se/summary/24978,CC BY-NC 4.0
+arius-arenarius,58254,Sand catfish,brackish|marine,demersal,29,SL,38478,,,,,,,,,,,,,38478,https://fishbase.se/summary/58254,CC BY-NC 4.0
+arius-arius,1285,Threadfin sea catfish,brackish|marine,demersal,40,SL,38478,,,,,,,,,,,,,38478,https://fishbase.se/summary/1285,CC BY-NC 4.0
+arius-gagora,24982,Gagora catfish,freshwater|brackish|marine,demersal,91.4,SL,1813,,,,,,,,,,,,,4833,https://fishbase.se/summary/24982,CC BY-NC 4.0
+arius-leptonotacanthus,23380,,brackish|marine,demersal,21.1,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23380,CC BY-NC 4.0
+arius-maculatus,1280,Spotted catfish,freshwater|brackish|marine,demersal,80,TL,11441,,,,,,,,,,50,100,28016,38478,https://fishbase.se/summary/1280,CC BY-NC 4.0
+arius-malabaricus,62779,,brackish|marine,demersal,,,,,,,,,,,,,,,,56787,https://fishbase.se/summary/62779,CC BY-NC 4.0
+arius-microcephalus,27403,Squirrelheaded catfish,brackish|marine,benthopelagic,60,TL,38478,,,,,,,,,,,,,38478,https://fishbase.se/summary/27403,CC BY-NC 4.0
+arius-venosus,1283,Veined catfish,brackish|marine,demersal,30,TL,7050,,,,,,,,,,20,50,28016,3290,https://fishbase.se/summary/1283,CC BY-NC 4.0
+arnoglossus-macrolophus,13064,Large-crested lefteye flounder,marine,demersal,13,TL,9824,,,,,,,,,,18,141,4900,9203,https://fishbase.se/summary/13064,CC BY-NC 4.0
+arnoglossus-tapeinosoma,56731,Drab flounder,marine,demersal,12.7,TL,30564,10.26,SL,30564,,,,,,,46,100,11441,30564,https://fishbase.se/summary/56731,CC BY-NC 4.0
+arothron-immaculatus,7188,Immaculate puffer,brackish|marine,reef-associated,37.5,TL,116289,,,,775,116289,,,,,3,30,90102,5170,https://fishbase.se/summary/7188,CC BY-NC 4.0
+arothron-reticularis,6594,Reticulated pufferfish,brackish|marine,reef-associated,45,SL,48637,,,,,,,,,,1,25,9407,559,https://fishbase.se/summary/6594,CC BY-NC 4.0
+arothron-stellatus,6526,Stellate puffer,brackish|marine,reef-associated,120,TL,9710,,,,,,,,,,3,58,1602,559,https://fishbase.se/summary/6526,CC BY-NC 4.0
+aspericorvina-jubata,11984,Prickly croaker,freshwater|brackish|marine,benthopelagic,16,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/11984,CC BY-NC 4.0
+asterropteryx-semipunctata,7200,Starry goby,marine,reef-associated,6.5,TL,11344,,,,,,,,,,1,20,9710,1602,https://fishbase.se/summary/7200,CC BY-NC 4.0
+atelomycterus-marmoratus,4305,Coral catshark,marine,reef-associated,70,TL,244,,,,,,,,,,,,,244,https://fishbase.se/summary/4305,CC BY-NC 4.0
+atherinomorus-lacunosus,1303,Wide-banded hardyhead silverside,freshwater|brackish|marine,reef-associated,25,TL,48635,,,,,,,,,,1,39,11897,58474,https://fishbase.se/summary/1303,CC BY-NC 4.0
+atule-mate,1893,Yellowtail scad,brackish|marine,reef-associated,30,TL,30573,,,,,,,,,,1,80,58302,7300,https://fishbase.se/summary/1893,CC BY-NC 4.0
+aulopareia-janetae,26832,Scalycheek goby,brackish|marine,demersal,8,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26832,CC BY-NC 4.0
+aulopareia-unicolor,25064,,freshwater|brackish,demersal,10.74,TL,125282,,,,15.8,125282,,,,,,,,7050,https://fishbase.se/summary/25064,CC BY-NC 4.0
+auriglobus-modestus,25171,,freshwater,demersal,10.6,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25171,CC BY-NC 4.0
+auriglobus-nefastus,25172,Greenbottle pufferfish,freshwater,demersal,13,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/25172,CC BY-NC 4.0
+awaous-grammepomus,11799,Scribbled goby,freshwater|brackish,benthopelagic,15,SL,12693,,,,,,,,,,,,,6028,https://fishbase.se/summary/11799,CC BY-NC 4.0
+badis-ruber,60213,,freshwater,benthopelagic,5,SL,43281,,,,,,,,,,,,,46238,https://fishbase.se/summary/60213,CC BY-NC 4.0
+bagarius-lica,23314,,freshwater,demersal,200,SL,7050,,,,,,,,,,,,,123776,https://fishbase.se/summary/23314,CC BY-NC 4.0
+bagarius-suchus,26751,Crocodile catfish,freshwater,demersal,70,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/26751,CC BY-NC 4.0
+bagarius-vegrandis,69874,,freshwater,benthopelagic,22,SL,123776,,,,,,,,,,,,,123776,https://fishbase.se/summary/69874,CC BY-NC 4.0
+bagrichthys-macracanthus,16161,Black lancer catfish,freshwater,demersal,25,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/16161,CC BY-NC 4.0
+bagrichthys-macropterus,11978,False black lancer,freshwater,demersal,36,SL,128767,,,,,,,,,,,,,12693,https://fishbase.se/summary/11978,CC BY-NC 4.0
+bagrichthys-majusculus,60719,,freshwater,demersal,,,,,,,,,,,,,,,,46206,https://fishbase.se/summary/60719,CC BY-NC 4.0
+bagrichthys-obscurus,58064,,freshwater,demersal,24.91,SL,38653,,,,,,,,,,,,,38653,https://fishbase.se/summary/58064,CC BY-NC 4.0
+bahaba-polykladiskos,15220,Spine bahaba,brackish|marine,demersal,40,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/15220,CC BY-NC 4.0
+balantiocheilos-ambusticauda,63409,Burnt tail fish,freshwater,pelagic,10.51,SL,58339,,,,,,,,,,,,,58339,https://fishbase.se/summary/63409,CC BY-NC 4.0
+balantiocheilos-melanopterus,6089,Tricolor sharkminnow,freshwater,benthopelagic,35,SL,30857,,,,,,,,,,,,,43281,https://fishbase.se/summary/6089,CC BY-NC 4.0
+balitora-annamitica,26821,,freshwater,demersal,12,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26821,CC BY-NC 4.0
+balitora-elongata,57994,,freshwater,benthopelagic,6.2,SL,45625,,,,,,,,,,,,,45625,https://fishbase.se/summary/57994,CC BY-NC 4.0
+balitora-kwangsiensis,55001,,freshwater|brackish,demersal,12,TL,2059,,,,,,,,,,,,,45625,https://fishbase.se/summary/55001,CC BY-NC 4.0
+balitora-lancangjiangensis,50375,,freshwater,demersal,7.1,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50375,CC BY-NC 4.0
+balitora-meridionalis,26822,,freshwater,demersal,8.15,SL,37826,,,,,,,,,,,,,12693,https://fishbase.se/summary/26822,CC BY-NC 4.0
+balitora-tchangi,58004,,freshwater,benthopelagic,4.6,SL,45625,,,,,,,,,,,,,37823,https://fishbase.se/summary/58004,CC BY-NC 4.0
+balitoropsis-zollingeri,22967,,freshwater,demersal,10,TL,7050,,,,,,,,,,,,,100449,https://fishbase.se/summary/22967,CC BY-NC 4.0
+bangana-brevirostris,64854,,freshwater,pelagic,9.37,SL,80318,,,,,,,,,,,,,80318,https://fishbase.se/summary/64854,CC BY-NC 4.0
+bangana-devdevi,23962,,freshwater,benthopelagic,50,NG,94495,,,,,,,,,,,,,4832,https://fishbase.se/summary/23962,CC BY-NC 4.0
+barbichthys-laevis,7993,Sucker barb,freshwater,benthopelagic,31,TL,118477,,,,280.8,102952,,,,,,,,43281,https://fishbase.se/summary/7993,CC BY-NC 4.0
+barbodes-aurotaeniatus,27129,,freshwater,benthopelagic,9,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/27129,CC BY-NC 4.0
+barbodes-binotatus,5180,Spotted barb,freshwater,benthopelagic,20,SL,30857,,,,,,,,,,,,,2091,https://fishbase.se/summary/5180,CC BY-NC 4.0
+barbodes-rhombeus,57700,,freshwater,benthopelagic,6.5,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57700,CC BY-NC 4.0
+barbodes-semifasciolatus,4677,Chinese barb,freshwater,benthopelagic,7,TL,26563,,,,11.9,124724,,,,,0,5,6898,33326,https://fishbase.se/summary/4677,CC BY-NC 4.0
+barbodes-wynaadensis,13185,,freshwater,benthopelagic,25,TL,41236,,,,,,,,,,,,,4832,https://fishbase.se/summary/13185,CC BY-NC 4.0
+barbonymus-altus,8171,Red tailed tinfoil,freshwater,benthopelagic,25,TL,85454,,,,,,,,,,,,,27732,https://fishbase.se/summary/8171,CC BY-NC 4.0
+barbonymus-gonionotus,286,Silver barb,freshwater,benthopelagic,43,TL,118477,,,,,,,,,,,,,7050,https://fishbase.se/summary/286,CC BY-NC 4.0
+barbonymus-schwanefeldii,4765,Tinfoil barb,freshwater,benthopelagic,35,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/4765,CC BY-NC 4.0
+barbucca-diabolica,22696,Fire-eyed loach,freshwater,demersal,2.3,SL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/22696,CC BY-NC 4.0
+barilius-caudiocellatus,55220,,freshwater,benthopelagic,8.6,SL,33782,,,,,,,,,,,,,38630,https://fishbase.se/summary/55220,CC BY-NC 4.0
+bathygobius-fuscus,7201,Dusky frillgoby,freshwater|brackish|marine,reef-associated,12,TL,4343,,,,,,,,,,0,6,86942,2798,https://fishbase.se/summary/7201,CC BY-NC 4.0
+batrachocephalus-mino,1298,Beardless sea catfish,brackish|marine,demersal,25,TL,7050,,,,,,,,,,,,,3290,https://fishbase.se/summary/1298,CC BY-NC 4.0
+batrachomoeus-trispinosus,10747,Three-spined frogfish,brackish|marine,reef-associated,31,TL,90102,,,,,,,,,,0,36,90102,3132,https://fishbase.se/summary/10747,CC BY-NC 4.0
+belodontichthys-truncatus,58072,,freshwater,demersal,60,SL,43281,,,,,,,,,,,,,38432,https://fishbase.se/summary/58072,CC BY-NC 4.0
+betta-imbellis,12038,Crescent betta,freshwater,benthopelagic,6,SL,57235,,,,,,,,,,,,,7050,https://fishbase.se/summary/12038,CC BY-NC 4.0
+betta-prima,51578,,freshwater,benthopelagic,5,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/51578,CC BY-NC 4.0
+betta-siamorientalis,66987,,freshwater,benthopelagic,3.61,SL,93122,,,,,,,,,,,,,93122,https://fishbase.se/summary/66987,CC BY-NC 4.0
+betta-smaragdina,12047,Blue betta,freshwater,benthopelagic,7,TL,6398,,,,,,,,,,,,,43281,https://fishbase.se/summary/12047,CC BY-NC 4.0
+betta-splendens,4768,Siamese fighting fish,freshwater,benthopelagic,6.5,TL,12693,,,,,,2,12193,,,,,,12693,https://fishbase.se/summary/4768,CC BY-NC 4.0
+betta-stiktos,62611,,freshwater,benthopelagic,2.82,SL,56613,,,,,,,,,,,,,56613,https://fishbase.se/summary/62611,CC BY-NC 4.0
+boesemania-microlepis,15224,Boeseman croaker,freshwater|brackish,benthopelagic,100,SL,9772,,,,18000,43946,,,,,,,,9772,https://fishbase.se/summary/15224,CC BY-NC 4.0
+boleophthalmus-boddarti,4901,Boddart's goggle-eyed goby,freshwater|brackish|marine,demersal,22,TL,7050,,,,30.2,126264,,,,,,,,5218,https://fishbase.se/summary/4901,CC BY-NC 4.0
+boraras-micros,52295,,freshwater,benthopelagic,1.33,SL,13287,,,,,,,,,,,,,13287,https://fishbase.se/summary/52295,CC BY-NC 4.0
+boraras-urophthalmoides,12211,Least rasbora,freshwater,benthopelagic,4,TL,6398,,,,,,,,,,,,,12693,https://fishbase.se/summary/12211,CC BY-NC 4.0
+bostrychus-scalaris,66023,Ladder gudgeon,marine,benthopelagic,9.3,SL,83590,,,,,,,,,,,,,83590,https://fishbase.se/summary/66023,CC BY-NC 4.0
+bostrychus-sinensis,14480,Four-eyed sleeper,freshwater|brackish|marine,demersal,22,SL,12693,,,,,,,,,,,,,559,https://fishbase.se/summary/14480,CC BY-NC 4.0
+brachirus-harmandi,26873,,freshwater|brackish,demersal,10,SL,30857,,,,,,,,,,,,,27732,https://fishbase.se/summary/26873,CC BY-NC 4.0
+brachirus-orientalis,8312,Oriental sole,freshwater|brackish|marine,demersal,38,TL,116549,,,,600,116549,,,,,15,20,11790,9893,https://fishbase.se/summary/8312,CC BY-NC 4.0
+brachirus-panoides,25167,,freshwater|brackish,demersal,20,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/25167,CC BY-NC 4.0
+brachirus-siamensis,58020,,freshwater,demersal,15,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/58020,CC BY-NC 4.0
+brachyamblyopus-brachysoma,25120,,freshwater|brackish,demersal,10.5,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25120,CC BY-NC 4.0
+brachygobius-kabiliensis,25067,Kabili bumblebee goby,freshwater|brackish,demersal,1.8,SL,12693,,,,,,,,,,,,,43716,https://fishbase.se/summary/25067,CC BY-NC 4.0
+brachygobius-mekongensis,58067,,freshwater,demersal,1.75,SL,38652,,,,,,,,,,,,,43716,https://fishbase.se/summary/58067,CC BY-NC 4.0
+brachygobius-sabanus,25068,,freshwater|brackish,demersal,2.7,SL,7050,,,,,,,,,,,,,43716,https://fishbase.se/summary/25068,CC BY-NC 4.0
+brachygobius-xanthomelas,25069,,freshwater,demersal,2,SL,7050,,,,,,,,,,,,,43716,https://fishbase.se/summary/25069,CC BY-NC 4.0
+brachygobius-xanthozona,11304,Bumblebee fish,freshwater|brackish,demersal,3.8,SL,7050,,,,,,,,,,,,,43716,https://fishbase.se/summary/11304,CC BY-NC 4.0
+bregmaceros-mcclellandi,8421,Unicorn cod,brackish|marine,pelagic-oceanic,9.6,SL,4496,,,,8.5,128684,,,,,0,2000,26165,4496,https://fishbase.se/summary/8421,CC BY-NC 4.0
+brevitrygon-imbricata,13150,Coromandel whipray,freshwater|brackish|marine,demersal,25.5,WD,121648,31,WD,121648,590,121648,,,,,1,45,130662,130662,https://fishbase.se/summary/13150,CC BY-NC 4.0
+brevitrygon-walga,15484,Bengal whipray,brackish|marine,demersal,20.3,WD,130662,23.3,WD,130662,,,,,,,0,40,121773,130662,https://fishbase.se/summary/15484,CC BY-NC 4.0
+butis-amboinensis,11792,Olive flathead-gudgeon,freshwater|brackish|marine,demersal,14,SL,48637,,,,,,,,,,0,5,86942,130228,https://fishbase.se/summary/11792,CC BY-NC 4.0
+butis-butis,8035,Duckbill sleeper,freshwater|brackish|marine,demersal,15,TL,6802,,,,18.95,124712,,,,,,,,130228,https://fishbase.se/summary/8035,CC BY-NC 4.0
+butis-gymnopomus,8410,,freshwater|brackish,demersal,11.5,TL,3178,,,,,,,,,,,,,3178,https://fishbase.se/summary/8410,CC BY-NC 4.0
+butis-humeralis,25053,,freshwater|brackish|marine,demersal,14.2,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25053,CC BY-NC 4.0
+butis-koilomatodon,8036,Mud sleeper,freshwater|brackish|marine,demersal,10.7,TL,57413,,,,,,,,,,,,,10812,https://fishbase.se/summary/8036,CC BY-NC 4.0
+callionymus-doryssus,59457,Japanese filamentous dragonet,marine,demersal,16.9,TL,119715,,,,21.4,119715,,,,,,,,36648,https://fishbase.se/summary/59457,CC BY-NC 4.0
+callionymus-filamentosus,225,Blotchfin dragonet,marine,demersal,20,TL,4405,,,,,,,,,,2,350,58488,3397,https://fishbase.se/summary/225,CC BY-NC 4.0
+callionymus-fluviatilis,25227,River dragonet,brackish|marine,demersal,7,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/25227,CC BY-NC 4.0
+callionymus-hindsii,46386,Hinds' dragonet,marine,demersal,9,TL,11441,,,,,,,,,,,,,11441,https://fishbase.se/summary/46386,CC BY-NC 4.0
+callionymus-sagitta,26827,Arrow dragonet,brackish|marine,demersal,11,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26827,CC BY-NC 4.0
+callionymus-schaapii,59285,Short-snout sand-dragonet,brackish|marine,demersal,6.5,TL,48636,,,,,,,,,,0,8,48636,36648,https://fishbase.se/summary/59285,CC BY-NC 4.0
+caragobius-urolepis,25121,Scaleless worm goby,freshwater|brackish|marine,demersal,8.5,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25121,CC BY-NC 4.0
+carangoides-praeustus,1911,Brownback trevally,marine,demersal,29,TL,121654,,,,,,,,,,,,,3287,https://fishbase.se/summary/1911,CC BY-NC 4.0
+caranx-ignobilis,1895,Giant trevally,brackish|marine,reef-associated,170,TL,9710,,,,80000,4795,,,,,10,188,58302,7300,https://fishbase.se/summary/1895,CC BY-NC 4.0
+caranx-sexfasciatus,1917,Bigeye trevally,freshwater|brackish|marine,reef-associated,120,TL,9987,,,,18000,9987,,,,,0,146,57178,7300,https://fishbase.se/summary/1917,CC BY-NC 4.0
+carassius-auratus,271,Goldfish,freshwater|brackish,benthopelagic,48,TL,27549,,,,1598.6,128900,41,72468,30,3672,0,20,6898,7050,https://fishbase.se/summary/271,CC BY-NC 4.0
+carassius-praecipuus,68593,,freshwater,benthopelagic,6.2,SL,116770,,,,,,,,,,,,,116770,https://fishbase.se/summary/68593,CC BY-NC 4.0
+carcharhinus-dussumieri,867,Whitecheek shark,marine,reef-associated,121,TL,114871,,,,,,,,,,0,100,106604,89954,https://fishbase.se/summary/867,CC BY-NC 4.0
+carcharhinus-hemiodon,871,Pondicherry shark,brackish|marine,demersal,200,TL,9997,,,,,,,,,,10,150,106604,244,https://fishbase.se/summary/871,CC BY-NC 4.0
+carcharhinus-leucas,873,Bull shark,freshwater|brackish|marine,reef-associated,360,TL,85726,400,TL,85726,316500,40637,32,42004,,,1,164,106604,244,https://fishbase.se/summary/873,CC BY-NC 4.0
+carcharhinus-limbatus,874,Blacktip shark,brackish|marine,reef-associated,286,TL,106604,,,,122750,4699,12,244,,,0,140,106604,244,https://fishbase.se/summary/874,CC BY-NC 4.0
+carinotetraodon-lorteti,25169,Redeye puffer,freshwater,benthopelagic,6,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/25169,CC BY-NC 4.0
+catlocarpio-siamensis,12060,Giant barb,freshwater,benthopelagic,300,TL,30857,,,,300000,10431,,,,,,,,12693,https://fishbase.se/summary/12060,CC BY-NC 4.0
+cephalocassis-borneensis,23390,,freshwater|brackish,demersal,30,SL,34011,,,,,,,,,,,,,58022,https://fishbase.se/summary/23390,CC BY-NC 4.0
+cephalopholis-leopardus,6448,Leopard hind,marine,reef-associated,24,TL,9710,,,,35.64,124708,,,,,0,40,9710,5222,https://fishbase.se/summary/6448,CC BY-NC 4.0
+ceratoglanis-pachynema,58062,Club-barbel sheatfish,freshwater,demersal,28,SL,43281,,,,,,,,,,,,,38651,https://fishbase.se/summary/58062,CC BY-NC 4.0
+chagunius-baileyi,23194,,freshwater,demersal,30,NG,94495,,,,,,,,,,,,,4832,https://fishbase.se/summary/23194,CC BY-NC 4.0
+channa-gachua,50504,Red seam snakehead,freshwater,benthopelagic,32.9,TL,125890,,,,286.83,125890,,,,,,,,94476,https://fishbase.se/summary/50504,CC BY-NC 4.0
+channa-lucius,16137,Javanese snakehead,freshwater,benthopelagic,53,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/16137,CC BY-NC 4.0
+channa-marulioides,25148,Orange snakehead,freshwater,benthopelagic,27,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25148,CC BY-NC 4.0
+channa-marulius,5144,Great snakehead,freshwater,benthopelagic,183,TL,6351,,,,30000,4833,,,,,,,,94476,https://fishbase.se/summary/5144,CC BY-NC 4.0
+channa-melanoptera,25149,Blackfinned snakehead,freshwater,benthopelagic,65,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25149,CC BY-NC 4.0
+channa-melasoma,5192,Black snakehead,freshwater,benthopelagic,30,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/5192,CC BY-NC 4.0
+channa-micropeltes,344,Indonesian snakehead,freshwater,benthopelagic,130,SL,30857,,,,20000,4835,,,,,,,,2091,https://fishbase.se/summary/344,CC BY-NC 4.0
+channa-orientalis,5143,Walking snakehead,freshwater|brackish,benthopelagic,33,TL,41236,,,,,,,,,,,,,4833,https://fishbase.se/summary/5143,CC BY-NC 4.0
+channa-striata,343,Striped snakehead,freshwater|brackish,benthopelagic,100,SL,2686,,,,3000,40637,,,,,1,10,2686,6028,https://fishbase.se/summary/343,CC BY-NC 4.0
+chanos-chanos,80,Milkfish,freshwater|brackish|marine,benthopelagic,180,SL,9710,124,SL,9710,14000,9814,15,9814,15,9814,1,30,6898,9814,https://fishbase.se/summary/80,CC BY-NC 4.0
+chaudhuria-caudata,12025,Burmese spineless eel,freshwater,benthopelagic,6,TL,4833,,,,,,,,,,,,,4833,https://fishbase.se/summary/12025,CC BY-NC 4.0
+chaudhuria-fusipinnis,57780,,freshwater,benthopelagic,4.5,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57780,CC BY-NC 4.0
+chiloscyllium-griseum,4304,Grey bambooshark,brackish|marine,reef-associated,77,TL,90102,,,,,,,,,,5,100,106604,125614,https://fishbase.se/summary/4304,CC BY-NC 4.0
+chiloscyllium-indicum,5900,Slender bambooshark,freshwater|brackish|marine,demersal,65,TL,247,,,,,,,,,,0,90,106604,247,https://fishbase.se/summary/5900,CC BY-NC 4.0
+chiloscyllium-punctatum,5903,Brownbanded bambooshark,marine,reef-associated,132,TL,106604,,,,,,,,,,0,85,43278,247,https://fishbase.se/summary/5903,CC BY-NC 4.0
+chitala-blanci,6086,Indochina featherback,freshwater,demersal,120,SL,30857,,,,,,,,,,,,,7431,https://fishbase.se/summary/6086,CC BY-NC 4.0
+chitala-chitala,2078,Clown knifefish,freshwater,demersal,122,SL,4832,,,,,,,,,,,,,7431,https://fishbase.se/summary/2078,CC BY-NC 4.0
+chitala-lopis,8765,Giant featherback,freshwater,demersal,150,SL,7050,,,,,,,,,,,,,7431,https://fishbase.se/summary/8765,CC BY-NC 4.0
+chitala-ornata,27034,Clown featherback,freshwater,pelagic,100,SL,30857,,,,4950,40637,,,,,,,,12693,https://fishbase.se/summary/27034,CC BY-NC 4.0
+chonerhinos-naritus,25182,,freshwater,demersal,28.5,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25182,CC BY-NC 4.0
+choridactylus-multibarbus,6387,Orangebanded stingfish,marine,demersal,14,TL,121532,,,,64,121532,,,,,,,,3503,https://fishbase.se/summary/6387,CC BY-NC 4.0
+chrysochir-aureus,8308,Reeve's croaker,brackish|marine,benthopelagic,30,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/8308,CC BY-NC 4.0
+cirrhinus-cirrhosus,4494,Mrigal carp,freshwater|brackish,benthopelagic,100,SL,33488,,,,12700,4832,,,,,,,,33488,https://fishbase.se/summary/4494,CC BY-NC 4.0
+cirrhinus-jullieni,27148,,freshwater|brackish,benthopelagic,20,SL,33488,,,,,,,,,,,,,33488,https://fishbase.se/summary/27148,CC BY-NC 4.0
+cirrhinus-microlepis,27149,Small scale mud carp,freshwater,benthopelagic,65,SL,30857,,,,5000,10431,,,,,,,,33488,https://fishbase.se/summary/27149,CC BY-NC 4.0
+cirrhinus-molitorella,49051,Mud carp,freshwater,benthopelagic,55,TL,37769,,,,1487.6,128592,,,,,5,20,6898,33488,https://fishbase.se/summary/49051,CC BY-NC 4.0
+cirrhinus-mrigala,66743,,freshwater,demersal,99,TL,41236,,,,12700,41236,,,,,,,,41236,https://fishbase.se/summary/66743,CC BY-NC 4.0
+claea-dabryi,52282,,freshwater,benthopelagic,9.9,SL,7410,,,,,,,,,,,,,86550,https://fishbase.se/summary/52282,CC BY-NC 4.0
+clarias-batrachus,3054,Philippine catfish,freshwater|brackish,demersal,47,TL,40637,,,,1190,40637,,,,,,,,1479,https://fishbase.se/summary/3054,CC BY-NC 4.0
+clarias-cataractus,26982,,freshwater,demersal,,,,,,,,,,,,,,,,12041,https://fishbase.se/summary/26982,CC BY-NC 4.0
+clarias-fuscus,293,Hong Kong catfish,freshwater,demersal,24.5,SL,40531,,,,,,,,,,,,,43281,https://fishbase.se/summary/293,CC BY-NC 4.0
+clarias-gariepinus,1934,North African catfish,freshwater,benthopelagic,170,TL,40637,,,,60000,4537,15,94815,16.2,72462,0,80,34291,248,https://fishbase.se/summary/1934,CC BY-NC 4.0
+clarias-macrocephalus,4805,Bighead catfish,freshwater|brackish,benthopelagic,120,TL,9987,,,,45000,9987,,,,,,,,33566,https://fishbase.se/summary/4805,CC BY-NC 4.0
+clarias-meladerma,23341,Blackskin catfish,freshwater,demersal,35,SL,57235,,,,,,,,,,,,,7050,https://fishbase.se/summary/23341,CC BY-NC 4.0
+clarias-nieuhofii,23346,Slender walking catfish,freshwater,demersal,50,TL,12693,,,,,,,,,,,,,7050,https://fishbase.se/summary/23346,CC BY-NC 4.0
+clarias-serniosus,67766,,freshwater,demersal,16.1,SL,97697,,,,,,,,,,,,,97697,https://fishbase.se/summary/67766,CC BY-NC 4.0
+clupeichthys-aesarnensis,1567,Thai river sprat,freshwater,pelagic,7,SL,30857,,,,,,,,,,,,,188,https://fishbase.se/summary/1567,CC BY-NC 4.0
+clupeichthys-goniognathus,1569,Sumatran river sprat,freshwater,pelagic,12,TL,118477,,,,,,,,,,,,,188,https://fishbase.se/summary/1569,CC BY-NC 4.0
+clupeichthys-perakensis,1570,Perak river sprat,freshwater,pelagic,4,SL,57235,,,,,,,,,,,,,188,https://fishbase.se/summary/1570,CC BY-NC 4.0
+clupeoides-borneensis,1561,Borneo river sprat,freshwater|brackish,pelagic,8,SL,12693,,,,,,,,,,,,,188,https://fishbase.se/summary/1561,CC BY-NC 4.0
+clupisoma-longianale,60399,,freshwater,demersal,13.3,SL,56056,,,,,,,,,,,,,56056,https://fishbase.se/summary/60399,CC BY-NC 4.0
+clupisoma-sinense,26739,,freshwater,demersal,31,SL,30857,,,,,,,,,,,,,43281,https://fishbase.se/summary/26739,CC BY-NC 4.0
+cobitis-laoensis,26915,,freshwater,benthopelagic,10.6,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/26915,CC BY-NC 4.0
+coilia-dussumieri,625,Goldspotted grenadier anchovy,freshwater|brackish|marine,pelagic-neritic,20,SL,9822,,,,,,,,,,0,50,189,9822,https://fishbase.se/summary/625,CC BY-NC 4.0
+coilia-lindmani,627,Lindman's grenadier anchovy,freshwater|brackish,pelagic,20,SL,189,,,,,,,,,,,,,9822,https://fishbase.se/summary/627,CC BY-NC 4.0
+coilia-macrognathos,628,Longjaw grenadier anchovy,freshwater|brackish,pelagic,28.4,TL,124479,,,,,,,,,,,,,9822,https://fishbase.se/summary/628,CC BY-NC 4.0
+coilia-neglecta,631,Neglected grenadier anchovy,brackish|marine,pelagic-neritic,17,SL,189,,,,,,,,,,0,50,189,9822,https://fishbase.se/summary/631,CC BY-NC 4.0
+coilia-rebentischii,633,Many-fingered grenadier anchovy,brackish|marine,pelagic-neritic,15.2,SL,189,,,,,,,,,,0,50,189,9822,https://fishbase.se/summary/633,CC BY-NC 4.0
+colossoma-macropomum,263,Cachama,freshwater,benthopelagic,108,TL,40637,,,,40000,72380,,,,,,,,598,https://fishbase.se/summary/263,CC BY-NC 4.0
+congresox-talabon,11701,Yellow pike conger,brackish|marine,demersal,80,TL,7238,,,,,,,,,,0,100,9830,7238,https://fishbase.se/summary/11701,CC BY-NC 4.0
+congresox-talabonoides,11713,Indian pike conger,brackish|marine,bathydemersal,250,TL,7238,,,,,,,,,,800,875,44037,7238,https://fishbase.se/summary/11713,CC BY-NC 4.0
+coptodon-rendalli,1397,Redbreast tilapia,freshwater|brackish,benthopelagic,45,TL,26550,,,,2500,26550,7,7248,,,3,8,58302,93285,https://fishbase.se/summary/1397,CC BY-NC 4.0
+coptodon-zillii,1390,Redbelly tilapia,freshwater|brackish,benthopelagic,40,SL,34290,,,,300,3799,7,164,,,1,7,4967,93285,https://fishbase.se/summary/1390,CC BY-NC 4.0
+corica-laciniata,1565,Bangkok river sprat,freshwater|brackish,pelagic,7,SL,12693,,,,,,,,,,,,,188,https://fishbase.se/summary/1565,CC BY-NC 4.0
+corica-soborna,1566,Ganges river sprat,freshwater|brackish|marine,pelagic-neritic,5.3,TL,116918,,,,,,,,,,,,,188,https://fishbase.se/summary/1566,CC BY-NC 4.0
+cosmochilus-cardinalis,27255,,freshwater,demersal,32.6,SL,13216,,,,2000,45536,,,,,,,,13216,https://fishbase.se/summary/27255,CC BY-NC 4.0
+cosmochilus-harmandi,27101,,freshwater,benthopelagic,100,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27101,CC BY-NC 4.0
+cosmochilus-nanlaensis,58237,,freshwater,benthopelagic,8,SL,39379,,,,,,,,,,,,,39379,https://fishbase.se/summary/58237,CC BY-NC 4.0
+creteuchiloglanis-kamengensis,51011,,freshwater,benthopelagic,19.8,SL,45661,,,,,,,,,,,,,27962,https://fishbase.se/summary/51011,CC BY-NC 4.0
+creteuchiloglanis-longipectoralis,66181,,freshwater,benthopelagic,19.85,SL,87311,,,,,,,,,,,,,87311,https://fishbase.se/summary/66181,CC BY-NC 4.0
+crossocheilus-atrilimes,57689,,freshwater,benthopelagic,16.4,TL,111297,,,,32.7,111297,,,,,,,,36949,https://fishbase.se/summary/57689,CC BY-NC 4.0
+crossocheilus-cobitis,17376,,freshwater,benthopelagic,14.8,TL,7050,,,,,,,,,,,,,43281,https://fishbase.se/summary/17376,CC BY-NC 4.0
+crossocheilus-oblongus,12063,Siamese flying fox,freshwater,benthopelagic,16,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/12063,CC BY-NC 4.0
+crossocheilus-reticulatus,27162,,freshwater,benthopelagic,17,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27162,CC BY-NC 4.0
+cryptarius-daugueti,26766,,freshwater,demersal,26,TL,12693,,,,,,,,,,,,,58032,https://fishbase.se/summary/26766,CC BY-NC 4.0
+cryptarius-truncatus,23385,,freshwater|brackish,demersal,42,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/23385,CC BY-NC 4.0
+cryptocentrus-caeruleomaculatus,25798,Blue-speckled prawn-goby,marine,reef-associated,10,SL,48637,,,,,,,,,,0,30,90102,9710,https://fishbase.se/summary/25798,CC BY-NC 4.0
+cryptocentrus-callopterus,59824,,brackish|marine,demersal,,,,,,,,,,,,,,,,36648,https://fishbase.se/summary/59824,CC BY-NC 4.0
+cryptocentrus-cyanospilotus,66996,Bluespot shrimpgoby,marine,reef-associated,4.13,SL,92356,4.11,SL,92356,,,,,,,2,18,92356,92356,https://fishbase.se/summary/66996,CC BY-NC 4.0
+cryptocentrus-wehrlei,59826,,brackish|marine,demersal,,,,,,,,,,,,,,,,36648,https://fishbase.se/summary/59826,CC BY-NC 4.0
+ctenopharyngodon-idella,79,Grass carp,freshwater|brackish,benthopelagic,150,TL,30578,,,,45000,52193,21,48,,,0,30,6898,48,https://fishbase.se/summary/79,CC BY-NC 4.0
+culter-alburnus,46708,,freshwater,benthopelagic,92.8,FL,93874,,,,600,56557,,,,,,,,13397,https://fishbase.se/summary/46708,CC BY-NC 4.0
+culter-flavipinnis,54671,,freshwater,benthopelagic,,,,,,,,,,,,,,,,44416,https://fishbase.se/summary/54671,CC BY-NC 4.0
+cyclocheilichthys-apogon,10313,Beardless barb,freshwater,benthopelagic,28.7,TL,108878,,,,340.6,108878,,,,,,,,12693,https://fishbase.se/summary/10313,CC BY-NC 4.0
+cyclocheilichthys-armatus,16120,,freshwater,benthopelagic,23,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/16120,CC BY-NC 4.0
+cyclocheilichthys-enoplos,14495,,freshwater,benthopelagic,74,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/14495,CC BY-NC 4.0
+cyclocheilichthys-furcatus,27103,,freshwater,benthopelagic,60,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27103,CC BY-NC 4.0
+cyclocheilichthys-heteronema,16126,,freshwater,benthopelagic,12,SL,12693,,,,,,,,,,,,,56749,https://fishbase.se/summary/16126,CC BY-NC 4.0
+cyclocheilichthys-lagleri,27106,,freshwater,benthopelagic,15,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27106,CC BY-NC 4.0
+cynoglossus-abbreviatus,10522,Three-lined tongue sole,marine,demersal,37.9,SL,33837,,,,251.8,124479,,,,,20,85,11230,5297,https://fishbase.se/summary/10522,CC BY-NC 4.0
+cynoglossus-arel,7523,Largescale tonguesole,brackish|marine,demersal,40,TL,11441,,,,,,,,,,9,125,9895,559,https://fishbase.se/summary/7523,CC BY-NC 4.0
+cynoglossus-bilineatus,5455,Fourlined tonguesole,brackish|marine,demersal,44,SL,559,,,,61.9,124479,,,,,10,400,11441,5297,https://fishbase.se/summary/5455,CC BY-NC 4.0
+cynoglossus-cynoglossus,5456,Bengal tongue sole,brackish|marine,demersal,20,TL,9895,,,,,,,,,,,,,2107,https://fishbase.se/summary/5456,CC BY-NC 4.0
+cynoglossus-feldmanni,17165,River tonguesole,freshwater,demersal,25,SL,12693,,,,,,,,,,,,,5297,https://fishbase.se/summary/17165,CC BY-NC 4.0
+cynoglossus-gracilis,17174,,brackish|marine,demersal,31.05,SL,33837,,,,152,124725,,,,,,,,5297,https://fishbase.se/summary/17174,CC BY-NC 4.0
+cynoglossus-lida,5489,Roughscale tonguesole,marine,demersal,21.3,SL,5297,,,,,,,,,,3,30,90102,5297,https://fishbase.se/summary/5489,CC BY-NC 4.0
+cynoglossus-lingua,8238,Long tongue sole,freshwater|brackish|marine,demersal,45,TL,11298,,,,,,,,,,10,961,9494,5297,https://fishbase.se/summary/8238,CC BY-NC 4.0
+cynoglossus-microlepis,17176,Smallscale tonguesole,freshwater,demersal,32.5,SL,7050,,,,,,,,,,,,,5297,https://fishbase.se/summary/17176,CC BY-NC 4.0
+cynoglossus-puncticeps,4807,Speckled tonguesole,freshwater|brackish|marine,demersal,35,SL,48637,,,,,,,,,,1,140,9895,9895,https://fishbase.se/summary/4807,CC BY-NC 4.0
+cynoglossus-trulla,9243,Macau sole,freshwater|brackish|marine,demersal,45,SL,5297,,,,,,,,,,,,,12693,https://fishbase.se/summary/9243,CC BY-NC 4.0
+cyprinus-barbatus,14474,,freshwater,benthopelagic,35,OT,26563,,,,,,,,,,,,,45623,https://fishbase.se/summary/14474,CC BY-NC 4.0
+cyprinus-carpio,1450,Common carp,freshwater|brackish,benthopelagic,120,TL,27549,,,,40090,72380,38,72479,47,274,0,29,120823,59043,https://fishbase.se/summary/1450,CC BY-NC 4.0
+cyprinus-chilia,52958,,freshwater,benthopelagic,16.8,TL,112059,,,,,,,,,,,,,45623,https://fishbase.se/summary/52958,CC BY-NC 4.0
+cyprinus-daliensis,56228,,freshwater,benthopelagic,24.5,SL,45620,,,,,,,,,,,,,38630,https://fishbase.se/summary/56228,CC BY-NC 4.0
+cyprinus-longipectoralis,14472,,freshwater,benthopelagic,35,OT,26563,,,,,,,,,,,,,26563,https://fishbase.se/summary/14472,CC BY-NC 4.0
+cyprinus-megalophthalmus,58084,,freshwater,benthopelagic,24.2,SL,45623,,,,,,,,,,,,,38630,https://fishbase.se/summary/58084,CC BY-NC 4.0
+cyprinus-pellegrini,14473,Barbless carp,freshwater,benthopelagic,,TL,,,,,,,,,,,,,,45623,https://fishbase.se/summary/14473,CC BY-NC 4.0
+cyprinus-rubrofuscus,59920,,freshwater|brackish,benthopelagic,28,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/59920,CC BY-NC 4.0
+cypselurus-poecilopterus,5122,Yellowing flyingfish,marine,pelagic-neritic,27,TL,30874,,,,,,,,,,0,20,9839,27313,https://fishbase.se/summary/5122,CC BY-NC 4.0
+danio-albolineatus,10824,Pearl danio,freshwater,benthopelagic,9.58,TL,125890,,,,10.52,125890,,,,,,,,37788,https://fishbase.se/summary/10824,CC BY-NC 4.0
+danio-roseus,58017,,freshwater,benthopelagic,3.65,SL,37789,,,,,,,,,,,,,37789,https://fishbase.se/summary/58017,CC BY-NC 4.0
+datnioides-microlepis,14506,Finescale tigerfish,freshwater,benthopelagic,55,TL,118477,,,,10000,9497,,,,,,,,10425,https://fishbase.se/summary/14506,CC BY-NC 4.0
+datnioides-polota,14698,,freshwater|brackish,benthopelagic,30,SL,4833,,,,,,,,,,,,,10425,https://fishbase.se/summary/14698,CC BY-NC 4.0
+datnioides-pulcher,50395,Siamese tiger perch,freshwater,benthopelagic,40,SL,43281,,,,,,,,,,,,,27732,https://fishbase.se/summary/50395,CC BY-NC 4.0
+datnioides-undecimradiatus,16200,Mekong tiger perch,freshwater,benthopelagic,40,SL,30857,,,,,,,,,,,,,10425,https://fishbase.se/summary/16200,CC BY-NC 4.0
+dendrophysa-russelii,4560,Goatee croaker,freshwater|brackish|marine,demersal,38.3,TL,122095,,,,,,,,,,,,,3490,https://fishbase.se/summary/4560,CC BY-NC 4.0
+dermogenys-orientalis,23406,,freshwater|brackish,pelagic,,SL,,,,,,,,,,,,,,7050,https://fishbase.se/summary/23406,CC BY-NC 4.0
+dermogenys-pusilla,11298,Wrestling halfbeak,freshwater|brackish|marine,pelagic-neritic,16.1,TL,111275,,,,,,,,,,,,,94476,https://fishbase.se/summary/11298,CC BY-NC 4.0
+dermogenys-siamensis,60230,,freshwater,pelagic,4,SL,43281,6,SL,43281,,,,,,,,,,43281,https://fishbase.se/summary/60230,CC BY-NC 4.0
+desmopuntius-johorensis,10808,Striped barb,freshwater,benthopelagic,12,TL,7050,,,,,,,,,,,,,94476,https://fishbase.se/summary/10808,CC BY-NC 4.0
+desmopuntius-pentazona,12143,Fiveband barb,freshwater,benthopelagic,8.8,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/12143,CC BY-NC 4.0
+devario-acrostomus,58023,,freshwater,benthopelagic,11.3,TL,125890,,,,18.3,125890,,,,,,,,38392,https://fishbase.se/summary/58023,CC BY-NC 4.0
+devario-aequipinnatus,10829,Giant danio,freshwater,pelagic,15,TL,4832,,,,,,,,,,,,,38392,https://fishbase.se/summary/10829,CC BY-NC 4.0
+devario-annandalei,24380,,freshwater,benthopelagic,,SL,,,,,,,,,,,,,,38392,https://fishbase.se/summary/24380,CC BY-NC 4.0
+devario-apopyris,58021,,freshwater,benthopelagic,3.83,SL,37788,,,,,,,,,,,,,37788,https://fishbase.se/summary/58021,CC BY-NC 4.0
+devario-browni,61461,,freshwater,pelagic,,SL,,,,,,,,,,,,,,38392,https://fishbase.se/summary/61461,CC BY-NC 4.0
+devario-chrysotaeniatus,55989,,freshwater,benthopelagic,7.1,SL,37787,,,,,,,,,,,,,37787,https://fishbase.se/summary/55989,CC BY-NC 4.0
+devario-fangfangae,57690,,freshwater,benthopelagic,6.81,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57690,CC BY-NC 4.0
+devario-gibber,57691,,freshwater,benthopelagic,6.5,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57691,CC BY-NC 4.0
+devario-laoensis,27059,,freshwater,benthopelagic,8,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27059,CC BY-NC 4.0
+devario-leptos,58022,,freshwater,benthopelagic,5.19,SL,37788,,,,,,,,,,,,,37788,https://fishbase.se/summary/58022,CC BY-NC 4.0
+devario-regina,24395,,freshwater,benthopelagic,10.8,TL,124153,,,,11.2,111297,,,,,,,,4832,https://fishbase.se/summary/24395,CC BY-NC 4.0
+devario-salmonatus,57692,,freshwater,benthopelagic,4.47,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57692,CC BY-NC 4.0
+deveximentum-hanedai,24805,,brackish|marine,demersal,9.1,TL,115178,,,,12.77,115178,,,,,,,,7050,https://fishbase.se/summary/24805,CC BY-NC 4.0
+dichotomyctere-fluviatilis,11270,Green pufferfish,freshwater|brackish,demersal,17,TL,4833,,,,,,,,,,,,,12693,https://fishbase.se/summary/11270,CC BY-NC 4.0
+dichotomyctere-nigroviridis,7763,Spotted green pufferfish,freshwater|brackish,demersal,17,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/7763,CC BY-NC 4.0
+dichotomyctere-ocellatus,25175,Eyespot pufferfish,freshwater,demersal,8,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/25175,CC BY-NC 4.0
+discherodontus-ashmeadi,27108,,freshwater,benthopelagic,13.6,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/27108,CC BY-NC 4.0
+discherodontus-halei,6093,,freshwater,benthopelagic,10.5,TL,2059,,,,,,,,,,,,,26580,https://fishbase.se/summary/6093,CC BY-NC 4.0
+discherodontus-parvus,54710,,freshwater,benthopelagic,6.7,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/54710,CC BY-NC 4.0
+discherodontus-schroederi,54673,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/54673,CC BY-NC 4.0
+discogobio-laticeps,52292,,freshwater,benthopelagic,14.1,SL,93153,,,,,,,,,,,,,38450,https://fishbase.se/summary/52292,CC BY-NC 4.0
+doryichthys-boaja,11773,,freshwater,benthopelagic,41,SL,7050,,,,,,,,,,,,,5316,https://fishbase.se/summary/11773,CC BY-NC 4.0
+doryichthys-contiguus,57777,,freshwater,benthopelagic,10.98,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57777,CC BY-NC 4.0
+doryichthys-deokhatoides,11775,,freshwater,benthopelagic,18.5,SL,7050,,,,,,,,,,,,,5316,https://fishbase.se/summary/11775,CC BY-NC 4.0
+doryichthys-martensii,11807,,freshwater,benthopelagic,15,SL,5316,,,,,,,,,,,,,5316,https://fishbase.se/summary/11807,CC BY-NC 4.0
+drepane-longimana,7692,Concertina fish,brackish|marine,reef-associated,50,TL,9800,,,,2866,126702,,,,,26,85,122480,9800,https://fishbase.se/summary/7692,CC BY-NC 4.0
+drepane-punctata,454,Spotted sicklefish,freshwater|brackish|marine,reef-associated,50,TL,9710,,,,,,,,,,10,49,86942,7338,https://fishbase.se/summary/454,CC BY-NC 4.0
+drombus-globiceps,25070,Kranji drombus,freshwater|brackish|marine,demersal,4.3,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25070,CC BY-NC 4.0
+eleotris-acanthopomus,11794,Spinecheek gudgeon,freshwater|brackish|marine,demersal,14,SL,44894,,,,,,,,,,0,5,86942,7050,https://fishbase.se/summary/11794,CC BY-NC 4.0
+eleotris-fusca,8034,Dusky sleeper,freshwater|brackish|marine,demersal,26,TL,5493,,,,,,,,,,0,5,86942,6802,https://fishbase.se/summary/8034,CC BY-NC 4.0
+eleotris-melanosoma,10013,Broadhead sleeper,freshwater|brackish|marine,demersal,26,SL,4967,,,,,,,,,,0,5,86942,6802,https://fishbase.se/summary/10013,CC BY-NC 4.0
+eleutheronema-tetradactylum,340,Fourfinger threadfin,freshwater|brackish|marine,pelagic-neritic,200,TL,3479,,,,145000,4965,,,,,0,23,6390,41639,https://fishbase.se/summary/340,CC BY-NC 4.0
+ellochelon-vaigiensis,5656,Squaretail mullet,freshwater|brackish|marine,reef-associated,63,TL,9710,,,,,,,,,,0,5,89972,1602,https://fishbase.se/summary/5656,CC BY-NC 4.0
+elops-hawaiensis,6415,Hawaiian ladyfish,freshwater|brackish|marine,pelagic-neritic,120,SL,44894,,,,10060,6736,,,,,1,30,6898,10983,https://fishbase.se/summary/6415,CC BY-NC 4.0
+elops-machnata,5512,Tenpounder,brackish|marine,pelagic-neritic,118,FL,40637,,,,10800,40637,,,,,,,,3968,https://fishbase.se/summary/5512,CC BY-NC 4.0
+enteromius-huguenyi,57969,,freshwater,pelagic,5.3,TL,35810,,,,,,,,,,,,,35810,https://fishbase.se/summary/57969,CC BY-NC 4.0
+epalzeorhynchos-bicolor,10835,Redtail sharkminnow,freshwater,demersal,13,TL,118477,,,,,,,,,,,,,28024,https://fishbase.se/summary/10835,CC BY-NC 4.0
+epalzeorhynchos-frenatum,12069,Rainbow sharkminnow,freshwater,benthopelagic,15,TL,1672,,,,,,,,,,,,,27732,https://fishbase.se/summary/12069,CC BY-NC 4.0
+epalzeorhynchos-kalopterum,10832,Flying fox,freshwater,demersal,16,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/10832,CC BY-NC 4.0
+epalzeorhynchos-munense,27163,,freshwater,benthopelagic,9.3,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/27163,CC BY-NC 4.0
+epinephelus-areolatus,5367,Areolate grouper,marine,reef-associated,47,TL,27266,,,,1400,27266,15,27352,,,6,200,2334,5222,https://fishbase.se/summary/5367,CC BY-NC 4.0
+epinephelus-bleekeri,7333,Duskytail grouper,marine,demersal,76,TL,2852,,,,,,,,,,30,105,89707,5222,https://fishbase.se/summary/7333,CC BY-NC 4.0
+epinephelus-coioides,6465,Orange-spotted grouper,brackish|marine,reef-associated,120,TL,47613,,,,15000,11228,22,3627,,,1,100,167,5222,https://fishbase.se/summary/6465,CC BY-NC 4.0
+epinephelus-erythrurus,7343,Cloudy grouper,brackish|marine,reef-associated,45,TL,48635,,,,,,,,,,1,20,90102,5222,https://fishbase.se/summary/7343,CC BY-NC 4.0
+epinephelus-sexfasciatus,4825,Sixbar grouper,marine,reef-associated,40,TL,48635,,,,,,,,,,10,80,5222,5222,https://fishbase.se/summary/4825,CC BY-NC 4.0
+escualosa-elongata,1521,Slender white sardine,marine,pelagic-neritic,6.7,SL,188,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1521,CC BY-NC 4.0
+escualosa-thoracata,1522,White sardine,freshwater|brackish|marine,pelagic-neritic,10,SL,188,,,,,,1,43081,,,0,50,188,188,https://fishbase.se/summary/1522,CC BY-NC 4.0
+esomus-danrica,5150,Flying barb,freshwater|brackish,benthopelagic,13,TL,6398,,,,,,,,,,,,,4832,https://fishbase.se/summary/5150,CC BY-NC 4.0
+esomus-longimanus,27062,Mekong flying barb,freshwater,benthopelagic,8,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/27062,CC BY-NC 4.0
+esomus-metallicus,16176,,freshwater|brackish,benthopelagic,7.5,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/16176,CC BY-NC 4.0
+eubleekeria-splendens,4454,Splendid ponyfish,brackish|marine,demersal,23,TL,12260,,,,,,2.3,4544,,,10,100,12260,75583,https://fishbase.se/summary/4454,CC BY-NC 4.0
+eugnathogobius-illotus,59256,,freshwater|brackish|marine,demersal,,,,,,,,,,,,,,,,80545,https://fishbase.se/summary/59256,CC BY-NC 4.0
+eugnathogobius-kabilia,25079,,freshwater|brackish,demersal,3.6,TL,7050,,,,,,,,,,,,,43716,https://fishbase.se/summary/25079,CC BY-NC 4.0
+eugnathogobius-microps,59866,,freshwater|brackish,demersal,2.65,SL,43716,,,,,,,,,,,,,43716,https://fishbase.se/summary/59866,CC BY-NC 4.0
+eugnathogobius-siamensis,26857,,freshwater,demersal,4,TL,12693,,,,,,,,,,,,,80545,https://fishbase.se/summary/26857,CC BY-NC 4.0
+eugnathogobius-variegatus,59238,,brackish|marine,demersal,,,,,,,,,,,,,,,,80545,https://fishbase.se/summary/59238,CC BY-NC 4.0
+euristhmus-nudiceps,10732,Naked-headed catfish,freshwater|brackish|marine,demersal,33,TL,3132,,,,,,,,,,,,,3132,https://fishbase.se/summary/10732,CC BY-NC 4.0
+exyrias-puntang,377,Puntang goby,brackish|marine,reef-associated,16.2,TL,11344,,,,,,,,,,0,5,90102,403,https://fishbase.se/summary/377,CC BY-NC 4.0
+favonigobius-reichei,9945,Indo-Pacific tropical sand goby,freshwater|brackish|marine,demersal,8.3,TL,7050,,,,,,,,,,0,5,90102,7050,https://fishbase.se/summary/9945,CC BY-NC 4.0
+filimanus-heptadactyla,13530,Sevenfinger threadfin,brackish|marine,demersal,38,TL,57343,,,,,,,,,,,,,57343,https://fishbase.se/summary/13530,CC BY-NC 4.0
+fluvitrygon-oxyrhynchus,15392,Marbled whipray,freshwater|brackish,demersal,36,WD,9840,,,,,,,,,,,,,9840,https://fishbase.se/summary/15392,CC BY-NC 4.0
+fluvitrygon-signifer,7982,White-rimmed stingray,freshwater|brackish,benthopelagic,60,WD,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/7982,CC BY-NC 4.0
+folifer-brevifilis,54953,,freshwater|brackish,benthopelagic,40.5,TL,111299,,,,626.2,111299,,,,,,,,43281,https://fishbase.se/summary/54953,CC BY-NC 4.0
+gambusia-affinis,3215,Mosquitofish,freshwater|brackish,benthopelagic,5.1,TL,50932,7,TL,50932,,,3,796,,,,,,5723,https://fishbase.se/summary/3215,CC BY-NC 4.0
+garra-cyclostomata,60234,,freshwater,benthopelagic,15,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60234,CC BY-NC 4.0
+garra-cyrano,57693,,freshwater,benthopelagic,10.3,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57693,CC BY-NC 4.0
+garra-fisheri,27166,,freshwater,benthopelagic,5,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27166,CC BY-NC 4.0
+garra-fuliginosa,27167,,freshwater,benthopelagic,18,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27167,CC BY-NC 4.0
+garra-mirofrontis,60455,,freshwater,benthopelagic,8.2,SL,45621,,,,,,,,,,,,,45621,https://fishbase.se/summary/60455,CC BY-NC 4.0
+garra-nasuta,24479,,freshwater,benthopelagic,20,NG,94495,,,,,,,,,,,,,41236,https://fishbase.se/summary/24479,CC BY-NC 4.0
+garra-orientalis,14456,,freshwater,benthopelagic,20,TL,111347,,,,111,111347,,,,,,,,9671,https://fishbase.se/summary/14456,CC BY-NC 4.0
+garra-poilanei,62422,,freshwater,benthopelagic,,,,,,,,,,,,,,,,44416,https://fishbase.se/summary/62422,CC BY-NC 4.0
+gazza-minuta,4462,Toothpony,brackish|marine,demersal,21,FL,5525,,,,,,,,,,10,110,12260,3424,https://fishbase.se/summary/4462,CC BY-NC 4.0
+gerres-decacanthus,55175,Small Chinese silver-biddy,freshwater|brackish|marine,benthopelagic,9.1,SL,30392,,,,9.99,124712,,,,,1,10,39283,30392,https://fishbase.se/summary/55175,CC BY-NC 4.0
+gerres-erythrourus,5800,Deep-bodied mojarra,brackish|marine,reef-associated,30,TL,12915,,,,,,,,,,1,40,1602,28029,https://fishbase.se/summary/5800,CC BY-NC 4.0
+gerres-filamentosus,4463,Whipfin silver-biddy,freshwater|brackish|marine,demersal,39,TL,116875,,,,,,,,,,1,50,4372,3409,https://fishbase.se/summary/4463,CC BY-NC 4.0
+gerres-infasciatus,50593,Nonbanded whipfin mojarra,marine,pelagic-neritic,15.3,SL,103159,,,,,,,,,,,,,27326,https://fishbase.se/summary/50593,CC BY-NC 4.0
+gerres-limbatus,14295,Saddleback silver-biddy,brackish|marine,demersal,15,TL,3409,,,,,,,,,,,,,41524,https://fishbase.se/summary/14295,CC BY-NC 4.0
+gerres-longirostris,7699,Strongspine silver-biddy,freshwater|brackish|marine,reef-associated,44.5,TL,90102,,,,,,,,,,0,50,86942,41108,https://fishbase.se/summary/7699,CC BY-NC 4.0
+gerres-oyena,5996,Common silver-biddy,brackish|marine,reef-associated,30,TL,4323,,,,,,,,,,0,20,11441,35850,https://fishbase.se/summary/5996,CC BY-NC 4.0
+glossogobius-aureus,8250,Golden tank goby,freshwater|brackish,demersal,25,SL,7050,,,,,,,,,,,,,5259,https://fishbase.se/summary/8250,CC BY-NC 4.0
+glossogobius-bicirrhosus,11804,Bearded flathead goby,freshwater|brackish|marine,demersal,9,SL,44894,,,,,,,,,,,,,7050,https://fishbase.se/summary/11804,CC BY-NC 4.0
+glossogobius-giuris,4833,Tank goby,freshwater|brackish|marine,benthopelagic,50,SL,4967,,,,,,,,,,0,5,86942,4343,https://fishbase.se/summary/4833,CC BY-NC 4.0
+glossogobius-koragensis,26506,Koragu tank goby,freshwater,demersal,25,,12693,,,,,,,,,,,,,2847,https://fishbase.se/summary/26506,CC BY-NC 4.0
+glossogobius-sparsipapillus,26841,Linecheek tank goby,brackish,demersal,12,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26841,CC BY-NC 4.0
+glyptothorax-buchanani,26976,,freshwater,benthopelagic,,,,,,,,,,,,,,,,12041,https://fishbase.se/summary/26976,CC BY-NC 4.0
+glyptothorax-coracinus,64621,,freshwater,demersal,8.24,SL,78392,,,,,,,,,,,,,78392,https://fishbase.se/summary/64621,CC BY-NC 4.0
+glyptothorax-deqinensis,56085,,freshwater,benthopelagic,13.2,SL,33800,,,,,,,,,,,,,33800,https://fishbase.se/summary/56085,CC BY-NC 4.0
+glyptothorax-filicatus,64719,,freshwater,demersal,9.19,SL,79574,,,,,,,,,,,,,79574,https://fishbase.se/summary/64719,CC BY-NC 4.0
+glyptothorax-fuscus,26754,,freshwater,demersal,12.1,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/26754,CC BY-NC 4.0
+glyptothorax-honghensis,60151,,freshwater,benthopelagic,8.8,SL,43281,,,,,,,,,,,,,44416,https://fishbase.se/summary/60151,CC BY-NC 4.0
+glyptothorax-horai,67432,,freshwater,demersal,,,,,,,,,,,,,,,,94476,https://fishbase.se/summary/67432,CC BY-NC 4.0
+glyptothorax-lampris,26757,,freshwater,benthopelagic,12.1,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/26757,CC BY-NC 4.0
+glyptothorax-laosensis,26760,,freshwater,benthopelagic,10.8,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/26760,CC BY-NC 4.0
+glyptothorax-macromaculatus,50402,,freshwater,demersal,16.08,SL,82596,,,,,,,,,,,,,94476,https://fishbase.se/summary/50402,CC BY-NC 4.0
+glyptothorax-major,23319,,freshwater,demersal,14.4,TL,7050,,,,,,,,,,,,,12693,https://fishbase.se/summary/23319,CC BY-NC 4.0
+glyptothorax-platypogonides,23322,,freshwater,benthopelagic,12.3,TL,125890,,,,11.85,125890,,,,,,,,128699,https://fishbase.se/summary/23322,CC BY-NC 4.0
+glyptothorax-porrectus,70409,,freshwater,demersal,11.94,SL,117341,,,,,,,,,,,,,117341,https://fishbase.se/summary/70409,CC BY-NC 4.0
+glyptothorax-siamensis,62706,,freshwater,demersal,13.9,TL,111297,,,,24.7,111297,,,,,,,,56938,https://fishbase.se/summary/62706,CC BY-NC 4.0
+glyptothorax-trilineatus,13385,Three-lined catfish,freshwater,benthopelagic,30,TL,41236,,,,,,,,,,,,,4833,https://fishbase.se/summary/13385,CC BY-NC 4.0
+glyptothorax-zanaensis,50501,,freshwater,demersal,11.51,SL,82596,,,,,,,,,,,,,27732,https://fishbase.se/summary/50501,CC BY-NC 4.0
+gobiobotia-longibarba,54987,,freshwater,benthopelagic,,TL,,,,,,,,,,,,,,27116,https://fishbase.se/summary/54987,CC BY-NC 4.0
+gobiobotia-meridionalis,65251,,freshwater,benthopelagic,13.3,TL,124710,,,,,,,,,,,,,83352,https://fishbase.se/summary/65251,CC BY-NC 4.0
+gobiobotia-yuanjiangensis,61692,,freshwater,demersal,,,,,,,,,,,,,,,,44416,https://fishbase.se/summary/61692,CC BY-NC 4.0
+gobiopsis-macrostoma,25241,Longjaw goby,freshwater|brackish|marine,demersal,10,SL,12693,,,,,,,,,,0,4,90102,4833,https://fishbase.se/summary/25241,CC BY-NC 4.0
+gobiopterus-brachypterus,25075,,freshwater|brackish,benthopelagic,2.9,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25075,CC BY-NC 4.0
+gobiopterus-chuno,25076,,freshwater|brackish,demersal,3,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/25076,CC BY-NC 4.0
+gobius-bontii,11660,,freshwater|brackish|marine,demersal,7.2,TL,4343,,,,,,,,,,,,,4343,https://fishbase.se/summary/11660,CC BY-NC 4.0
+grammoplites-knappi,15208,,marine,demersal,30,TL,9790,,,,,,,,,,,,,9790,https://fishbase.se/summary/15208,CC BY-NC 4.0
+grammoplites-scaber,10309,Rough flathead,brackish|marine,demersal,30,TL,9790,,,,,,,,,,45,90,68964,5999,https://fishbase.se/summary/10309,CC BY-NC 4.0
+gymnocypris-firmispinatus,56080,,freshwater,benthopelagic,16.2,SL,33800,24.2,TL,33800,,,,,,,,,,33800,https://fishbase.se/summary/56080,CC BY-NC 4.0
+gymnocypris-potanini,55384,,freshwater,benthopelagic,15.9,SL,111740,,,,49.7,111740,,,,,,,,38630,https://fishbase.se/summary/55384,CC BY-NC 4.0
+gymnodanio-strigatus,58236,,freshwater,benthopelagic,6.5,SL,39378,,,,,,,,,,,,,39378,https://fishbase.se/summary/58236,CC BY-NC 4.0
+gymnothorax-pictus,6395,Paintspotted moray,brackish|marine,reef-associated,140,TL,30573,,,,,,,,,,0,100,26165,6934,https://fishbase.se/summary/6395,CC BY-NC 4.0
+gymnothorax-pseudothyrsoideus,5395,Highfin moray,marine,reef-associated,80,TL,2334,,,,,,,,,,0,20,86942,6934,https://fishbase.se/summary/5395,CC BY-NC 4.0
+gymnothorax-tile,17266,Indian mud moray,freshwater|brackish|marine,demersal,60,TL,7050,,,,,,,,,,1,10,90102,7050,https://fishbase.se/summary/17266,CC BY-NC 4.0
+gymnura-poecilura,8260,Long-tailed butterfly ray,marine,demersal,250,WD,30573,,,,,,,,,,,,,30573,https://fishbase.se/summary/8260,CC BY-NC 4.0
+gyrinocheilus-aymonieri,12298,Siamese algae-eater,freshwater,demersal,28,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/12298,CC BY-NC 4.0
+gyrinocheilus-pennocki,27179,Spotted algae eater,freshwater,demersal,28,SL,30857,,,,,,,,,,,,,13074,https://fishbase.se/summary/27179,CC BY-NC 4.0
+hampala-dispar,16178,,freshwater,benthopelagic,35,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/16178,CC BY-NC 4.0
+hampala-macrolepidota,4803,Hampala barb,freshwater,benthopelagic,70,SL,2686,,,,,,,,,,,,,2091,https://fishbase.se/summary/4803,CC BY-NC 4.0
+haplochromis-niloticus,6796,,freshwater,benthopelagic,10.2,SL,4983,,,,,,,,,,,,,4983,https://fishbase.se/summary/6796,CC BY-NC 4.0
+harpadon-nehereus,260,Bombay-duck,brackish|marine,benthopelagic,60.97,TL,43449,,,,,,,,,,,,,3417,https://fishbase.se/summary/260,CC BY-NC 4.0
+harpadon-translucens,10735,Glassy Bombay duck,brackish|marine,demersal,70,TL,3132,,,,,,,,,,1,75,75154,3132,https://fishbase.se/summary/10735,CC BY-NC 4.0
+helicophagus-leptorhynchus,58238,,freshwater,demersal,47.2,SL,43281,,,,,,,,,,,,,39387,https://fishbase.se/summary/58238,CC BY-NC 4.0
+helicophagus-waandersii,14226,,freshwater,demersal,70,TL,37771,,,,,,,,,,,,,7432,https://fishbase.se/summary/14226,CC BY-NC 4.0
+hemiarius-harmandi,51766,,freshwater|brackish|marine,benthopelagic,12,TL,58022,,,,,,,,,,,,,58022,https://fishbase.se/summary/51766,CC BY-NC 4.0
+hemiarius-stormii,23388,Armoured sea catfish,freshwater|brackish|marine,demersal,50,TL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/23388,CC BY-NC 4.0
+hemiarius-verrucosus,63326,,freshwater,demersal,80,TL,58784,,,,,,,,,,,,,58022,https://fishbase.se/summary/63326,CC BY-NC 4.0
+hemibagrus-filamentus,58032,,freshwater|brackish,benthopelagic,50,TL,12693,,,,,,,,,,,,,38441,https://fishbase.se/summary/58032,CC BY-NC 4.0
+hemibagrus-guttatus,14479,,freshwater,demersal,73.1,SL,115027,,,,4892,115027,,,,,,,,43281,https://fishbase.se/summary/14479,CC BY-NC 4.0
+hemibagrus-hoevenii,27392,,freshwater|brackish,demersal,35,SL,37837,,,,,,,,,,,,,37837,https://fishbase.se/summary/27392,CC BY-NC 4.0
+hemibagrus-microphthalmus,13307,,freshwater|brackish,demersal,150,NG,94495,,,,80000,9497,,,,,,,,41209,https://fishbase.se/summary/13307,CC BY-NC 4.0
+hemibagrus-nemurus,5427,Asian redtail catfish,freshwater|brackish,benthopelagic,65,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/5427,CC BY-NC 4.0
+hemibagrus-planiceps,23078,,freshwater,demersal,33.5,TL,7050,,,,,,,,,,,,,13218,https://fishbase.se/summary/23078,CC BY-NC 4.0
+hemibagrus-pluriradiatus,50977,,freshwater,demersal,21.6,SL,33423,,,,,,,,,,,,,43281,https://fishbase.se/summary/50977,CC BY-NC 4.0
+hemibagrus-spilopterus,58037,,freshwater,demersal,30.91,SL,38441,,,,,,,,,,,,,38441,https://fishbase.se/summary/58037,CC BY-NC 4.0
+hemibagrus-wyckii,16107,,freshwater,demersal,90,TL,130031,,,,,,,,,,,,,38441,https://fishbase.se/summary/16107,CC BY-NC 4.0
+hemibagrus-wyckioides,26973,,freshwater,demersal,130,TL,30857,,,,,,,,,,,,,38441,https://fishbase.se/summary/26973,CC BY-NC 4.0
+hemibarbus-labeo,17301,Barbel steed,freshwater,benthopelagic,67,TL,126870,,,,3000,56557,15,56557,,,5,20,6898,41299,https://fishbase.se/summary/17301,CC BY-NC 4.0
+hemibarbus-macracanthus,14402,,freshwater,benthopelagic,30,TL,9671,,,,,,,,,,,,,9671,https://fishbase.se/summary/14402,CC BY-NC 4.0
+hemibarbus-maculatus,4752,Spotted steed,freshwater,benthopelagic,47,TL,1441,34.3,TL,1441,1700,56557,,,,,,,,57778,https://fishbase.se/summary/4752,CC BY-NC 4.0
+hemibarbus-medius,55967,,freshwater,benthopelagic,26.2,TL,96512,,,,,,,,,,,,,33792,https://fishbase.se/summary/55967,CC BY-NC 4.0
+hemiculter-krempfi,54677,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/54677,CC BY-NC 4.0
+hemiculter-leucisculus,4755,Sharpbelly,freshwater|brackish,benthopelagic,29,TL,128900,,,,232.3,128900,,,,,0,10,6898,1441,https://fishbase.se/summary/4755,CC BY-NC 4.0
+hemiculterella-macrolepis,50437,,freshwater,benthopelagic,13.5,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50437,CC BY-NC 4.0
+hemigobius-hoevenii,25078,Banded mulletgoby,freshwater|brackish|marine,demersal,6,TL,7050,,,,,,,,,,0,5,86942,44011,https://fishbase.se/summary/25078,CC BY-NC 4.0
+hemigobius-mingi,59870,,brackish|marine,benthopelagic,5.5,SL,43716,,,,,,,,,,,,,44011,https://fishbase.se/summary/59870,CC BY-NC 4.0
+hemimyzon-confluens,57704,,freshwater,demersal,4.65,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57704,CC BY-NC 4.0
+hemimyzon-ecdyonuroides,59734,,freshwater,benthopelagic,4.21,SL,42935,,,,,,,,,,,,,42935,https://fishbase.se/summary/59734,CC BY-NC 4.0
+hemimyzon-khonensis,57705,,freshwater,demersal,5.07,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57705,CC BY-NC 4.0
+hemimyzon-papilio,50377,,freshwater,benthopelagic,5.92,SL,42935,,,,,,,,,,,,,43281,https://fishbase.se/summary/50377,CC BY-NC 4.0
+hemimyzon-pengi,57995,,freshwater,benthopelagic,5.9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57995,CC BY-NC 4.0
+hemiramphus-far,5404,Black-barred halfbeak,brackish|marine,reef-associated,45,TL,30573,,,,,,4,126539,,,0,6,86942,10943,https://fishbase.se/summary/5404,CC BY-NC 4.0
+hemirhamphodon-pogonognathus,15900,,freshwater|brackish,pelagic,10,SL,57235,6,TL,57235,,,,,,,,,,26761,https://fishbase.se/summary/15900,CC BY-NC 4.0
+hemisilurus-heterorhynchus,23090,,freshwater,demersal,80,TL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/23090,CC BY-NC 4.0
+hemisilurus-mekongensis,26719,,freshwater,demersal,80,TL,12693,,,,,,,,,,4,4,58018,12693,https://fishbase.se/summary/26719,CC BY-NC 4.0
+hemitrygon-laosensis,15389,Mekong stingray,freshwater,demersal,62,WD,27732,,,,6000,27732,,,,,,,,9840,https://fishbase.se/summary/15389,CC BY-NC 4.0
+henicorhynchus-caudimaculatus,27152,Striped mud carp,freshwater,benthopelagic,26.6,TL,108878,,,,198,108878,,,,,,,,123185,https://fishbase.se/summary/27152,CC BY-NC 4.0
+henicorhynchus-entmema,55250,Notched mud carp,freshwater,benthopelagic,15,SL,30857,,,,,,,,,,,,,123185,https://fishbase.se/summary/55250,CC BY-NC 4.0
+henicorhynchus-ornatipinnis,55299,Red-finned mud carp,freshwater,benthopelagic,9.5,SL,30857,,,,,,,,,,,,,123185,https://fishbase.se/summary/55299,CC BY-NC 4.0
+henicorhynchus-siamensis,55277,Siamese mud carp,freshwater,benthopelagic,20,SL,33488,,,,,,,,,,,,,123185,https://fishbase.se/summary/55277,CC BY-NC 4.0
+herklotsichthys-dispilonotus,1489,Blacksaddle herring,brackish|marine,pelagic-neritic,8.5,SL,188,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1489,CC BY-NC 4.0
+heteropneustes-fossilis,4885,Stinging catfish,freshwater|brackish,demersal,41.2,TL,125280,,,,400,125280,,,17.5,72462,,,,4833,https://fishbase.se/summary/4885,CC BY-NC 4.0
+heteropneustes-kemratensis,60210,,freshwater,demersal,27,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60210,CC BY-NC 4.0
+hexanematichthys-sagor,1281,Sagor catfish,brackish|marine,demersal,45,TL,7050,,,,,,,,,,,,,3290,https://fishbase.se/summary/1281,CC BY-NC 4.0
+hilsa-kelee,1595,Kelee shad,freshwater|brackish|marine,pelagic-neritic,35,TL,11228,,,,,,,,,,,,,188,https://fishbase.se/summary/1595,CC BY-NC 4.0
+himantura-uarnak,5507,Honeycomb stingray,brackish|marine,reef-associated,200,WD,3263,,,,150000,124786,,,,,20,50,28016,33390,https://fishbase.se/summary/5507,CC BY-NC 4.0
+himantura-undulata,12584,Leopard whipray,marine,demersal,410,TL,9840,,,,,,,,,,,,,6871,https://fishbase.se/summary/12584,CC BY-NC 4.0
+hippichthys-heptagonus,5341,Belly pipefish,freshwater|brackish,demersal,15,SL,5316,,,,,,,,,,,,,5316,https://fishbase.se/summary/5341,CC BY-NC 4.0
+hippichthys-penicillus,7729,Beady pipefish,freshwater|brackish|marine,demersal,18,SL,7050,,,,,,,,,,,,,5316,https://fishbase.se/summary/7729,CC BY-NC 4.0
+hippichthys-spicifer,7495,Bellybarred pipefish,freshwater|brackish|marine,demersal,18,TL,12693,,,,,,,,,,0,3,86942,5316,https://fishbase.se/summary/7495,CC BY-NC 4.0
+hippocampus-kuda,5955,Spotted seahorse,brackish|marine,reef-associated,30,TL,1602,,,,,,,,,,0,68,37816,115213,https://fishbase.se/summary/5955,CC BY-NC 4.0
+hippocampus-trimaculatus,22816,Longnose seahorse,marine,reef-associated,22,TL,48635,,,,,,,,,,0,100,52034,115213,https://fishbase.se/summary/22816,CC BY-NC 4.0
+histrio-histrio,3089,Sargassumfish,marine,reef-associated,20,TL,7251,,,,,,,,,,0,50,58302,6773,https://fishbase.se/summary/3089,CC BY-NC 4.0
+homaloptera-confuzona,57706,,freshwater,demersal,6.8,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57706,CC BY-NC 4.0
+homaloptera-orthogoniata,22877,,freshwater,demersal,13,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/22877,CC BY-NC 4.0
+homalopteroides-indochinensis,26824,,freshwater,demersal,4,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26824,CC BY-NC 4.0
+homalopteroides-smithi,26829,,freshwater,demersal,9.8,TL,125890,,,,3.94,125890,,,,,,,,94476,https://fishbase.se/summary/26829,CC BY-NC 4.0
+homalopteroides-tweediei,22963,,freshwater,demersal,4,SL,30857,,,,,,,,,,,,,100449,https://fishbase.se/summary/22963,CC BY-NC 4.0
+homatula-acuticephala,60469,,freshwater,demersal,11.95,SL,88693,,,,,,,,,,,,,84056,https://fishbase.se/summary/60469,CC BY-NC 4.0
+homatula-anguillioides,55872,,freshwater,demersal,13.48,SL,88693,,,,,,,,,,,,,84056,https://fishbase.se/summary/55872,CC BY-NC 4.0
+homatula-erhaiensis,55877,,freshwater,demersal,8.68,SL,88693,,,,,,,,,,,,,84056,https://fishbase.se/summary/55877,CC BY-NC 4.0
+homatula-potanini,55865,,freshwater,demersal,13.3,SL,108468,,,,21.9,111127,,,,,,,,33800,https://fishbase.se/summary/55865,CC BY-NC 4.0
+homatula-pycnolepis,65472,,freshwater,demersal,13.72,SL,121600,,,,,,,,,,,,,84056,https://fishbase.se/summary/65472,CC BY-NC 4.0
+homatula-variegata,55413,,freshwater,demersal,21,TL,116966,,,,26.7,111346,,,,,,,,33800,https://fishbase.se/summary/55413,CC BY-NC 4.0
+homatula-wuliangensis,67108,,freshwater,demersal,19.11,SL,93044,,,,,,,,,,,,,93044,https://fishbase.se/summary/67108,CC BY-NC 4.0
+hypoatherina-valenciennei,15462,Sumatran silverside,brackish|marine,pelagic-neritic,12,TL,9760,,,,,,,,,,,,,9760,https://fishbase.se/summary/15462,CC BY-NC 4.0
+hypophthalmichthys-molitrix,274,Silver carp,freshwater|brackish,benthopelagic,120,TL,86798,,,,50000,30578,20,121658,,,0,20,6898,7248,https://fishbase.se/summary/274,CC BY-NC 4.0
+hypophthalmichthys-nobilis,275,Bighead carp,freshwater|brackish,benthopelagic,146,SL,59043,,,,40000,59043,20,59043,,,,,,44416,https://fishbase.se/summary/275,CC BY-NC 4.0
+hyporhamphus-affinis,7710,Tropical halfbeak,marine,reef-associated,38,SL,54980,,,,,,,,,,0,6,86942,10943,https://fishbase.se/summary/7710,CC BY-NC 4.0
+hyporhamphus-dussumieri,12895,Dussumier's halfbeak,marine,reef-associated,38,SL,54980,,,,,,,,,,0,6,86942,10988,https://fishbase.se/summary/12895,CC BY-NC 4.0
+hyporhamphus-intermedius,12985,Asian pencil halfbeak,freshwater|brackish|marine,pelagic-neritic,20.3,TL,114983,,,,,,,,,,,,,10943,https://fishbase.se/summary/12985,CC BY-NC 4.0
+hyporhamphus-limbatus,8313,Congaturi halfbeak,freshwater|brackish|marine,pelagic-neritic,35,TL,85009,,,,,,,,,,,,,10943,https://fishbase.se/summary/8313,CC BY-NC 4.0
+hyporhamphus-melanopterus,16815,,marine,pelagic-neritic,17,SL,9843,,,,,,,,,,,,,9843,https://fishbase.se/summary/16815,CC BY-NC 4.0
+hyporhamphus-neglectus,16816,,brackish|marine,pelagic-neritic,16.5,SL,9843,,,,,,,,,,,,,10988,https://fishbase.se/summary/16816,CC BY-NC 4.0
+hypostomus-plecostomus,3057,Suckermouth catfish,freshwater|brackish,demersal,24.98,SL,90186,,,,,,,,,,,,,90186,https://fishbase.se/summary/3057,CC BY-NC 4.0
+hypsibarbus-lagleri,27117,,freshwater,benthopelagic,40,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27117,CC BY-NC 4.0
+hypsibarbus-malcolmi,27525,Goldfin tinfoil barb,freshwater,benthopelagic,50,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27525,CC BY-NC 4.0
+hypsibarbus-pierrei,54660,,freshwater,benthopelagic,36.9,TL,102952,,,,733.2,102952,,,,,,,,94476,https://fishbase.se/summary/54660,CC BY-NC 4.0
+hypsibarbus-suvattii,54680,,freshwater,benthopelagic,35,SL,12693,,,,,,,,,,,,,26580,https://fishbase.se/summary/54680,CC BY-NC 4.0
+hypsibarbus-vernayi,50485,,freshwater,benthopelagic,30,SL,116957,,,,250,26563,,,,,,,,27732,https://fishbase.se/summary/50485,CC BY-NC 4.0
+hypsibarbus-wetmorei,27121,,freshwater,benthopelagic,46,TL,102952,,,,1355.8,102952,,,,,,,,12693,https://fishbase.se/summary/27121,CC BY-NC 4.0
+ichthyocampus-carce,11808,,freshwater|brackish|marine,demersal,15,,12693,,,,,,,,,,,,,5316,https://fishbase.se/summary/11808,CC BY-NC 4.0
+ictalurus-punctatus,290,Channel catfish,freshwater,demersal,132,TL,26550,,,,26300,4699,24,59043,5,273,0,15,9988,86798,https://fishbase.se/summary/290,CC BY-NC 4.0
+ilisha-elongata,1627,Elongate ilisha,brackish|marine,pelagic-neritic,60,TL,56557,,,,140,4883,,,,,,,,188,https://fishbase.se/summary/1627,CC BY-NC 4.0
+ilisha-megaloptera,1632,Bigeye ilisha,freshwater|brackish|marine,pelagic-neritic,36.5,SL,108866,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1632,CC BY-NC 4.0
+ilisha-melastoma,1633,Indian ilisha,brackish|marine,pelagic-neritic,22,SL,108866,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1633,CC BY-NC 4.0
+ilisha-sirishae,1637,Lobejaw ilisha,brackish|marine,pelagic-neritic,23,TL,11441,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1637,CC BY-NC 4.0
+incisilabeo-behri,16212,,freshwater,benthopelagic,60,TL,37769,,,,,,,,,,,,,94476,https://fishbase.se/summary/16212,CC BY-NC 4.0
+indostomus-crocodilus,58213,,freshwater,demersal,2.45,SL,38647,,,,,,,,,,,,,38647,https://fishbase.se/summary/58213,CC BY-NC 4.0
+indostomus-paradoxus,4321,Pipe fish,freshwater,benthopelagic,3,SL,12693,,,,,,,,,,,,,4833,https://fishbase.se/summary/4321,CC BY-NC 4.0
+indostomus-spinosus,58055,,freshwater,demersal,3,SL,43281,,,,,,,,,,,,,38647,https://fishbase.se/summary/58055,CC BY-NC 4.0
+inegocia-japonica,10335,Japanese flathead,marine,demersal,35,TL,48635,,,,,,,,,,7,85,9790,3476,https://fishbase.se/summary/10335,CC BY-NC 4.0
+inimicus-didactylus,5826,Bearded ghoul,brackish|marine,reef-associated,25,TL,48635,,,,,,,,,,5,80,37816,1602,https://fishbase.se/summary/5826,CC BY-NC 4.0
+istigobius-decoratus,4328,Decorated goby,marine,reef-associated,13,TL,2798,,,,,,,,,,1,25,90102,420,https://fishbase.se/summary/4328,CC BY-NC 4.0
+istigobius-ornatus,4322,Ornate goby,brackish|marine,reef-associated,11,TL,9710,,,,,,,,,,0,5,86942,420,https://fishbase.se/summary/4322,CC BY-NC 4.0
+jaydia-truncata,58304,Flagfin cardinalfish,marine,reef-associated,15,TL,11441,,,,,,,,,,0,132,57178,11441,https://fishbase.se/summary/58304,CC BY-NC 4.0
+johnius-belangerii,5520,Belanger's croaker,brackish|marine,demersal,30,TL,2872,,,,,,,,,,,,,2872,https://fishbase.se/summary/5520,CC BY-NC 4.0
+johnius-borneensis,15263,Sharpnose hammer croaker,freshwater|brackish|marine,benthopelagic,34.8,TL,55968,,,,,,,,,,0,132,57178,9772,https://fishbase.se/summary/15263,CC BY-NC 4.0
+johnius-carouna,15236,Caroun croaker,freshwater|brackish|marine,benthopelagic,25,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/15236,CC BY-NC 4.0
+johnius-coitor,10544,Coitor croaker,freshwater|brackish|marine,demersal,16,SL,4833,,,,,,,,,,,,,9772,https://fishbase.se/summary/10544,CC BY-NC 4.0
+johnius-macrorhynus,15249,Big-snout croaker,marine,benthopelagic,30,SL,9772,,,,,,5,72458,,,,,,9772,https://fishbase.se/summary/15249,CC BY-NC 4.0
+johnius-novaehollandiae,61345,,marine,demersal,,,,,,,,,,,,,,,,46206,https://fishbase.se/summary/61345,CC BY-NC 4.0
+johnius-plagiostoma,15448,Large-eye croaker,freshwater|brackish|marine,benthopelagic,10,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/15448,CC BY-NC 4.0
+johnius-trachycephalus,12051,Leaftail croaker,freshwater|brackish|marine,benthopelagic,13,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/12051,CC BY-NC 4.0
+johnius-weberi,15259,Weber's croaker,brackish|marine,benthopelagic,14,SL,9772,,,,,,,,,,,,,9772,https://fishbase.se/summary/15259,CC BY-NC 4.0
+ketengus-typus,23392,Bigmouth sea catfish,freshwater|brackish|marine,demersal,25,TL,12693,,,,,,,,,,,,,4833,https://fishbase.se/summary/23392,CC BY-NC 4.0
+kryptopterus-bicirrhis,10920,Glass catfish,freshwater,benthopelagic,15,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/10920,CC BY-NC 4.0
+kryptopterus-cheveyi,26722,,freshwater,benthopelagic,35,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26722,CC BY-NC 4.0
+kryptopterus-cryptopterus,16139,,freshwater,benthopelagic,24,TL,118477,,,,,,,,,,,,,2091,https://fishbase.se/summary/16139,CC BY-NC 4.0
+kryptopterus-dissitus,59741,Indochinese sheatfish,freshwater,benthopelagic,17.6,SL,44363,,,,,,,,,,,,,42937,https://fishbase.se/summary/59741,CC BY-NC 4.0
+kryptopterus-geminus,61822,,freshwater|brackish,demersal,17.06,SL,50583,,,,,,,,,,,,,50583,https://fishbase.se/summary/61822,CC BY-NC 4.0
+kryptopterus-limpok,23093,Long-barbel sheatfish,freshwater,benthopelagic,26,SL,43281,,,,,,,,,,,,,7050,https://fishbase.se/summary/23093,CC BY-NC 4.0
+kryptopterus-macrocephalus,11991,Striped glass catfish,freshwater,benthopelagic,9.7,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/11991,CC BY-NC 4.0
+kryptopterus-minor,23097,Ghost Catfish,freshwater,benthopelagic,6.8,SL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/23097,CC BY-NC 4.0
+kryptopterus-palembangensis,23102,,freshwater,benthopelagic,17,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23102,CC BY-NC 4.0
+kryptopterus-paraschilbeides,62299,,freshwater,demersal,8.31,SL,55768,,,,,,,,,,,,,55768,https://fishbase.se/summary/62299,CC BY-NC 4.0
+kryptopterus-schilbeides,23104,,freshwater,benthopelagic,12,TL,7050,,,,,,,,,,,,,12693,https://fishbase.se/summary/23104,CC BY-NC 4.0
+kryptopterus-vitreolus,67132,,freshwater,demersal,6.46,SL,93176,,,,,,,,,,,,,93176,https://fishbase.se/summary/67132,CC BY-NC 4.0
+labeo-barbatulus,60233,,freshwater,benthopelagic,30,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60233,CC BY-NC 4.0
+labeo-calbasu,5151,Orangefin labeo,freshwater|brackish,demersal,90,TL,41236,,,,,,,,,,10,10,9687,4832,https://fishbase.se/summary/5151,CC BY-NC 4.0
+labeo-chrysophekadion,12102,Black sharkminnow,freshwater,benthopelagic,90,TL,37770,,,,7000,37770,,,,,,,,2091,https://fishbase.se/summary/12102,CC BY-NC 4.0
+labeo-dyocheilus,23972,,freshwater,benthopelagic,90,TL,4832,,,,,,,,,,,,,4832,https://fishbase.se/summary/23972,CC BY-NC 4.0
+labeo-erythropterus,17397,,freshwater,benthopelagic,70,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/17397,CC BY-NC 4.0
+labeo-indramontri,54682,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/54682,CC BY-NC 4.0
+labeo-kawrus,13172,,freshwater,benthopelagic,60,TL,41236,,,,,,,,,,,,,41236,https://fishbase.se/summary/13172,CC BY-NC 4.0
+labeo-pierrei,54662,,freshwater,benthopelagic,80,SL,43281,,,,,,,,,,,,,94476,https://fishbase.se/summary/54662,CC BY-NC 4.0
+labeo-rohita,82,Roho labeo,freshwater|brackish,benthopelagic,200,TL,9987,,,,45000,9987,10,56,,,,,,56,https://fishbase.se/summary/82,CC BY-NC 4.0
+labeo-yunnanensis,50490,,freshwater,benthopelagic,49,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50490,CC BY-NC 4.0
+labiobarbus-fasciatus,17400,,freshwater,benthopelagic,26,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/17400,CC BY-NC 4.0
+labiobarbus-leptocheilus,25195,,freshwater,benthopelagic,30,SL,30857,,,,,,,,,,,,,7424,https://fishbase.se/summary/25195,CC BY-NC 4.0
+labiobarbus-lineatus,60498,,freshwater,benthopelagic,15.5,TL,85454,,,,,,,,,,,,,45621,https://fishbase.se/summary/60498,CC BY-NC 4.0
+labiobarbus-siamensis,27192,,freshwater,benthopelagic,22,TL,12693,,,,,,,,,,,,,7424,https://fishbase.se/summary/27192,CC BY-NC 4.0
+lagocephalus-lunaris,8263,Lunartail puffer,brackish|marine,demersal,45,SL,559,,,,,,,,,,,,,4919,https://fishbase.se/summary/8263,CC BY-NC 4.0
+lagocephalus-spadiceus,8180,Half-smooth golden pufferfish,brackish|marine,demersal,37.4,TL,96317,43.1,TL,96317,1075,127374,,,,,,,,2730,https://fishbase.se/summary/8180,CC BY-NC 4.0
+laides-hexanema,16147,,freshwater,demersal,16.5,TL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/16147,CC BY-NC 4.0
+laides-longibarbis,60209,,freshwater,demersal,14.2,SL,43281,,,,,,,,,,,,,39209,https://fishbase.se/summary/60209,CC BY-NC 4.0
+lamiopsis-temminckii,892,Broadfin shark,brackish|marine,demersal,160,TL,121648,208,TL,121648,52400,121648,,,,,,,,244,https://fishbase.se/summary/892,CC BY-NC 4.0
+laocypris-hispida,60208,,freshwater,benthopelagic,5.3,SL,43281,,,,,,,,,,0,1,36949,43281,https://fishbase.se/summary/60208,CC BY-NC 4.0
+larimichthys-crocea,428,Large yellow croaker,brackish|marine,benthopelagic,80,TL,4537,,,,243.6,124479,6,104735,,,0,120,43239,559,https://fishbase.se/summary/428,CC BY-NC 4.0
+lates-calcarifer,346,Barramundi,freshwater|brackish|marine,demersal,200,TL,7050,,,,60000,28138,35,125591,,,10,40,7261,9799,https://fishbase.se/summary/346,CC BY-NC 4.0
+laubuka-caeruleostigmata,6102,Leaping barb,freshwater,pelagic,7,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/6102,CC BY-NC 4.0
+laubuka-laubuca,12061,Indian glass barb,freshwater|brackish,pelagic,10.54,TL,95258,,,,10.4,95258,,,,,,,,6028,https://fishbase.se/summary/12061,CC BY-NC 4.0
+laubuka-siamensis,67464,,freshwater,pelagic,,,,,,,,,,,,,,,,94476,https://fishbase.se/summary/67464,CC BY-NC 4.0
+leiodon-cutcutia,25292,Ocellated pufferfish,freshwater|brackish,demersal,15,TL,41236,,,,,,,,,,,,,4833,https://fishbase.se/summary/25292,CC BY-NC 4.0
+leiognathus-equula,4451,Common ponyfish,freshwater|brackish|marine,demersal,28,TL,9710,,,,,,,,,,10,110,12260,3424,https://fishbase.se/summary/4451,CC BY-NC 4.0
+leiuranus-semicinctus,7473,Saddled snake-eel,brackish|marine,reef-associated,66,TL,1602,,,,,,,,,,0,10,86942,1602,https://fishbase.se/summary/7473,CC BY-NC 4.0
+lepidocephalichthys-berdmorei,24680,Burmese loach,freshwater,demersal,8.9,TL,131020,9.1,TL,131020,5.8,131020,,,,,,,,43281,https://fishbase.se/summary/24680,CC BY-NC 4.0
+lepidocephalichthys-furcatus,58019,,freshwater,demersal,5,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/58019,CC BY-NC 4.0
+lepidocephalichthys-hasselti,23019,,freshwater,demersal,6,SL,57235,,,,,,,,,,,,,43281,https://fishbase.se/summary/23019,CC BY-NC 4.0
+lepidocephalichthys-kranos,65368,,freshwater,demersal,3.31,SL,83671,4.36,SL,83671,,,,,,,,,,83671,https://fishbase.se/summary/65368,CC BY-NC 4.0
+lepidocephalichthys-micropogon,26917,,freshwater,demersal,6,NG,94495,,,,,,,,,,,,,12041,https://fishbase.se/summary/26917,CC BY-NC 4.0
+lepidocephalichthys-zeppelini,65773,,freshwater,demersal,2.6,SL,84769,,,,,,,,,,,,,84769,https://fishbase.se/summary/65773,CC BY-NC 4.0
+lepidocephalus-macrochir,23025,,freshwater,demersal,9,TL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/23025,CC BY-NC 4.0
+leptobarbus-hoevenii,4797,Hoven's carp,freshwater,pelagic,100,SL,30857,,,,10000,9497,,,,,,,,2091,https://fishbase.se/summary/4797,CC BY-NC 4.0
+leptobarbus-rubripinna,65235,,freshwater,benthopelagic,,,,,,,,,,,,,,,,81211,https://fishbase.se/summary/65235,CC BY-NC 4.0
+leptomelanosoma-indicum,4469,Indian threadfin,brackish|marine,demersal,142,TL,3479,,,,,,,,,,55,100,9685,45350,https://fishbase.se/summary/4469,CC BY-NC 4.0
+leptosynanceia-asteroblepa,24790,,freshwater|brackish|marine,benthopelagic,23,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/24790,CC BY-NC 4.0
+lepturacanthus-savala,8314,Savalai hairtail,brackish|marine,benthopelagic,100,SL,6042,,,,,,,,,,0,100,6181,6181,https://fishbase.se/summary/8314,CC BY-NC 4.0
+lobocheilos-cryptopogon,27153,,freshwater,benthopelagic,15,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27153,CC BY-NC 4.0
+lobocheilos-davisi,27154,,freshwater,demersal,9,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27154,CC BY-NC 4.0
+lobocheilos-delacouri,27155,,freshwater,benthopelagic,12,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27155,CC BY-NC 4.0
+lobocheilos-falcifer,22806,,freshwater,demersal,33.5,TL,7050,,,,,,,,,,,,,75626,https://fishbase.se/summary/22806,CC BY-NC 4.0
+lobocheilos-fowleri,54686,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/54686,CC BY-NC 4.0
+lobocheilos-gracilis,27156,,freshwater,demersal,24,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27156,CC BY-NC 4.0
+lobocheilos-melanotaenia,27157,,freshwater,demersal,20,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/27157,CC BY-NC 4.0
+lobocheilos-quadrilineatus,27158,,freshwater,demersal,28,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27158,CC BY-NC 4.0
+lobocheilos-rhabdoura,27159,,freshwater,benthopelagic,22,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/27159,CC BY-NC 4.0
+lobotes-surinamensis,1077,Tripletail,brackish|marine,benthopelagic,110,TL,7251,,,,19200,40637,,,,,0,70,86942,6947,https://fishbase.se/summary/1077,CC BY-NC 4.0
+longiculter-siahi,27039,,freshwater,pelagic,20,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27039,CC BY-NC 4.0
+luciocyprinus-striolatus,50493,,freshwater,benthopelagic,200,SL,30857,,,,,,,,,,,,,27732,https://fishbase.se/summary/50493,CC BY-NC 4.0
+luciosoma-bleekeri,27063,,freshwater,pelagic,25,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27063,CC BY-NC 4.0
+luciosoma-setigerum,16110,,freshwater,pelagic,26,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/16110,CC BY-NC 4.0
+lutjanus-argentimaculatus,1407,Mangrove red snapper,freshwater|brackish|marine,reef-associated,150,TL,3678,,,,8700,40637,31,82366,,,1,120,9710,55,https://fishbase.se/summary/1407,CC BY-NC 4.0
+lutjanus-fulviflamma,261,Dory snapper,brackish|marine,reef-associated,50,TL,129178,,,,,,23,2290,,,3,35,9710,55,https://fishbase.se/summary/261,CC BY-NC 4.0
+lutjanus-johnii,264,John's snapper,brackish|marine,reef-associated,97,TL,40637,,,,10500,4699,,,,,0,80,30573,55,https://fishbase.se/summary/264,CC BY-NC 4.0
+lutjanus-lutjanus,159,Bigeye snapper,marine,reef-associated,35,TL,5450,,,,,,11,55,,,0,96,57178,55,https://fishbase.se/summary/159,CC BY-NC 4.0
+lutjanus-malabaricus,162,Malabar blood snapper,brackish|marine,reef-associated,100,TL,55,,,,7910,4699,31,46527,,,12,100,55,55,https://fishbase.se/summary/162,CC BY-NC 4.0
+lutjanus-russellii,176,Russell's snapper,brackish|marine,reef-associated,50,TL,469,,,,,,,,,,3,80,9710,55,https://fishbase.se/summary/176,CC BY-NC 4.0
+lycothrissa-crocodilus,604,Sabretoothed thryssa,freshwater|brackish,pelagic,30,SL,30857,,,,,,,,,,,,,189,https://fishbase.se/summary/604,CC BY-NC 4.0
+macrochirichthys-macrochirus,4949,Long pectoral-fin minnow,freshwater,benthopelagic,100,TL,7050,,,,,,,,,,,,,12693,https://fishbase.se/summary/4949,CC BY-NC 4.0
+macrognathus-aculeatus,5152,Lesser spiny eel,freshwater|brackish,benthopelagic,38,TL,2073,,,,,,,,,,,,,2091,https://fishbase.se/summary/5152,CC BY-NC 4.0
+macrognathus-circumcinctus,55327,,freshwater,demersal,28.6,TL,125890,,,,67,125890,,,,,,,,43281,https://fishbase.se/summary/55327,CC BY-NC 4.0
+macrognathus-maculatus,25157,Frecklefin eel,freshwater,benthopelagic,28,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25157,CC BY-NC 4.0
+macrognathus-meklongensis,61570,,freshwater,demersal,17.8,,39392,,,,,,,,,,,,,39392,https://fishbase.se/summary/61570,CC BY-NC 4.0
+macrognathus-semiocellatus,50841,,freshwater,benthopelagic,19.2,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50841,CC BY-NC 4.0
+macrognathus-siamensis,50400,Peacock eel,freshwater,benthopelagic,30,SL,30857,,,,,,,,,,,,,27732,https://fishbase.se/summary/50400,CC BY-NC 4.0
+macrognathus-taeniagaster,26798,,freshwater,benthopelagic,22,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/26798,CC BY-NC 4.0
+macropodus-opercularis,4777,Paradisefish,freshwater|brackish,pelagic,6.7,SL,43281,,,,,,,,8,72462,,,,42924,https://fishbase.se/summary/4777,CC BY-NC 4.0
+macrotrema-caligans,53016,,freshwater|brackish,demersal,,,,,,,,,,,,,,,,12041,https://fishbase.se/summary/53016,CC BY-NC 4.0
+maculabatis-gerrardi,15483,Sharpnose stingray,brackish|marine,demersal,200,TL,9840,,,,,,,,,,,,,114953,https://fishbase.se/summary/15483,CC BY-NC 4.0
+mahidolia-mystacina,7240,Flagfin prawn goby,brackish|marine,reef-associated,8,TL,9710,,,,,,,,,,5,20,86942,1602,https://fishbase.se/summary/7240,CC BY-NC 4.0
+mastacembelus-armatus,10140,Zig-zag eel,freshwater|brackish,demersal,90,TL,37770,,,,500,9671,,,,,,,,6028,https://fishbase.se/summary/10140,CC BY-NC 4.0
+mastacembelus-dienbienensis,65679,,freshwater,benthopelagic,,,,,,,,,,,,,,,,84797,https://fishbase.se/summary/65679,CC BY-NC 4.0
+mastacembelus-erythrotaenia,12026,Fire eel,freshwater,demersal,100,TL,1672,,,,,,,,,,,,,12693,https://fishbase.se/summary/12026,CC BY-NC 4.0
+mastacembelus-favus,26813,Tire track eel,freshwater,demersal,70,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26813,CC BY-NC 4.0
+mastacembelus-flavidus,10059,,freshwater,benthopelagic,27,TL,6060,,,,,,,,,,,,,6060,https://fishbase.se/summary/10059,CC BY-NC 4.0
+megalobrama-amblycephala,285,Wuchang bream,freshwater,benthopelagic,200,TL,13614,,,,,,,,,,5,20,6898,45679,https://fishbase.se/summary/285,CC BY-NC 4.0
+megalobrama-terminalis,4789,Black Amur bream,freshwater,benthopelagic,60,TL,1441,,,,4000,56557,,,,,,,,26334,https://fishbase.se/summary/4789,CC BY-NC 4.0
+megalops-cyprinoides,227,Indo-Pacific tarpon,freshwater|brackish|marine,benthopelagic,150,TL,1479,,,,18000,13337,44,72487,,,1,50,86942,3463,https://fishbase.se/summary/227,CC BY-NC 4.0
+mekongina-erythrospila,16215,,freshwater,benthopelagic,45,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/16215,CC BY-NC 4.0
+mekongina-lancangensis,64785,,freshwater,pelagic,5.81,SL,79744,,,,,,,,,,,,,79744,https://fishbase.se/summary/64785,CC BY-NC 4.0
+metzia-bounthobi,66950,,freshwater,benthopelagic,6.1,SL,93140,,,,,,,,,,,,,93140,https://fishbase.se/summary/66950,CC BY-NC 4.0
+metzia-lineata,17288,,freshwater,benthopelagic,10,SL,43281,,,,,,,,,,,,,44416,https://fishbase.se/summary/17288,CC BY-NC 4.0
+microcobitis-misgurnoides,26916,,freshwater,benthopelagic,4.1,SL,86547,,,,,,,,,,,,,86547,https://fishbase.se/summary/26916,CC BY-NC 4.0
+microdevario-kubotai,58581,,freshwater,benthopelagic,1.9,SL,75599,,,,,,,,,,,,,38434,https://fishbase.se/summary/58581,CC BY-NC 4.0
+micronema-hexapterus,23098,,freshwater,benthopelagic,24,TL,7050,,,,,,,,,,,,,12693,https://fishbase.se/summary/23098,CC BY-NC 4.0
+micronema-moorei,26727,,freshwater,benthopelagic,24,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26727,CC BY-NC 4.0
+micropercops-cinctus,4695,,freshwater,demersal,8,TL,2059,,,,,,,,,,,,,82587,https://fishbase.se/summary/4695,CC BY-NC 4.0
+micropercops-swinhonis,68232,,freshwater|brackish,demersal,6.2,TL,112059,,,,,,,,,,,,,94476,https://fishbase.se/summary/68232,CC BY-NC 4.0
+microphis-brachyurus,2481,Short-tailed pipefish,freshwater|brackish|marine,demersal,22,SL,5316,,,,,,,,,,0,5,86942,5316,https://fishbase.se/summary/2481,CC BY-NC 4.0
+minous-monodactylus,6388,Grey stingfish,marine,demersal,15,TL,4690,,,,33,121532,,,,,10,55,90102,3503,https://fishbase.se/summary/6388,CC BY-NC 4.0
+minyclupeoides-dentibranchialus,63729,,freshwater,pelagic,2.25,SL,75047,,,,,,,,,,,,,75047,https://fishbase.se/summary/63729,CC BY-NC 4.0
+misgurnus-anguillicaudatus,3016,Pond loach,freshwater,demersal,28,SL,59043,,,,,,,,10.2,72462,,,,4832,https://fishbase.se/summary/3016,CC BY-NC 4.0
+misgurnus-mizolepis,14483,Chinese muddy loach,freshwater,demersal,20,TL,12218,,,,,,,,,,,,,12218,https://fishbase.se/summary/14483,CC BY-NC 4.0
+monodactylus-argenteus,5807,Silver moony,freshwater|brackish|marine,pelagic-neritic,27,SL,44894,,,,,,,,,,0,12,86942,7293,https://fishbase.se/summary/5807,CC BY-NC 4.0
+monopterus-albus,4663,Asian swamp eel,freshwater|brackish,demersal,100,SL,2686,,,,,,,,,,,,,4833,https://fishbase.se/summary/4663,CC BY-NC 4.0
+moringua-microchir,8051,Lesser thrush eel,brackish|marine,reef-associated,47,TL,57749,,,,,,,,,,0,20,41464,5501,https://fishbase.se/summary/8051,CC BY-NC 4.0
+moringua-raitaborua,17226,Purple spaghetti-eel,freshwater|brackish,demersal,44,SL,7050,,,,,,,,,,,,,94476,https://fishbase.se/summary/17226,CC BY-NC 4.0
+mugil-cephalus,785,Flathead grey mullet,freshwater|brackish|marine,benthopelagic,100,SL,2804,,,,,,16,28725,11,273,0,120,9321,9321,https://fishbase.se/summary/785,CC BY-NC 4.0
+mugilogobius-cavifrons,15878,,freshwater|brackish|marine,demersal,4,TL,11344,,,,,,,,,,,,,559,https://fishbase.se/summary/15878,CC BY-NC 4.0
+mugilogobius-chulae,23668,Yellowstripe goby,freshwater|brackish|marine,demersal,4,TL,12693,,,,,,,,,,,,,559,https://fishbase.se/summary/23668,CC BY-NC 4.0
+mugilogobius-rambaiae,27417,Queen of Siam goby,freshwater|brackish,demersal,4.15,SL,43716,,,,,,,,,,,,,43716,https://fishbase.se/summary/27417,CC BY-NC 4.0
+mugilogobius-tigrinus,59900,,brackish,benthopelagic,2.25,SL,43716,,,,,,,,,,,,,43716,https://fishbase.se/summary/59900,CC BY-NC 4.0
+muraenesox-bagio,5514,Common pike conger,brackish|marine,demersal,200,TL,559,,,,7100,40637,,,,,1,100,9830,3670,https://fishbase.se/summary/5514,CC BY-NC 4.0
+muraenesox-cinereus,298,Daggertooth pike conger,freshwater|brackish|marine,demersal,220,TL,559,,,,,,15,72462,,,,,,559,https://fishbase.se/summary/298,CC BY-NC 4.0
+mylopharyngodon-piceus,4602,Black carp,freshwater|brackish,demersal,180,TL,40637,,,,35000,56557,13,55930,,,5,30,6898,55930,https://fishbase.se/summary/4602,CC BY-NC 4.0
+mystacoleucus-atridorsalis,27109,,freshwater,benthopelagic,8,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/27109,CC BY-NC 4.0
+mystacoleucus-chilopterus,54690,,freshwater,benthopelagic,11,TL,118477,,,,,,,,,,,,,26580,https://fishbase.se/summary/54690,CC BY-NC 4.0
+mystacoleucus-ectypus,57694,,freshwater,benthopelagic,8,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57694,CC BY-NC 4.0
+mystacoleucus-greenwayi,50496,,freshwater,benthopelagic,7.3,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50496,CC BY-NC 4.0
+mystacoleucus-lepturus,58035,,freshwater,benthopelagic,9.2,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/58035,CC BY-NC 4.0
+mystacoleucus-marginatus,16116,,freshwater,benthopelagic,20,TL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/16116,CC BY-NC 4.0
+mystus-albolineatus,16144,,freshwater,demersal,35,SL,30857,,,,,,,,,,,,,10418,https://fishbase.se/summary/16144,CC BY-NC 4.0
+mystus-atrifasciatus,26700,,freshwater,demersal,15,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26700,CC BY-NC 4.0
+mystus-bocourti,16151,,freshwater,demersal,24,SL,30857,,,,,,,,,,,,,10418,https://fishbase.se/summary/16151,CC BY-NC 4.0
+mystus-castaneus,60731,,freshwater,demersal,14.38,SL,51149,,,,,,,,,,,,,51149,https://fishbase.se/summary/60731,CC BY-NC 4.0
+mystus-cavasius,5140,Gangetic mystus,freshwater|brackish,demersal,40,SL,4833,,,,10000,4833,,,,,,,,4833,https://fishbase.se/summary/5140,CC BY-NC 4.0
+mystus-gulio,5139,Long whiskers catfish,freshwater|brackish,demersal,46,TL,41236,,,,,,,,,,,,,6028,https://fishbase.se/summary/5139,CC BY-NC 4.0
+mystus-multiradiatus,26711,,freshwater,demersal,12.8,SL,26663,,,,,,,,,,,,,12693,https://fishbase.se/summary/26711,CC BY-NC 4.0
+mystus-mysticetus,26715,,freshwater,demersal,13,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/26715,CC BY-NC 4.0
+mystus-nigriceps,11990,Twospot catfish,freshwater,demersal,30,TL,118477,,,,,,,,,,,,,58032,https://fishbase.se/summary/11990,CC BY-NC 4.0
+mystus-pelusius,50971,Tigris mystus,freshwater|brackish,demersal,17.8,SL,10418,,,,,,,,,,,,,10418,https://fishbase.se/summary/50971,CC BY-NC 4.0
+mystus-rhegma,16165,,freshwater,demersal,12,SL,12693,,,,,,,,,,,,,10418,https://fishbase.se/summary/16165,CC BY-NC 4.0
+mystus-singaringan,16172,,freshwater,demersal,30,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/16172,CC BY-NC 4.0
+mystus-velifer,66942,,freshwater|brackish,demersal,14.48,SL,91083,,,,,,,,,,,,,91083,https://fishbase.se/summary/66942,CC BY-NC 4.0
+mystus-vittatus,5137,Striped dwarf catfish,freshwater|brackish,demersal,21,SL,4833,,,,,,,,,,,,,6028,https://fishbase.se/summary/5137,CC BY-NC 4.0
+mystus-wolffii,23081,,freshwater|brackish,demersal,20,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23081,CC BY-NC 4.0
+nandus-nandus,10260,Gangetic leaffish,freshwater|brackish,benthopelagic,20,TL,4833,,,,,,,,,,,,,4833,https://fishbase.se/summary/10260,CC BY-NC 4.0
+nandus-nebulosus,12368,Bornean leaffish,freshwater|brackish,benthopelagic,12,TL,2060,,,,,,,,,,,,,56749,https://fishbase.se/summary/12368,CC BY-NC 4.0
+nandus-oxyrhynchus,54778,,freshwater,benthopelagic,6.9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/54778,CC BY-NC 4.0
+naucrates-ductor,998,Pilotfish,marine,reef-associated,70,TL,5288,,,,,,,,4,273,0,300,86942,7097,https://fishbase.se/summary/998,CC BY-NC 4.0
+neenchelys-parvipectoralis,67407,Mini-fin work eel,marine,demersal,32.8,TL,96531,,,,,,,,,,100,300,96531,96531,https://fishbase.se/summary/67407,CC BY-NC 4.0
+nemacheilus-arenicolus,50378,,freshwater,benthopelagic,6.9,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50378,CC BY-NC 4.0
+nemacheilus-banar,58504,,freshwater,benthopelagic,8.04,SL,40772,,,,,,,,,,,,,40772,https://fishbase.se/summary/58504,CC BY-NC 4.0
+nemacheilus-binotatus,26879,,freshwater,benthopelagic,6,TL,2059,,,,,,,,,,0,1,39226,39226,https://fishbase.se/summary/26879,CC BY-NC 4.0
+nemacheilus-longistriatus,26833,,freshwater,benthopelagic,12.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26833,CC BY-NC 4.0
+nemacheilus-masyae,12268,Arrow loach,freshwater,benthopelagic,13.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/12268,CC BY-NC 4.0
+nemacheilus-pallidus,26834,,freshwater,benthopelagic,14,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26834,CC BY-NC 4.0
+nemacheilus-platiceps,26838,,freshwater,benthopelagic,6.1,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/26838,CC BY-NC 4.0
+nemacheilus-shuangjiangensis,60189,,freshwater,benthopelagic,,,,,,,,,,,,,,,,45679,https://fishbase.se/summary/60189,CC BY-NC 4.0
+nematalosa-nasus,1616,Bloch's gizzard shad,freshwater|brackish|marine,pelagic-neritic,27.2,TL,122095,,,,,,,,,,0,30,6898,188,https://fishbase.se/summary/1616,CC BY-NC 4.0
+neobarynotus-microlepis,17427,,freshwater,benthopelagic,40,TL,7050,,,,,,,,,,,,,12693,https://fishbase.se/summary/17427,CC BY-NC 4.0
+neodontobutis-aurarmus,50399,,freshwater,demersal,5.5,SL,26724,,,,,,,,,,2,2,58018,27732,https://fishbase.se/summary/50399,CC BY-NC 4.0
+neolissochilus-baoshanensis,54706,,freshwater,benthopelagic,17.4,SL,33250,,,,,,,,,,,,,33250,https://fishbase.se/summary/54706,CC BY-NC 4.0
+neolissochilus-blanci,67453,,freshwater,benthopelagic,,,,,,,,,,,,,,,,94476,https://fishbase.se/summary/67453,CC BY-NC 4.0
+neolissochilus-soro,61968,,freshwater,benthopelagic,100,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/61968,CC BY-NC 4.0
+neolissochilus-soroides,27086,,freshwater,benthopelagic,45,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27086,CC BY-NC 4.0
+neolissochilus-stracheyi,13184,,freshwater,benthopelagic,60,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/13184,CC BY-NC 4.0
+neolissochilus-vittatus,27266,,freshwater,benthopelagic,,,,,,,,,,,,,,,,12041,https://fishbase.se/summary/27266,CC BY-NC 4.0
+neosalanx-brevirostris,47136,,freshwater|brackish|marine,demersal,7,SL,34809,,,,,,,,,,,,,34809,https://fishbase.se/summary/47136,CC BY-NC 4.0
+neosalanx-taihuensis,55418,Yangtze icefish,freshwater,demersal,9.8,TL,112059,,,,,,1,94033,,,,,,33508,https://fishbase.se/summary/55418,CC BY-NC 4.0
+neosalanx-tangkahkeii,54884,Chinese icefish,freshwater|brackish,demersal,8,SL,127579,,,,,,,,,,,,,33336,https://fishbase.se/summary/54884,CC BY-NC 4.0
+neostethus-bicornis,24782,,freshwater|brackish,benthopelagic,3,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/24782,CC BY-NC 4.0
+neostethus-lankesteri,24785,,freshwater|brackish,benthopelagic,3,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/24785,CC BY-NC 4.0
+neovespicula-depressifrons,11767,Leaf goblinfish,freshwater|brackish|marine,demersal,10,TL,7050,,,,,,,,,,,,,6192,https://fishbase.se/summary/11767,CC BY-NC 4.0
+netuma-bilineata,11740,Bronze catfish,freshwater|brackish|marine,demersal,90,TL,114032,,,,,,,,,,,,,38478,https://fishbase.se/summary/11740,CC BY-NC 4.0
+netuma-thalassina,10220,Giant catfish,freshwater|brackish|marine,demersal,185,TL,30573,,,,1000,4883,,,,,10,195,12260,12693,https://fishbase.se/summary/10220,CC BY-NC 4.0
+nibea-soldado,8309,Soldier croaker,freshwater|brackish|marine,demersal,60,SL,9772,,,,,,,,,,,,,3490,https://fishbase.se/summary/8309,CC BY-NC 4.0
+notopterus-notopterus,7990,Bronze featherback,freshwater|brackish,demersal,60,SL,7050,,,,,,,,,,,,,7431,https://fishbase.se/summary/7990,CC BY-NC 4.0
+nuchequula-blochii,4808,Twoblotch ponyfish,brackish|marine,demersal,10.75,TL,122105,,,,,,,,,,,,,74926,https://fishbase.se/summary/4808,CC BY-NC 4.0
+nuchequula-gerreoides,4809,Decorated ponyfish,brackish|marine,demersal,12.5,SL,3607,,,,,,,,,,10,30,3607,74926,https://fishbase.se/summary/4809,CC BY-NC 4.0
+odontamblyopus-tenuis,60108,,freshwater|brackish|marine,benthopelagic,12.8,SL,45323,,,,,,,,,,,,,45323,https://fishbase.se/summary/60108,CC BY-NC 4.0
+odonteleotris-canina,59871,,brackish|marine,benthopelagic,,,,,,,,,,,,,,,,36648,https://fishbase.se/summary/59871,CC BY-NC 4.0
+oligolepis-acutipennis,5125,Sharptail goby,freshwater|brackish|marine,demersal,15,TL,4343,,,,,,,,,,,,,4343,https://fishbase.se/summary/5125,CC BY-NC 4.0
+oligolepis-cylindriceps,25242,,brackish,demersal,3,SL,12693,,,,,,,,,,,,,4833,https://fishbase.se/summary/25242,CC BY-NC 4.0
+oloplotosus-mariae,25566,Maria's tandan,freshwater,demersal,15,TL,2847,,,,,,,,,,,,,2847,https://fishbase.se/summary/25566,CC BY-NC 4.0
+omobranchus-zebra,25046,,brackish|marine,demersal,6,SL,4833,,,,,,,,,,,,,7050,https://fishbase.se/summary/25046,CC BY-NC 4.0
+ompok-bimaculatus,6535,Butter catfish,freshwater|brackish,demersal,45,SL,4833,,,,,,,,,,,,,82371,https://fishbase.se/summary/6535,CC BY-NC 4.0
+ompok-eugeneiatus,23106,Malay glass catfish,freshwater,demersal,16.5,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23106,CC BY-NC 4.0
+ompok-hypophthalmus,23107,,freshwater,demersal,30,SL,43281,,,,,,,,,,,,,7050,https://fishbase.se/summary/23107,CC BY-NC 4.0
+ompok-siluroides,66246,,freshwater,demersal,21.44,SL,82371,,,,,,,,,,,,,82371,https://fishbase.se/summary/66246,CC BY-NC 4.0
+ompok-urbaini,62015,,freshwater,demersal,18.1,SL,52514,,,,,,,,,,,,,52514,https://fishbase.se/summary/62015,CC BY-NC 4.0
+onychostoma-fangi,56270,,freshwater,benthopelagic,29.5,TL,111337,,,,220.3,111337,,,,,,,,27732,https://fishbase.se/summary/56270,CC BY-NC 4.0
+onychostoma-fusiforme,50347,,freshwater,benthopelagic,23,SL,27732,,,,,,,,,,,,,43281,https://fishbase.se/summary/50347,CC BY-NC 4.0
+onychostoma-gerlachi,14444,,freshwater,benthopelagic,31.64,SL,82789,,,,1000,9671,,,,,,,,9671,https://fishbase.se/summary/14444,CC BY-NC 4.0
+onychostoma-lini,54860,,freshwater,benthopelagic,25.32,SL,82789,,,,,,,,,,,,,33326,https://fishbase.se/summary/54860,CC BY-NC 4.0
+onychostoma-meridionale,50350,,freshwater,benthopelagic,14,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/50350,CC BY-NC 4.0
+onychostoma-simum,54868,,freshwater,benthopelagic,41.5,SL,96543,,,,1800,96543,,,,,,,,33326,https://fishbase.se/summary/54868,CC BY-NC 4.0
+ophichthus-lithinus,64829,Evermann's snake eel,marine,benthopelagic,148,TL,123091,,,,,,,,,,,,,75154,https://fishbase.se/summary/64829,CC BY-NC 4.0
+ophichthus-rutidoderma,27038,Olive snake eel,brackish|marine,demersal,95,TL,12693,,,,,,,,,,,,,40865,https://fishbase.se/summary/27038,CC BY-NC 4.0
+ophiocara-porocephala,10023,Northern mud gudgeon,freshwater|brackish|marine,demersal,34,TL,5493,,,,,,,,,,0,5,86942,6802,https://fishbase.se/summary/10023,CC BY-NC 4.0
+ophisternon-bengalense,22496,Bengal eel,freshwater|brackish,demersal,100,TL,41236,,,,,,,,,,,,,2847,https://fishbase.se/summary/22496,CC BY-NC 4.0
+opisthopterus-tardoore,1652,Tardoore,brackish|marine,pelagic-neritic,23,TL,122100,,,,87,122100,,,,,,,,188,https://fishbase.se/summary/1652,CC BY-NC 4.0
+opisthopterus-valenciennesi,1653,Slender tardoor,brackish|marine,pelagic-neritic,20,SL,188,,,,,,,,,,,,,188,https://fishbase.se/summary/1653,CC BY-NC 4.0
+opsariichthys-bidens,27264,,freshwater,benthopelagic,26.1,TL,128900,,,,261.1,128900,,,,,,,,43281,https://fishbase.se/summary/27264,CC BY-NC 4.0
+opsarius-barna,24308,,freshwater,benthopelagic,15,TL,6351,,,,,,,,,,,,,41236,https://fishbase.se/summary/24308,CC BY-NC 4.0
+opsarius-koratensis,27026,,freshwater,benthopelagic,16,TL,118477,,,,,,,,,,,,,94476,https://fishbase.se/summary/27026,CC BY-NC 4.0
+opsarius-pulchellus,27046,,freshwater,benthopelagic,11,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27046,CC BY-NC 4.0
+oreichthys-parvus,50497,,freshwater,benthopelagic,3,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50497,CC BY-NC 4.0
+oreochromis-aureus,1387,Blue tilapia,freshwater|brackish,benthopelagic,45.7,TL,40637,,,,2010,40637,,,,,,,,2,https://fishbase.se/summary/1387,CC BY-NC 4.0
+oreochromis-mossambicus,3,Mozambique tilapia,freshwater|brackish,benthopelagic,39,SL,21,,,,1130,40637,11,164,5,273,1,12,57895,1,https://fishbase.se/summary/3,CC BY-NC 4.0
+oreochromis-niloticus,2,Nile tilapia,freshwater|brackish,benthopelagic,60,SL,4967,,,,4324,40637,9,164,12,53038,0,20,32849,2,https://fishbase.se/summary/2,CC BY-NC 4.0
+oreoglanis-delacouri,26980,,freshwater,benthopelagic,12.3,SL,44353,,,,,,,,,,,,,44353,https://fishbase.se/summary/26980,CC BY-NC 4.0
+oreoglanis-jingdongensis,63248,,freshwater,demersal,,,,,,,,,,,,,,,,57941,https://fishbase.se/summary/63248,CC BY-NC 4.0
+oreoglanis-lepturus,59907,,freshwater,benthopelagic,9.08,SL,44353,,,,,,,,,,,,,44353,https://fishbase.se/summary/59907,CC BY-NC 4.0
+oreoglanis-macronemus,62304,,freshwater,demersal,6.47,SL,55772,,,,,,,,,,,,,55772,https://fishbase.se/summary/62304,CC BY-NC 4.0
+oreoglanis-suraswadii,65277,,freshwater,demersal,7.33,SL,83406,,,,,,,,,,,,,83406,https://fishbase.se/summary/65277,CC BY-NC 4.0
+oryzias-haugiangensis,50271,,freshwater|brackish,benthopelagic,2.08,SL,27658,,,,,,,,,,,,,27658,https://fishbase.se/summary/50271,CC BY-NC 4.0
+oryzias-javanicus,12254,Javanese ricefish,freshwater|brackish,benthopelagic,4.5,TL,31267,,,,,,,,,,,,,27658,https://fishbase.se/summary/12254,CC BY-NC 4.0
+oryzias-latipes,4669,Japanese rice fish,freshwater|brackish,benthopelagic,4,SL,121523,,,,,,,,,,,,,27658,https://fishbase.se/summary/4669,CC BY-NC 4.0
+oryzias-mekongensis,26794,,freshwater,benthopelagic,3,TL,27139,,,,,,,,,,,,,27139,https://fishbase.se/summary/26794,CC BY-NC 4.0
+oryzias-minutillus,26983,Dwarf medaka,freshwater,benthopelagic,2,TL,27139,,,,,,,,,,,,,27139,https://fishbase.se/summary/26983,CC BY-NC 4.0
+oryzias-pectoralis,50270,,freshwater,benthopelagic,2.23,SL,27658,,,,,,,,,,,,,27658,https://fishbase.se/summary/50270,CC BY-NC 4.0
+oryzias-sinensis,52632,,freshwater,benthopelagic,3.1,SL,43281,,,,,,1,59043,,,,,,26717,https://fishbase.se/summary/52632,CC BY-NC 4.0
+oryzias-songkhramensis,65577,,freshwater,pelagic,1.9,SL,84389,,,,,,,,,,,,,84389,https://fishbase.se/summary/65577,CC BY-NC 4.0
+osphronemus-exodon,26871,Elephant ear gourami,freshwater,pelagic,60,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26871,CC BY-NC 4.0
+osphronemus-goramy,498,Giant gourami,freshwater|brackish,benthopelagic,70,SL,12693,,,,,,,,,,,,,7425,https://fishbase.se/summary/498,CC BY-NC 4.0
+osteochilus-brachynotopteroides,27160,,freshwater,benthopelagic,15,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27160,CC BY-NC 4.0
+osteochilus-enneaporos,17435,,freshwater,benthopelagic,23,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/17435,CC BY-NC 4.0
+osteochilus-lini,27161,,freshwater,benthopelagic,15,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27161,CC BY-NC 4.0
+osteochilus-melanopleura,16124,,freshwater,benthopelagic,60,SL,30857,,,,,,,,,,,,,2091,https://fishbase.se/summary/16124,CC BY-NC 4.0
+osteochilus-microcephalus,17441,,freshwater,benthopelagic,24,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/17441,CC BY-NC 4.0
+osteochilus-schlegelii,16131,Giant sharkminnow,freshwater,benthopelagic,40,SL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/16131,CC BY-NC 4.0
+osteochilus-striatus,50352,,freshwater,benthopelagic,8.2,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/50352,CC BY-NC 4.0
+osteochilus-vittatus,277,Bonylip barb,freshwater,benthopelagic,32,SL,7050,,,,,,,,,,,,,81211,https://fishbase.se/summary/277,CC BY-NC 4.0
+osteochilus-waandersii,17448,,freshwater,benthopelagic,27.6,TL,108880,,,,189.3,108880,,,,,,,,2091,https://fishbase.se/summary/17448,CC BY-NC 4.0
+osteogeneiosus-militaris,1299,Soldier catfish,freshwater|brackish|marine,demersal,43,TL,121653,48.5,,121653,825,121653,,,,,,,,3290,https://fishbase.se/summary/1299,CC BY-NC 4.0
+otolithes-ruber,4824,Tigertooth croaker,brackish|marine,benthopelagic,90,TL,5284,,,,7000,9987,5,3625,,,10,50,9772,2113,https://fishbase.se/summary/4824,CC BY-NC 4.0
+otolithoides-pama,12056,Pama croaker,freshwater|brackish|marine,benthopelagic,160,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/12056,CC BY-NC 4.0
+oxuderces-dentatus,15823,,freshwater|brackish,demersal,10,TL,12693,,,,,,,,,,,,,7050,https://fishbase.se/summary/15823,CC BY-NC 4.0
+oxyeleotris-marmorata,5376,Marble goby,freshwater|brackish,demersal,65,SL,43281,,,,,,,,20.42,273,,,,42913,https://fishbase.se/summary/5376,CC BY-NC 4.0
+oxyeleotris-siamensis,59246,,marine,demersal,,,,,,,,,,,,,,,,36648,https://fishbase.se/summary/59246,CC BY-NC 4.0
+oxyeleotris-urophthalmoides,25056,,freshwater|brackish,demersal,19.8,TL,7050,,,,,,,,,,,,,42913,https://fishbase.se/summary/25056,CC BY-NC 4.0
+oxyeleotris-urophthalmus,25057,,freshwater|brackish,demersal,28,TL,7050,,,,,,,,,,,,,42913,https://fishbase.se/summary/25057,CC BY-NC 4.0
+oxygaster-anomalura,17449,,freshwater,pelagic,20,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/17449,CC BY-NC 4.0
+oxygaster-pointoni,27041,,freshwater,pelagic,15.5,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/27041,CC BY-NC 4.0
+oxyurichthys-microlepis,9978,Maned goby,brackish|marine,demersal,15.2,TL,126015,,,,14.55,126015,,,,,,,,4343,https://fishbase.se/summary/9978,CC BY-NC 4.0
+oxyurichthys-papuensis,8030,Frogface goby,brackish|marine,reef-associated,22,TL,127374,,,,52,127374,,,,,1,50,37816,4343,https://fishbase.se/summary/8030,CC BY-NC 4.0
+oxyurichthys-tentacularis,9979,,brackish|marine,demersal,17,TL,4343,,,,,,,,,,,,,4343,https://fishbase.se/summary/9979,CC BY-NC 4.0
+pampus-argenteus,491,Silver pomfret,marine,benthopelagic,60,SL,9811,,,,,,7,45538,,,5,110,12260,3517,https://fishbase.se/summary/491,CC BY-NC 4.0
+pangasianodon-gigas,6192,Mekong giant catfish,freshwater,benthopelagic,300,TL,30857,235,SL,30857,350000,43281,10,116372,35,116372,,,,7432,https://fishbase.se/summary/6192,CC BY-NC 4.0
+pangasianodon-hypophthalmus,14154,Striped catfish,freshwater,benthopelagic,130,SL,7432,,,,,,,,,,,,,7432,https://fishbase.se/summary/14154,CC BY-NC 4.0
+pangasius-bocourti,14112,,freshwater,benthopelagic,120,SL,30857,,,,,,,,,,,,,7432,https://fishbase.se/summary/14112,CC BY-NC 4.0
+pangasius-conchophilus,14126,,freshwater,benthopelagic,120,SL,30857,,,,,,,,,,,,,7432,https://fishbase.se/summary/14126,CC BY-NC 4.0
+pangasius-djambal,14145,,freshwater,benthopelagic,90,TL,37770,,,,16000,37770,,,,,,,,7432,https://fishbase.se/summary/14145,CC BY-NC 4.0
+pangasius-elongatus,60295,,freshwater|brackish,benthopelagic,28.2,SL,46915,,,,,,,,,,,,,46915,https://fishbase.se/summary/60295,CC BY-NC 4.0
+pangasius-krempfi,14181,,freshwater|brackish|marine,benthopelagic,120,SL,30857,,,,14000,9497,,,,,,,,7432,https://fishbase.se/summary/14181,CC BY-NC 4.0
+pangasius-kunyit,55541,,freshwater|brackish,benthopelagic,,,,70.2,SL,333567,,,,,,,,,,33567,https://fishbase.se/summary/55541,CC BY-NC 4.0
+pangasius-larnaudii,12000,Spot pangasius,freshwater,benthopelagic,130,SL,30857,,,,4620,72380,,,,,,,,7432,https://fishbase.se/summary/12000,CC BY-NC 4.0
+pangasius-macronema,14194,,freshwater,benthopelagic,30,SL,4792,,,,,,,,,,,,,7432,https://fishbase.se/summary/14194,CC BY-NC 4.0
+pangasius-mekongensis,61582,,freshwater|brackish,benthopelagic,,,,,,,,,,,,,,,,50838,https://fishbase.se/summary/61582,CC BY-NC 4.0
+pangasius-nasutus,14202,,freshwater,benthopelagic,90,TL,7050,,,,,,,,,,,,,7432,https://fishbase.se/summary/14202,CC BY-NC 4.0
+pangasius-pangasius,292,Pangas catfish,freshwater|brackish,benthopelagic,300,SL,2686,,,,,,,,,,,,,7432,https://fishbase.se/summary/292,CC BY-NC 4.0
+pangasius-polyuranodon,14215,,freshwater|brackish,benthopelagic,80,SL,46915,,,,,,,,,,,,,46915,https://fishbase.se/summary/14215,CC BY-NC 4.0
+pangasius-sanitwongsei,6193,Giant pangasius,freshwater,benthopelagic,300,SL,2686,,,,300000,7432,,,,,,,,7432,https://fishbase.se/summary/6193,CC BY-NC 4.0
+pangio-anguillaris,16223,,freshwater,demersal,12,SL,43281,,,,,,,,,,,,,13770,https://fishbase.se/summary/16223,CC BY-NC 4.0
+pangio-filinaris,28167,,freshwater,demersal,3.84,SL,13770,,,,,,,,,,,,,13770,https://fishbase.se/summary/28167,CC BY-NC 4.0
+pangio-fusca,50401,,freshwater,demersal,8,SL,30857,,,,,,,,,,,,,27732,https://fishbase.se/summary/50401,CC BY-NC 4.0
+pangio-kuhlii,12276,Coolie loach,freshwater,demersal,12,TL,1672,,,,,,,,,,,,,13770,https://fishbase.se/summary/12276,CC BY-NC 4.0
+pangio-longimanus,65283,,freshwater,demersal,,,,,,,,,,,,,,,,83425,https://fishbase.se/summary/65283,CC BY-NC 4.0
+pangio-muraeniformis,65804,,freshwater|brackish,demersal,3.6,SL,38745,,,,,,,,,,,,,85353,https://fishbase.se/summary/65804,CC BY-NC 4.0
+pangio-myersi,55241,,freshwater,demersal,10,SL,57235,,,,,,,,,,,,,13770,https://fishbase.se/summary/55241,CC BY-NC 4.0
+pangio-oblonga,23044,Java loach,freshwater,demersal,8,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/23044,CC BY-NC 4.0
+pangio-pangia,60196,,freshwater,demersal,6.5,TL,85009,,,,,,,,,,,,,41236,https://fishbase.se/summary/60196,CC BY-NC 4.0
+pangio-piperata,27388,,freshwater,demersal,5.21,SL,13770,,,,,,,,,,,,,13275,https://fishbase.se/summary/27388,CC BY-NC 4.0
+panna-microdon,8310,Panna croaker,brackish|marine,demersal,30,SL,9772,,,,,,,,,,,,,10086,https://fishbase.se/summary/8310,CC BY-NC 4.0
+pao-abei,50296,,freshwater,demersal,10.3,SL,27661,,,,,,,,,,,,,27661,https://fishbase.se/summary/50296,CC BY-NC 4.0
+pao-baileyi,50300,Hairy puffer,freshwater,demersal,12,SL,43281,,,,,,,,,,,,,27661,https://fishbase.se/summary/50300,CC BY-NC 4.0
+pao-brevirostris,67425,,freshwater,demersal,9.46,SL,93844,7.72,SL,93844,,,,,,,,,,94476,https://fishbase.se/summary/67425,CC BY-NC 4.0
+pao-cambodgiensis,60220,,freshwater,demersal,15.3,SL,43281,,,,,,,,,,,,,94476,https://fishbase.se/summary/60220,CC BY-NC 4.0
+pao-cochinchinensis,60212,,freshwater,demersal,11.28,SL,95519,,,,,,,,,,,,,43281,https://fishbase.se/summary/60212,CC BY-NC 4.0
+pao-fangi,67507,,freshwater,demersal,,,,,,,,,,,,,,,,94476,https://fishbase.se/summary/67507,CC BY-NC 4.0
+pao-leiurus,16134,,freshwater|brackish,demersal,16,,12693,,,,,,,,,,,,,27661,https://fishbase.se/summary/16134,CC BY-NC 4.0
+pao-palembangensis,25179,,freshwater,demersal,19.4,SL,7050,,,,,,,,,,,,,94476,https://fishbase.se/summary/25179,CC BY-NC 4.0
+pao-suvattii,50301,,freshwater,demersal,11.5,SL,27732,,,,,,,,,,,,,27661,https://fishbase.se/summary/50301,CC BY-NC 4.0
+pao-turgidus,57781,,freshwater,pelagic,18.5,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57781,CC BY-NC 4.0
+papuligobius-ocellatus,26867,,freshwater,benthopelagic,12,SL,43281,,,,,,,,,,,,,52877,https://fishbase.se/summary/26867,CC BY-NC 4.0
+parachaeturichthys-polynema,23674,Taileyed goby,marine,demersal,15,TL,2798,,,,,,,,,,,,,559,https://fishbase.se/summary/23674,CC BY-NC 4.0
+parachela-maculicauda,27042,,freshwater,pelagic,6,TL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27042,CC BY-NC 4.0
+parachela-oxygastroides,4947,Glass fish,freshwater,pelagic,20,SL,2686,,,,,,,,,,,,,7050,https://fishbase.se/summary/4947,CC BY-NC 4.0
+parachela-siamensis,27043,,freshwater,pelagic,19,TL,57235,,,,,,,,,,,,,12693,https://fishbase.se/summary/27043,CC BY-NC 4.0
+parachela-williaminae,27044,,freshwater,benthopelagic,12,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27044,CC BY-NC 4.0
+parachromis-managuensis,4684,Jaguar guapote,freshwater,benthopelagic,55,TL,40637,,,,1580,40637,,,,,3,10,80549,36377,https://fishbase.se/summary/4684,CC BY-NC 4.0
+paralaubuca-barroni,16169,,freshwater,benthopelagic,15,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/16169,CC BY-NC 4.0
+paralaubuca-harmandi,27040,,freshwater,benthopelagic,21.9,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/27040,CC BY-NC 4.0
+paralaubuca-riveroi,16173,,freshwater,benthopelagic,18,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/16173,CC BY-NC 4.0
+paralaubuca-typus,27025,,freshwater,benthopelagic,18,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27025,CC BY-NC 4.0
+parambassis-apogonoides,24799,Iridescent glassy perchlet,freshwater,demersal,10,SL,30857,,,,,,,,,,,,,10429,https://fishbase.se/summary/24799,CC BY-NC 4.0
+parambassis-baculis,25142,Himalayan glassy perchlet,freshwater,demersal,7,TL,118477,,,,,,,,,,,,,10429,https://fishbase.se/summary/25142,CC BY-NC 4.0
+parambassis-ranga,10130,Indian glassy fish,freshwater|brackish,demersal,9.5,TL,120900,,,,11.53,120900,,,,,,,,10429,https://fishbase.se/summary/10130,CC BY-NC 4.0
+parambassis-siamensis,16164,,freshwater,demersal,7.5,SL,116957,,,,,,,,,,,,,10429,https://fishbase.se/summary/16164,CC BY-NC 4.0
+parambassis-wolffii,16235,Duskyfin glassy perchlet,freshwater,demersal,20,SL,30857,,,,,,,,,,,,,10429,https://fishbase.se/summary/16235,CC BY-NC 4.0
+paramisgurnus-dabryanus,17244,,freshwater|brackish,demersal,21.5,TL,117057,,,,58,117057,,,,,,,,92804,https://fishbase.se/summary/17244,CC BY-NC 4.0
+paramonacanthus-choirocephalus,26659,Pig faced leather jacket,marine,demersal,11,SL,33065,,,,,,,,,,3,25,90102,33065,https://fishbase.se/summary/26659,CC BY-NC 4.0
+paramonacanthus-sulcatus,54598,Mudbank filefish,marine,benthopelagic,20,SL,48637,,,,,,,,,,15,50,90102,33065,https://fishbase.se/summary/54598,CC BY-NC 4.0
+paramugil-parmatus,15785,Broad-mouthed mullet,freshwater|brackish|marine,demersal,30,TL,9812,,,,,,,,,,,,,9812,https://fishbase.se/summary/15785,CC BY-NC 4.0
+paraplagusia-bilineata,522,Doublelined tonguesole,brackish|marine,demersal,31.6,TL,94837,,,,,,,,,,1,25,30573,559,https://fishbase.se/summary/522,CC BY-NC 4.0
+paraplagusia-blochii,7488,Bloch's tonguesole,brackish|marine,demersal,22,TL,11441,,,,,,,,,,7,80,9137,11441,https://fishbase.se/summary/7488,CC BY-NC 4.0
+paraplotosus-albilabris,12097,Whitelipped eel catfish,brackish|marine,reef-associated,134,TL,2334,,,,,,,,,,1,12,90102,31103,https://fishbase.se/summary/12097,CC BY-NC 4.0
+parapocryptes-serperaster,25082,,brackish|marine,demersal,23,TL,12693,,,,,,,,,,,,,7050,https://fishbase.se/summary/25082,CC BY-NC 4.0
+parasikukia-maculata,61444,,freshwater,benthopelagic,3.75,SL,42106,,,,,,,,,,,,,42106,https://fishbase.se/summary/61444,CC BY-NC 4.0
+paratrypauchen-microcephalus,8214,Comb goby,brackish|marine,demersal,18,TL,4343,,,,,,,,,,0,10,86942,4343,https://fishbase.se/summary/8214,CC BY-NC 4.0
+pareuchiloglanis-feae,24814,,freshwater,benthopelagic,13.3,SL,4833,,,,,,,,,,,,,27962,https://fishbase.se/summary/24814,CC BY-NC 4.0
+pareuchiloglanis-gracilicaudata,51035,,freshwater,benthopelagic,18.2,SL,45661,,,,,,,,,,,,,27962,https://fishbase.se/summary/51035,CC BY-NC 4.0
+pareuchiloglanis-myzostoma,51014,,freshwater,benthopelagic,,TL,,,,,,,,,,,,,,27962,https://fishbase.se/summary/51014,CC BY-NC 4.0
+pareuchiloglanis-prolixdorsalis,63968,,freshwater,demersal,14.8,SL,75856,,,,,,,,,,,,,75856,https://fishbase.se/summary/63968,CC BY-NC 4.0
+pastinachus-sephen,8203,Cowtail stingray,freshwater|brackish|marine,reef-associated,183,WD,37816,,,,,,,,,,0,60,6871,6871,https://fishbase.se/summary/8203,CC BY-NC 4.0
+pateobatis-jenkinsii,12589,Jenkins whipray,brackish|marine,demersal,130,WD,11228,110.8,WD,11228,,,,,,,33,50,9840,6871,https://fishbase.se/summary/12589,CC BY-NC 4.0
+pegasus-laternarius,4608,,marine,demersal,8,SL,1418,,,,,,,,,,30,100,48635,1418,https://fishbase.se/summary/4608,CC BY-NC 4.0
+pegasus-volitans,4609,Longtail seamouth,brackish|marine,demersal,20,TL,90102,,,,,,,,,,1,73,11441,1418,https://fishbase.se/summary/4609,CC BY-NC 4.0
+pelates-quadrilineatus,7945,Fourlined terapon,brackish|marine,reef-associated,30,TL,30573,,,,,,,,,,0,20,127989,7300,https://fishbase.se/summary/7945,CC BY-NC 4.0
+pennahia-argentata,434,Silver croaker,marine,benthopelagic,40,SL,75716,,,,,,,,,,20,140,75716,5369,https://fishbase.se/summary/434,CC BY-NC 4.0
+pentaprion-longimanus,4448,Longfin mojarra,brackish|marine,demersal,15,TL,2872,,,,,,,,,,15,220,12260,3409,https://fishbase.se/summary/4448,CC BY-NC 4.0
+percocypris-tchangi,58094,,freshwater,benthopelagic,,,,,,,,,,,,,,,,44416,https://fishbase.se/summary/58094,CC BY-NC 4.0
+periophthalmodon-freycineti,7479,Pug-headed mudskipper,brackish|marine,demersal,25.5,TL,11344,,,,,,,,,,,,,5218,https://fishbase.se/summary/7479,CC BY-NC 4.0
+periophthalmodon-schlosseri,8414,Giant mudskipper,freshwater|brackish|marine,demersal,27,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/8414,CC BY-NC 4.0
+periophthalmodon-septemradiatus,25083,,freshwater|brackish,demersal,10,SL,4833,,,,,,,,,,,,,7050,https://fishbase.se/summary/25083,CC BY-NC 4.0
+periophthalmus-chrysospilos,25085,,brackish|marine,demersal,12.9,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25085,CC BY-NC 4.0
+periophthalmus-gracilis,7481,Graceful mudskipper,brackish|marine,demersal,4.5,SL,7050,,,,,,,,,,,,,5218,https://fishbase.se/summary/7481,CC BY-NC 4.0
+periophthalmus-kalolo,7482,Common mudskipper,brackish|marine,reef-associated,14.1,SL,7050,,,,,,,,,,,,,5218,https://fishbase.se/summary/7482,CC BY-NC 4.0
+periophthalmus-variabilis,65362,,brackish|marine,demersal,7.02,SL,46587,,,,,,,,,,,,,83659,https://fishbase.se/summary/65362,CC BY-NC 4.0
+pethia-stoliczkana,61550,,freshwater,benthopelagic,5,SL,43281,,,,,,,,,,,,,91036,https://fishbase.se/summary/61550,CC BY-NC 4.0
+pethia-ticto,4815,Ticto barb,freshwater|brackish,benthopelagic,12.52,TL,116967,,,,,,,,,,,,,91036,https://fishbase.se/summary/4815,CC BY-NC 4.0
+phalacronotus-apogon,16143,,freshwater,benthopelagic,130,SL,30857,,,,,,,,,,,,,2091,https://fishbase.se/summary/16143,CC BY-NC 4.0
+phalacronotus-bleekeri,14499,,freshwater,demersal,60,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/14499,CC BY-NC 4.0
+phalacronotus-micronemus,23096,,freshwater,benthopelagic,50,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/23096,CC BY-NC 4.0
+phallostethus-cuulong,66850,,freshwater|brackish,benthopelagic,24.5,SL,90869,,,,,,,,,,,,,90869,https://fishbase.se/summary/66850,CC BY-NC 4.0
+phallostethus-dunckeri,6292,,freshwater,pelagic,,,,,,,,,,,,,,,,1830,https://fishbase.se/summary/6292,CC BY-NC 4.0
+phenablennius-heyligeri,25047,,freshwater|brackish,demersal,5.3,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25047,CC BY-NC 4.0
+phenacostethus-posthon,24786,,freshwater|brackish,benthopelagic,1.8,SL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/24786,CC BY-NC 4.0
+phenacostethus-smithi,26790,Smith's priapium fish,freshwater|brackish,benthopelagic,2,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26790,CC BY-NC 4.0
+phenacostethus-trewavasae,24787,,freshwater,demersal,1.41,SL,13221,,,,,,,,,,1,1,13221,12768,https://fishbase.se/summary/24787,CC BY-NC 4.0
+physoschistura-pseudobrunneana,55888,,freshwater,demersal,10,NG,94495,,,,,,,,,,,,,33690,https://fishbase.se/summary/55888,CC BY-NC 4.0
+physoschistura-raoi,55554,,freshwater,demersal,3.4,SL,39226,,,,,,,,,,,,,31807,https://fishbase.se/summary/55554,CC BY-NC 4.0
+piaractus-brachypomus,5808,Pirapitinga,freshwater,pelagic,88,TL,40637,,,,25000,2060,28,39139,,,,,,6329,https://fishbase.se/summary/5808,CC BY-NC 4.0
+pisodonophis-boro,8055,Rice-paddy eel,freshwater|brackish|marine,demersal,100,TL,3972,,,,,,,,,,0,10,86942,3508,https://fishbase.se/summary/8055,CC BY-NC 4.0
+pisodonophis-cancrivorus,8054,Longfin snake-eel,freshwater|brackish|marine,reef-associated,108,TL,1479,,,,,,,,,,1,20,90102,3972,https://fishbase.se/summary/8054,CC BY-NC 4.0
+placocheilus-cryptonemus,56280,,freshwater,benthopelagic,11.55,SL,49783,,,,,,,,,,,,,49783,https://fishbase.se/summary/56280,CC BY-NC 4.0
+planiliza-parsia,4668,Goldspot mullet,freshwater|brackish|marine,demersal,23.5,TL,108711,,,,97.66,127364,,,,,,,,2830,https://fishbase.se/summary/4668,CC BY-NC 4.0
+planiliza-planiceps,4820,Tade gray mullet,freshwater|brackish|marine,demersal,70,TL,30573,,,,,,,,,,,,,2830,https://fishbase.se/summary/4820,CC BY-NC 4.0
+planiliza-subviridis,4819,Greenback mullet,freshwater|brackish|marine,demersal,40,SL,9812,,,,,,,,,,0,5,86942,2830,https://fishbase.se/summary/4819,CC BY-NC 4.0
+platycephalus-cultellatus,52977,,marine,demersal,,,,,,,,,,,,,,,,26282,https://fishbase.se/summary/52977,CC BY-NC 4.0
+platycephalus-indicus,950,Bartail flathead,brackish|marine,reef-associated,100,TL,7050,,,,3500,40637,,,,,20,200,36128,3397,https://fishbase.se/summary/950,CC BY-NC 4.0
+plectorhinchus-flavomaculatus,7625,Lemonfish,marine,reef-associated,60,TL,2799,,,,,,,,,,2,80,90102,559,https://fishbase.se/summary/7625,CC BY-NC 4.0
+plectorhinchus-gibbosus,6366,Harry hotlips,freshwater|brackish|marine,reef-associated,75,TL,30874,,,,,,,,,,8,25,58652,1602,https://fishbase.se/summary/6366,CC BY-NC 4.0
+plectorhinchus-picus,6370,Painted sweetlip,marine,reef-associated,84,TL,9710,,,,,,,,,,3,50,9710,1602,https://fishbase.se/summary/6370,CC BY-NC 4.0
+plicofollis-argyropleuron,11739,Longsnouted catfish,brackish|marine,demersal,50,TL,58022,,,,,,,,,,,,,58022,https://fishbase.se/summary/11739,CC BY-NC 4.0
+plicofollis-dussumieri,1287,Blacktip sea catfish,freshwater|brackish|marine,demersal,85,TL,114032,,,,1400,4883,,,,,20,50,28016,3290,https://fishbase.se/summary/1287,CC BY-NC 4.0
+plicofollis-nella,23383,Smooth-headed catfish,brackish|marine,demersal,47,TL,7050,,,,,,,,,,,,,58022,https://fishbase.se/summary/23383,CC BY-NC 4.0
+plicofollis-tonggol,1286,Roughback sea catfish,brackish|marine,demersal,40,TL,3290,,,,,,,,,,,,,58032,https://fishbase.se/summary/1286,CC BY-NC 4.0
+plotosus-canius,8167,Gray eel-catfish,freshwater|brackish|marine,demersal,111.1,TL,127983,,,,,,,,,,,,,3478,https://fishbase.se/summary/8167,CC BY-NC 4.0
+plotosus-lineatus,4706,Striped eel catfish,brackish|marine,reef-associated,35.2,TL,127810,,,,,,7,240,,,1,60,37816,3879,https://fishbase.se/summary/4706,CC BY-NC 4.0
+plotosus-nhatrangensis,65357,,marine,benthopelagic,24.3,TL,83561,,,,,,,,,,,,,83561,https://fishbase.se/summary/65357,CC BY-NC 4.0
+poecilia-reticulata,3228,Guppy,freshwater|brackish,benthopelagic,5,SL,59043,6,SL,59043,,,,,,,,,,26855,https://fishbase.se/summary/3228,CC BY-NC 4.0
+polydactylus-plebeius,7901,Striped threadfin,brackish|marine,demersal,45,SL,57343,,,,1650,40637,,,,,,,,57343,https://fishbase.se/summary/7901,CC BY-NC 4.0
+polydactylus-sexfilis,6416,Sixfinger threadfin,freshwater|brackish|marine,reef-associated,61,TL,4887,,,,3170,4699,,,,,1,50,57343,57343,https://fishbase.se/summary/6416,CC BY-NC 4.0
+polydactylus-sextarius,4470,Blackspot threadfin,brackish|marine,demersal,30,TL,30573,,,,,,,,,,16,73,57343,57343,https://fishbase.se/summary/4470,CC BY-NC 4.0
+polynemus-aquilonaris,61448,Northern paradise fish,freshwater|brackish,demersal,15.8,SL,49954,,,,,,,,,,,,,57343,https://fishbase.se/summary/61448,CC BY-NC 4.0
+polynemus-dubius,14614,Eastern paradise fish,freshwater|brackish|marine,demersal,20,SL,12693,,,,,,,,,,,,,57343,https://fishbase.se/summary/14614,CC BY-NC 4.0
+polynemus-melanochir,10617,Blackhand paradise fish,freshwater|brackish,demersal,25,SL,12693,,,,,,,,,,,,,57343,https://fishbase.se/summary/10617,CC BY-NC 4.0
+polynemus-multifilis,14508,Elegant paradise fish,freshwater|brackish,demersal,28,SL,57343,,,,,,,,,,,,,57343,https://fishbase.se/summary/14508,CC BY-NC 4.0
+pomadasys-argenteus,399,Silver grunt,freshwater|brackish|marine,demersal,70,TL,48635,,,,,,,,,,15,115,12260,3412,https://fishbase.se/summary/399,CC BY-NC 4.0
+pomadasys-kaakan,6006,Javelin grunter,brackish|marine,reef-associated,80,TL,5213,,,,,,,,,,,,,2799,https://fishbase.se/summary/6006,CC BY-NC 4.0
+poropuntius-angustus,57695,,freshwater,benthopelagic,12,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57695,CC BY-NC 4.0
+poropuntius-bantamensis,58018,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/58018,CC BY-NC 4.0
+poropuntius-bolovenensis,57412,,freshwater,benthopelagic,20,SL,30857,,,,,,,,,,,,,35912,https://fishbase.se/summary/57412,CC BY-NC 4.0
+poropuntius-carinatus,60207,,freshwater,benthopelagic,23,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60207,CC BY-NC 4.0
+poropuntius-chondrorhynchus,54697,,freshwater,benthopelagic,30,NG,94495,,,,,,,,,,,,,26580,https://fishbase.se/summary/54697,CC BY-NC 4.0
+poropuntius-cogginii,56239,,freshwater,benthopelagic,22,SL,35912,,,,,,,,,,,,,35912,https://fishbase.se/summary/56239,CC BY-NC 4.0
+poropuntius-consternans,57697,,freshwater,benthopelagic,12.4,SL,36949,,,,,,,,,,,,,43281,https://fishbase.se/summary/57697,CC BY-NC 4.0
+poropuntius-deauratus,27122,,freshwater,benthopelagic,16.95,TL,125890,,,,55.32,125890,,,,,,,,36949,https://fishbase.se/summary/27122,CC BY-NC 4.0
+poropuntius-exiguus,54733,,freshwater,benthopelagic,10.9,SL,45620,,,,,,,,,,,,,35912,https://fishbase.se/summary/54733,CC BY-NC 4.0
+poropuntius-huangchuchieni,54722,,freshwater,benthopelagic,25.6,SL,45620,,,,,,,,,,,,,53787,https://fishbase.se/summary/54722,CC BY-NC 4.0
+poropuntius-huguenini,16207,,freshwater,benthopelagic,46,TL,10421,,,,,,,,,,,,,7050,https://fishbase.se/summary/16207,CC BY-NC 4.0
+poropuntius-kontumensis,27123,,freshwater,benthopelagic,20,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27123,CC BY-NC 4.0
+poropuntius-krempfi,56281,,freshwater,benthopelagic,13,SL,43281,,,,,,,,,,,,,35912,https://fishbase.se/summary/56281,CC BY-NC 4.0
+poropuntius-laoensis,27124,,freshwater,benthopelagic,32,TL,83663,,,,530,83663,,,,,,,,12693,https://fishbase.se/summary/27124,CC BY-NC 4.0
+poropuntius-lobocheiloides,57698,,freshwater,benthopelagic,13.8,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57698,CC BY-NC 4.0
+poropuntius-melanogrammus,58515,,freshwater,benthopelagic,5.63,SL,35912,,,,,,,,,,,,,35912,https://fishbase.se/summary/58515,CC BY-NC 4.0
+poropuntius-normani,60214,,freshwater,benthopelagic,13,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60214,CC BY-NC 4.0
+poropuntius-shanensis,24175,,freshwater,benthopelagic,12.8,SL,4832,,,,,,,,,,,,,35912,https://fishbase.se/summary/24175,CC BY-NC 4.0
+poropuntius-solitus,57699,,freshwater,benthopelagic,9.2,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57699,CC BY-NC 4.0
+poropuntius-speleops,26080,,freshwater,benthopelagic,5.79,SL,35912,,,,,,,,,,,,,35912,https://fishbase.se/summary/26080,CC BY-NC 4.0
+poropuntius-susanae,61872,,freshwater,benthopelagic,,,,,,,,,,,,,,,,35912,https://fishbase.se/summary/61872,CC BY-NC 4.0
+pristis-microdon,2546,Largetooth sawfish,freshwater|brackish|marine,demersal,700,TL,58048,,,,600000,3164,30,9859,,,0,10,27000,6871,https://fishbase.se/summary/2546,CC BY-NC 4.0
+pristis-pectinata,2057,Smalltooth sawfish,freshwater|brackish|marine,demersal,760,TL,6871,,,,350000,3164,,,,,10,88,114953,6871,https://fishbase.se/summary/2057,CC BY-NC 4.0
+pristis-pristis,8940,Common sawfish,freshwater|brackish|marine,demersal,750,TL,57708,,,,,,30,57533,,,,,,4429,https://fishbase.se/summary/8940,CC BY-NC 4.0
+pristis-zijsron,7956,Longcomb sawfish,freshwater|brackish|marine,demersal,730,TL,5578,,,,,,,,,,5,70,114953,9859,https://fishbase.se/summary/7956,CC BY-NC 4.0
+pristolepis-fasciata,10318,Malayan leaffish,freshwater,demersal,31,TL,118477,,,,,,,,,,,,,7050,https://fishbase.se/summary/10318,CC BY-NC 4.0
+probarbus-jullieni,5422,Isok barb,freshwater|brackish,demersal,150,SL,30857,,,,70000,12369,,,,,,,,7427,https://fishbase.se/summary/5422,CC BY-NC 4.0
+probarbus-labeamajor,26068,Thicklip barb,freshwater,benthopelagic,150,SL,30857,,,,70000,10431,,,,,,,,12693,https://fishbase.se/summary/26068,CC BY-NC 4.0
+probarbus-labeaminor,26071,Thinlip barb,freshwater,benthopelagic,150,TL,58784,,,,,,,,,,,,,12693,https://fishbase.se/summary/26071,CC BY-NC 4.0
+prochilodus-lineatus,13056,Streaked prochilod,freshwater,benthopelagic,80,TL,79585,,,,7200,72380,,,,,,,,37057,https://fishbase.se/summary/13056,CC BY-NC 4.0
+protonibea-diacanthus,4571,Blackspotted croaker,brackish|marine,demersal,,,,165,TL,121653,,,8,72458,,,5,100,43239,3490,https://fishbase.se/summary/4571,CC BY-NC 4.0
+psammogobius-biocellatus,9946,Sleepy goby,freshwater|brackish|marine,benthopelagic,19.8,TL,108711,,,,,,,,,,0,3,86942,4343,https://fishbase.se/summary/9946,CC BY-NC 4.0
+psammoperca-waigiensis,8212,Waigieu seaperch,brackish|marine,reef-associated,47,TL,2334,,,,,,,,,,3,12,90102,124584,https://fishbase.se/summary/8212,CC BY-NC 4.0
+psettodes-erumei,513,Indian halibut,marine,demersal,64,TL,6006,,,,9000,1468,,,,,1,100,9792,3485,https://fishbase.se/summary/513,CC BY-NC 4.0
+pseudapocryptes-borneensis,25086,,freshwater|brackish,demersal,12,TL,12693,,,,,,,,,,,,,7050,https://fishbase.se/summary/25086,CC BY-NC 4.0
+pseudapocryptes-elongatus,8409,,freshwater|brackish,demersal,20,TL,12693,,,,,,,,,,,,,13275,https://fishbase.se/summary/8409,CC BY-NC 4.0
+pseudecheneis-immaculata,56086,,freshwater,demersal,10.4,SL,74729,,,,,,,,,,,,,74729,https://fishbase.se/summary/56086,CC BY-NC 4.0
+pseudecheneis-sulcata,24949,Sucker throat catfish,freshwater,demersal,20,TL,41236,,,,,,,,,,,,,74729,https://fishbase.se/summary/24949,CC BY-NC 4.0
+pseudecheneis-sulcatoides,56743,,freshwater,demersal,10.5,SL,74729,,,,,,,,,,,,,74729,https://fishbase.se/summary/56743,CC BY-NC 4.0
+pseudecheneis-sympelvica,58015,,freshwater,demersal,5.65,SL,38419,,,,,,,,,,,,,38419,https://fishbase.se/summary/58015,CC BY-NC 4.0
+pseudobagarius-filifer,62566,,freshwater,demersal,5.01,SL,56231,,,,,,,,,,,,,58032,https://fishbase.se/summary/62566,CC BY-NC 4.0
+pseudobagarius-inermis,57782,,freshwater,demersal,3.52,SL,37037,,,,,,,,,,,,,58032,https://fishbase.se/summary/57782,CC BY-NC 4.0
+pseudobagarius-leucorhynchus,26975,,freshwater,benthopelagic,3.02,SL,30226,,,,,,,,,,,,,58032,https://fishbase.se/summary/26975,CC BY-NC 4.0
+pseudobagarius-nitidus,62567,,freshwater,demersal,4.13,SL,56231,,,,,,,,,,,,,58032,https://fishbase.se/summary/62567,CC BY-NC 4.0
+pseudobagarius-similis,52535,,freshwater,benthopelagic,5.1,SL,55975,,,,,,,,,,,,,58032,https://fishbase.se/summary/52535,CC BY-NC 4.0
+pseudobagarius-sinensis,54772,,freshwater,benthopelagic,6.6,SL,45660,,,,,,,,,,,,,58032,https://fishbase.se/summary/54772,CC BY-NC 4.0
+pseudobagarius-subtilis,52537,,freshwater,benthopelagic,4,SL,30857,,,,,,,,,,,,,30226,https://fishbase.se/summary/52537,CC BY-NC 4.0
+pseudogobiopsis-oligactis,25089,,freshwater|brackish,demersal,6,TL,12693,,,,,,,,,,,,,43716,https://fishbase.se/summary/25089,CC BY-NC 4.0
+pseudogobius-avicennia,27420,Avicennia snubnose goby,freshwater|brackish,benthopelagic,3.55,SL,126575,,,,,,,,,,0,2,126575,126575,https://fishbase.se/summary/27420,CC BY-NC 4.0
+pseudogobius-fulvicaudus,67521,Yellowfin snubnose goby,brackish,demersal,1.9,SL,94986,,,,,,,,,,,,,126575,https://fishbase.se/summary/67521,CC BY-NC 4.0
+pseudogobius-masago,23673,Masago snubnose goby,brackish|marine,demersal,2.2,SL,126575,,,,,,,,,,,,,126575,https://fishbase.se/summary/23673,CC BY-NC 4.0
+pseudohemiculter-dispar,54909,,freshwater|brackish,benthopelagic,29.1,TL,111347,,,,153.7,111347,,,,,,,,43281,https://fishbase.se/summary/54909,CC BY-NC 4.0
+pseudohomaloptera-leonardi,26825,,freshwater,demersal,6.5,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26825,CC BY-NC 4.0
+pseudohomaloptera-sexmaculata,26876,,freshwater,demersal,,,,,,,,,,,,,,,,100449,https://fishbase.se/summary/26876,CC BY-NC 4.0
+pseudohomaloptera-vulgaris,56802,,freshwater,demersal,4.97,SL,34782,,,,,,,,,,,,,100449,https://fishbase.se/summary/56802,CC BY-NC 4.0
+pseudohomaloptera-yunnanensis,50810,,freshwater,demersal,5.8,SL,27732,,,,,,,,,,,,,100449,https://fishbase.se/summary/50810,CC BY-NC 4.0
+pseudolais-micronemus,12001,Shortbarbel pangasius,freshwater,benthopelagic,100,,12693,,,,,,,,,,,,,58032,https://fishbase.se/summary/12001,CC BY-NC 4.0
+pseudolais-pleurotaenia,14211,,freshwater|brackish,benthopelagic,35,SL,30857,,,,,,,,,,,,,58032,https://fishbase.se/summary/14211,CC BY-NC 4.0
+pseudolaubuca-sinensis,54783,,freshwater,benthopelagic,29.2,TL,101562,,,,,,,,,,,,,33303,https://fishbase.se/summary/54783,CC BY-NC 4.0
+pseudomystus-bomboides,57776,,freshwater,benthopelagic,4.2,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57776,CC BY-NC 4.0
+pseudomystus-siamensis,11987,Asian bumblebee catfish,freshwater,demersal,18,TL,118477,,,,,,,,,,,,,27732,https://fishbase.se/summary/11987,CC BY-NC 4.0
+pseudomystus-stenomus,23071,,freshwater,demersal,12,TL,7050,,,,,,,,,,,,,12693,https://fishbase.se/summary/23071,CC BY-NC 4.0
+pseudorasbora-parva,4691,Stone moroko,freshwater|brackish,benthopelagic,12.5,TL,88166,,,,,,5,56557,,,,,,59043,https://fishbase.se/summary/4691,CC BY-NC 4.0
+pseudorhombus-arsius,1325,Largetooth flounder,brackish|marine,demersal,45,TL,6804,,,,,,,,,,0,200,30573,6804,https://fishbase.se/summary/1325,CC BY-NC 4.0
+pterocryptis-bokorensis,26736,,freshwater,demersal,15,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26736,CC BY-NC 4.0
+pterocryptis-cochinchinensis,14488,,freshwater,demersal,40.1,TL,111347,,,,430,111347,,,,,,,,43281,https://fishbase.se/summary/14488,CC BY-NC 4.0
+pterocryptis-inusitata,58073,,freshwater,demersal,19.69,SL,38762,,,,,,,,,,,,,38762,https://fishbase.se/summary/58073,CC BY-NC 4.0
+pterocryptis-torrentis,24744,,freshwater,demersal,20,TL,12693,,,,,,,,,,,,,9417,https://fishbase.se/summary/24744,CC BY-NC 4.0
+pteronemacheilus-meridionalis,60163,,freshwater,benthopelagic,6.3,SL,124711,,,,5.4,124711,,,,,,,,87201,https://fishbase.se/summary/60163,CC BY-NC 4.0
+pterotolithus-lateoides,8391,Bigmouth croaker,brackish|marine,benthopelagic,50,SL,9772,,,,,,,,,,,,,2113,https://fishbase.se/summary/8391,CC BY-NC 4.0
+pterotolithus-maculatus,8393,Blotched tiger-toothed croaker,brackish|marine,benthopelagic,45,SL,9772,,,,,,,,,,10,100,121818,2113,https://fishbase.se/summary/8393,CC BY-NC 4.0
+pterygoplichthys-disjunctivus,51938,Vermiculated sailfin catfish,freshwater,demersal,70,TL,56962,,,,,,,,,,,,,52299,https://fishbase.se/summary/51938,CC BY-NC 4.0
+ptychobarbus-kaznakovi,54517,,freshwater,benthopelagic,57.5,TL,111520,,,,1546,111520,,,,,,,,45622,https://fishbase.se/summary/54517,CC BY-NC 4.0
+puntigrus-partipentazona,27130,,freshwater,benthopelagic,6,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/27130,CC BY-NC 4.0
+puntioplites-bulu,14512,,freshwater,benthopelagic,44.3,TL,108878,,,,1100,108878,,,,,,,,7050,https://fishbase.se/summary/14512,CC BY-NC 4.0
+puntioplites-falcifer,27182,,freshwater,benthopelagic,40,,37770,,,,,,,,,,,,,12693,https://fishbase.se/summary/27182,CC BY-NC 4.0
+puntioplites-proctozystron,16203,,freshwater,benthopelagic,44,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/16203,CC BY-NC 4.0
+puntioplites-waandersi,17460,,freshwater,demersal,50,TL,7050,,,,,,,,,,,,,43281,https://fishbase.se/summary/17460,CC BY-NC 4.0
+puntius-brevis,22821,,freshwater,benthopelagic,14,TL,118477,,,,,,,,,,,,,7050,https://fishbase.se/summary/22821,CC BY-NC 4.0
+puntius-masyai,27128,,freshwater,benthopelagic,2.5,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27128,CC BY-NC 4.0
+puntius-sophoroides,60625,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/60625,CC BY-NC 4.0
+rachycentron-canadum,3542,Cobia,brackish|marine,reef-associated,200,TL,10790,,,,68000,7251,15,9739,,,0,1200,9739,9739,https://fishbase.se/summary/3542,CC BY-NC 4.0
+raiamas-guttatus,13233,Burmese trout,freshwater,benthopelagic,30,SL,30857,,,,,,,,,,,,,4832,https://fishbase.se/summary/13233,CC BY-NC 4.0
+rasbora-amplistriga,57702,,freshwater,benthopelagic,3.4,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57702,CC BY-NC 4.0
+rasbora-argyrotaenia,5169,Silver rasbora,freshwater,benthopelagic,14,TL,118477,,,,,,,,,,,,,26580,https://fishbase.se/summary/5169,CC BY-NC 4.0
+rasbora-atridorsalis,50500,,freshwater,benthopelagic,8.2,SL,27732,,,,,,,,,,,,,94476,https://fishbase.se/summary/50500,CC BY-NC 4.0
+rasbora-aurotaenia,27064,Pale rasbora,freshwater,benthopelagic,15,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27064,CC BY-NC 4.0
+rasbora-borapetensis,10834,Blackline rasbora,freshwater,benthopelagic,10,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/10834,CC BY-NC 4.0
+rasbora-caudimaculata,10364,Greater scissortail,freshwater,benthopelagic,17,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/10364,CC BY-NC 4.0
+rasbora-daniconius,5493,Slender rasbora,freshwater|brackish,benthopelagic,15,TL,6028,,,,,,,,,,,,,6028,https://fishbase.se/summary/5493,CC BY-NC 4.0
+rasbora-dorsinotata,52309,,freshwater,benthopelagic,4.32,SL,37821,,,,,,,,,,,,,37821,https://fishbase.se/summary/52309,CC BY-NC 4.0
+rasbora-dusonensis,10370,Rosefin rasbora,freshwater,benthopelagic,12,SL,27732,,,,,,,,,,,,,2091,https://fishbase.se/summary/10370,CC BY-NC 4.0
+rasbora-hobelmani,10380,Kottelat rasbora,freshwater,benthopelagic,6,SL,30857,,,,,,,,,,,,,43281,https://fishbase.se/summary/10380,CC BY-NC 4.0
+rasbora-lateristriata,5167,Yellow rasbora,freshwater,benthopelagic,12,TL,2059,,,,,,,,,,,,,7050,https://fishbase.se/summary/5167,CC BY-NC 4.0
+rasbora-myersi,67198,,freshwater,benthopelagic,7.29,SL,93740,,,,,,,,,,,,,93740,https://fishbase.se/summary/67198,CC BY-NC 4.0
+rasbora-paucisqualis,12200,Largescaled rasbora,freshwater,benthopelagic,4,SL,30857,,,,,,,,,,,,,12041,https://fishbase.se/summary/12200,CC BY-NC 4.0
+rasbora-paviana,27079,Sidestripe rasbora,freshwater,benthopelagic,12,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27079,CC BY-NC 4.0
+rasbora-rasbora,10382,Gangetic scissortail rasbora,freshwater|brackish,benthopelagic,13,TL,41236,,,,,,,,,,,,,41236,https://fishbase.se/summary/10382,CC BY-NC 4.0
+rasbora-rubrodorsalis,60206,,freshwater,benthopelagic,3.3,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60206,CC BY-NC 4.0
+rasbora-septentrionalis,57703,,freshwater,benthopelagic,5.7,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57703,CC BY-NC 4.0
+rasbora-sumatrana,5437,,freshwater,benthopelagic,13,TL,2060,,,,,,,,,,,,,7050,https://fishbase.se/summary/5437,CC BY-NC 4.0
+rasbora-tornieri,22832,Yellowtail rasbora,freshwater,benthopelagic,17,SL,30857,,,,,,,,,,,,,7050,https://fishbase.se/summary/22832,CC BY-NC 4.0
+rasbora-trilineata,4771,Three-lined rasbora,freshwater,benthopelagic,13,TL,4792,,,,,,,,4,273,,,,2091,https://fishbase.se/summary/4771,CC BY-NC 4.0
+rasbosoma-spilocerca,27081,Dwarf scissortail rasbora,freshwater,benthopelagic,2.6,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/27081,CC BY-NC 4.0
+rastrelliger-brachysoma,109,Short mackerel,brackish|marine,pelagic-neritic,34.5,FL,168,,,,,,2,796,,,15,200,28016,168,https://fishbase.se/summary/109,CC BY-NC 4.0
+rastrelliger-kanagurta,111,Indian mackerel,marine,pelagic-neritic,36,,111654,42.1,TL,111654,,,4,168,,,20,90,12260,168,https://fishbase.se/summary/111,CC BY-NC 4.0
+redigobius-balteatus,11817,Rhinohorn goby,freshwater|brackish|marine,benthopelagic,3.8,SL,44894,,,,,,,,,,0,5,86942,57749,https://fishbase.se/summary/11817,CC BY-NC 4.0
+redigobius-bikolanus,11818,Speckled goby,freshwater|brackish|marine,benthopelagic,4.9,TL,11344,,,,,,,,,,0,5,86942,43716,https://fishbase.se/summary/11818,CC BY-NC 4.0
+redigobius-chrysosoma,25095,,freshwater|brackish,benthopelagic,4.9,TL,7050,,,,,,,,,,,,,43716,https://fishbase.se/summary/25095,CC BY-NC 4.0
+redigobius-isognathus,25098,,brackish|marine,demersal,6,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/25098,CC BY-NC 4.0
+rhinogobius-albimaculatus,54753,,freshwater,benthopelagic,5.9,TL,33279,,,,,,,,,,,,,33279,https://fishbase.se/summary/54753,CC BY-NC 4.0
+rhinogobius-brunneus,23675,Amur goby,freshwater|brackish|marine,demersal,5.8,TL,116937,,,,,,,,,,,,,559,https://fishbase.se/summary/23675,CC BY-NC 4.0
+rhinogobius-changjiangensis,61849,,freshwater,benthopelagic,3.41,,127453,,,,,,,,,,0,0,52293,52293,https://fishbase.se/summary/61849,CC BY-NC 4.0
+rhinogobius-cliffordpopei,60226,,freshwater,benthopelagic,14.5,TL,111646,,,,,,,,,,,,,31517,https://fishbase.se/summary/60226,CC BY-NC 4.0
+rhinogobius-giurinus,15825,,freshwater|brackish|marine,demersal,12.1,TL,114983,,,,14.9,114983,,,,,,,,559,https://fishbase.se/summary/15825,CC BY-NC 4.0
+rhinogobius-honghensis,59345,,freshwater,demersal,4.5,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/59345,CC BY-NC 4.0
+rhinogobius-lineatus,54756,,freshwater,demersal,3.82,SL,33279,,,,,,,,,,,,,33279,https://fishbase.se/summary/54756,CC BY-NC 4.0
+rhinogobius-maculicervix,58054,,freshwater,demersal,4.19,SL,38646,,,,,,,,,,,,,38646,https://fishbase.se/summary/58054,CC BY-NC 4.0
+rhinogobius-mekongianus,26861,,freshwater,benthopelagic,5,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/26861,CC BY-NC 4.0
+rhinogobius-milleri,60215,,freshwater,benthopelagic,4.6,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60215,CC BY-NC 4.0
+rhinogobius-similis,23114,,freshwater,benthopelagic,10,TL,2058,6.58,SL,2058,,,,,,,,,,104791,https://fishbase.se/summary/23114,CC BY-NC 4.0
+rhinogobius-taenigena,54757,,freshwater,benthopelagic,3.1,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/54757,CC BY-NC 4.0
+rhizoprionodon-acutus,899,Milk shark,freshwater|brackish|marine,benthopelagic,175,TL,12693,80.8,TL,12693,5000,40637,8,244,,,1,200,244,244,https://fishbase.se/summary/899,CC BY-NC 4.0
+rhizoprionodon-oligolinx,902,Grey sharpnose shark,marine,reef-associated,84.5,TL,121648,77.5,TL,121648,2800,121648,,,,,0,36,9997,244,https://fishbase.se/summary/902,CC BY-NC 4.0
+rhodeus-laoensis,50362,,freshwater,benthopelagic,4.69,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50362,CC BY-NC 4.0
+rhodeus-ocellatus,4784,Rosy bitterling,freshwater|brackish,benthopelagic,9.2,SL,108468,,,,,,,,,,,,,41299,https://fishbase.se/summary/4784,CC BY-NC 4.0
+rhodeus-rheinardti,56286,,freshwater,benthopelagic,,,,,,,,,,,,,,,,26580,https://fishbase.se/summary/56286,CC BY-NC 4.0
+rhodeus-sinensis,54926,,freshwater|brackish,benthopelagic,10.8,TL,125934,,,,17.4,125934,,,,,,,,33366,https://fishbase.se/summary/54926,CC BY-NC 4.0
+rhodeus-spinalis,54927,,freshwater|brackish,benthopelagic,10,TL,26563,,,,,,,,,,,,,33366,https://fishbase.se/summary/54927,CC BY-NC 4.0
+rhynchobatus-australiae,15380,Bottlenose wedgefish,marine,demersal,124,TL,114953,300,TL,114953,,,,,,,0,60,106604,9915,https://fishbase.se/summary/15380,CC BY-NC 4.0
+rhynchorhamphus-georgii,4666,Long billed half beak,freshwater|brackish|marine,pelagic-neritic,31,,10943,,,,,,,,,,,,,10943,https://fishbase.se/summary/4666,CC BY-NC 4.0
+rhynchorhamphus-naga,16892,,marine,pelagic-neritic,17.7,SL,9843,,,,,,,,,,,,,9843,https://fishbase.se/summary/16892,CC BY-NC 4.0
+sardinella-fimbriata,1507,Fringescale sardinella,brackish|marine,pelagic-neritic,19,TL,2178,,,,,,,,,,0,50,188,188,https://fishbase.se/summary/1507,CC BY-NC 4.0
+sardinella-gibbosa,1508,Goldstripe sardinella,marine,pelagic-neritic,29.6,TL,116943,,,,,,7,1488,,,10,70,12260,114969,https://fishbase.se/summary/1508,CC BY-NC 4.0
+saurida-elongata,4764,Slender lizardfish,marine,demersal,50,SL,559,,,,,,7,93528,,,20,100,44036,2117,https://fishbase.se/summary/4764,CC BY-NC 4.0
+saurida-gracilis,4534,Gracile lizardfish,marine,reef-associated,32,SL,1602,,,,,,,,,,0,135,89972,4055,https://fishbase.se/summary/4534,CC BY-NC 4.0
+saurida-nebulosa,8119,Clouded lizardfish,brackish|marine,reef-associated,16.5,SL,37816,,,,,,,,,,0,100,89972,3520,https://fishbase.se/summary/8119,CC BY-NC 4.0
+saurida-tumbil,6479,Greater lizardfish,marine,reef-associated,60,FL,1287,,,,,,7,1287,,,,,,3520,https://fishbase.se/summary/6479,CC BY-NC 4.0
+saurida-undosquamis,1055,Brushtooth lizardfish,marine,reef-associated,50,SL,3397,,,,,,7,94612,,,1,350,38189,38189,https://fishbase.se/summary/1055,CC BY-NC 4.0
+scaphiodonichthys-acanthopterus,50363,,freshwater,benthopelagic,31,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50363,CC BY-NC 4.0
+scaphiodonichthys-burmanicus,23199,,freshwater,benthopelagic,22,TL,12693,,,,,,,,,,,,,27732,https://fishbase.se/summary/23199,CC BY-NC 4.0
+scaphiodonichthys-macracanthus,54740,,freshwater,benthopelagic,20.5,SL,45620,,,,,,,,,,,,,44416,https://fishbase.se/summary/54740,CC BY-NC 4.0
+scaphognathops-bandanensis,27126,,freshwater,benthopelagic,40,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27126,CC BY-NC 4.0
+scaphognathops-stejnegeri,27127,,freshwater,benthopelagic,25,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27127,CC BY-NC 4.0
+scaphognathops-theunensis,50365,,freshwater,benthopelagic,30,SL,27732,,,,,,,,,,,,,43281,https://fishbase.se/summary/50365,CC BY-NC 4.0
+scartelaos-histophorus,7487,Walking goby,brackish|marine,demersal,14,SL,12693,,,,,,,,,,,,,5218,https://fishbase.se/summary/7487,CC BY-NC 4.0
+scatophagus-argus,4698,Spotted scat,freshwater|brackish|marine,demersal,45,TL,108711,,,,,,,,4,273,0,5,90102,3489,https://fishbase.se/summary/4698,CC BY-NC 4.0
+schistura-amplizona,57711,,freshwater,benthopelagic,9.09,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57711,CC BY-NC 4.0
+schistura-aramis,57712,,freshwater,benthopelagic,7.1,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57712,CC BY-NC 4.0
+schistura-athos,57715,,freshwater,benthopelagic,9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57715,CC BY-NC 4.0
+schistura-atra,50380,,freshwater,benthopelagic,5.1,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50380,CC BY-NC 4.0
+schistura-bairdi,57716,,freshwater,benthopelagic,3.2,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57716,CC BY-NC 4.0
+schistura-bannaensis,62723,,freshwater,demersal,4.25,SL,57060,,,,,,,,,,,,,57060,https://fishbase.se/summary/62723,CC BY-NC 4.0
+schistura-bella,55835,,freshwater,benthopelagic,3.9,SL,39226,,,,,,,,,,,,,33690,https://fishbase.se/summary/55835,CC BY-NC 4.0
+schistura-bolavenensis,57717,,freshwater,benthopelagic,8.8,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57717,CC BY-NC 4.0
+schistura-breviceps,26885,,freshwater,benthopelagic,6.9,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26885,CC BY-NC 4.0
+schistura-bucculenta,26887,,freshwater,demersal,10.4,SL,43281,,,,,,,,,,,,,39226,https://fishbase.se/summary/26887,CC BY-NC 4.0
+schistura-cataracta,50381,,freshwater,benthopelagic,6.7,SL,27332,,,,,,,,,,,,,43281,https://fishbase.se/summary/50381,CC BY-NC 4.0
+schistura-caudofurca,60158,,freshwater,benthopelagic,8.1,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60158,CC BY-NC 4.0
+schistura-clatrata,57718,,freshwater,benthopelagic,6.59,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57718,CC BY-NC 4.0
+schistura-colossa,68743,,freshwater,demersal,9.8,SL,117207,,,,,,,,,,,,,117207,https://fishbase.se/summary/68743,CC BY-NC 4.0
+schistura-conirostris,60160,,freshwater,benthopelagic,,,,,,,,,,,,,,,,45679,https://fishbase.se/summary/60160,CC BY-NC 4.0
+schistura-coruscans,57721,,freshwater,benthopelagic,6.6,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57721,CC BY-NC 4.0
+schistura-crabro,57722,,freshwater,benthopelagic,3,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57722,CC BY-NC 4.0
+schistura-cryptofasciata,62585,,freshwater,demersal,9.26,SL,56368,,,,,,,,,,,,,56368,https://fishbase.se/summary/62585,CC BY-NC 4.0
+schistura-daubentoni,26839,,freshwater,benthopelagic,3.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26839,CC BY-NC 4.0
+schistura-defectiva,57728,,freshwater,benthopelagic,4.85,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57728,CC BY-NC 4.0
+schistura-diminuta,66359,,freshwater,demersal,1.95,SL,88809,,,,,,,,,,,,,88809,https://fishbase.se/summary/66359,CC BY-NC 4.0
+schistura-dorsizona,50382,,freshwater,benthopelagic,4.3,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50382,CC BY-NC 4.0
+schistura-ephelis,57731,,freshwater,benthopelagic,8.19,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57731,CC BY-NC 4.0
+schistura-epixenos,68745,,freshwater,demersal,5.95,SL,117206,,,,,,,,,,,,,117206,https://fishbase.se/summary/68745,CC BY-NC 4.0
+schistura-fasciolata,54991,,freshwater|brackish,benthopelagic,12,TL,26563,,,,,,,,,,,,,33389,https://fishbase.se/summary/54991,CC BY-NC 4.0
+schistura-finis,57732,,freshwater,benthopelagic,9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57732,CC BY-NC 4.0
+schistura-fusinotata,57733,,freshwater,benthopelagic,4.3,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57733,CC BY-NC 4.0
+schistura-globiceps,57734,,freshwater,benthopelagic,5.3,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57734,CC BY-NC 4.0
+schistura-hoai,65689,,freshwater,demersal,,,,,,,,,,,,,,,,84796,https://fishbase.se/summary/65689,CC BY-NC 4.0
+schistura-imitator,57735,,freshwater,benthopelagic,4.49,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57735,CC BY-NC 4.0
+schistura-irregularis,57737,,freshwater,benthopelagic,8.6,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57737,CC BY-NC 4.0
+schistura-isostigma,50384,,freshwater,benthopelagic,2.6,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50384,CC BY-NC 4.0
+schistura-kaysonei,60845,,freshwater,demersal,,,,,,,,,,,,,,,,46206,https://fishbase.se/summary/60845,CC BY-NC 4.0
+schistura-kengtungensis,26842,,freshwater,benthopelagic,11,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26842,CC BY-NC 4.0
+schistura-khamtanhi,57740,,freshwater,benthopelagic,6.1,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57740,CC BY-NC 4.0
+schistura-kloetzliae,57741,,freshwater,benthopelagic,5,SL,93052,,,,,,,,,,,,,36949,https://fishbase.se/summary/57741,CC BY-NC 4.0
+schistura-klydonion,68744,,freshwater,demersal,7.6,SL,117207,,,,,,,,,,,,,117207,https://fishbase.se/summary/68744,CC BY-NC 4.0
+schistura-kohchangensis,26843,,freshwater,benthopelagic,7.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26843,CC BY-NC 4.0
+schistura-kongphengi,50385,,freshwater,benthopelagic,9.07,SL,40772,,,,,,,,,,,,,27732,https://fishbase.se/summary/50385,CC BY-NC 4.0
+schistura-kontumensis,59994,,freshwater,demersal,5.52,SL,40772,,,,,,,,,,,,,40772,https://fishbase.se/summary/59994,CC BY-NC 4.0
+schistura-laterimaculata,26844,,freshwater,benthopelagic,5.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26844,CC BY-NC 4.0
+schistura-latidens,57742,,freshwater,benthopelagic,5.78,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57742,CC BY-NC 4.0
+schistura-latifasciata,58189,,freshwater,benthopelagic,,,,,,,,,,,,,,,,31517,https://fishbase.se/summary/58189,CC BY-NC 4.0
+schistura-leukensis,57743,,freshwater,benthopelagic,5.8,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57743,CC BY-NC 4.0
+schistura-longa,60161,,freshwater,benthopelagic,,,,,,,,,,,,,,,,45679,https://fishbase.se/summary/60161,CC BY-NC 4.0
+schistura-macrocephalus,57744,,freshwater,benthopelagic,8.4,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57744,CC BY-NC 4.0
+schistura-magnifluvis,26846,,freshwater,benthopelagic,8.5,SL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26846,CC BY-NC 4.0
+schistura-melarancia,57750,,freshwater,benthopelagic,9.6,SL,43281,,,,,,,,,,,,,92804,https://fishbase.se/summary/57750,CC BY-NC 4.0
+schistura-menanensis,26889,,freshwater,benthopelagic,5.9,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26889,CC BY-NC 4.0
+schistura-namboensis,60902,,freshwater,demersal,7.39,SL,40772,,,,,,,,,,,,,40772,https://fishbase.se/summary/60902,CC BY-NC 4.0
+schistura-nasifilis,26890,,freshwater,benthopelagic,9.73,SL,40772,,,,,,,,,,,,,39226,https://fishbase.se/summary/26890,CC BY-NC 4.0
+schistura-nicholsi,26848,,freshwater,benthopelagic,7.4,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/26848,CC BY-NC 4.0
+schistura-nomi,57751,,freshwater,benthopelagic,4.76,SL,36949,,,,,,,,,,,,,43281,https://fishbase.se/summary/57751,CC BY-NC 4.0
+schistura-novemradiata,57752,,freshwater,benthopelagic,5.68,SL,36949,,,,,,,,,,,,,43281,https://fishbase.se/summary/57752,CC BY-NC 4.0
+schistura-nudidorsum,50386,,freshwater,benthopelagic,7.5,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50386,CC BY-NC 4.0
+schistura-obeini,50389,,freshwater,benthopelagic,10.5,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50389,CC BY-NC 4.0
+schistura-personata,57753,,freshwater,benthopelagic,6.06,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57753,CC BY-NC 4.0
+schistura-pertica,57754,,freshwater,benthopelagic,6.56,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57754,CC BY-NC 4.0
+schistura-pervagata,57755,,freshwater,benthopelagic,8.03,SL,40772,,,,,,,,,,,,,43281,https://fishbase.se/summary/57755,CC BY-NC 4.0
+schistura-poculi,26894,,freshwater,benthopelagic,5.9,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26894,CC BY-NC 4.0
+schistura-porthos,57756,,freshwater,benthopelagic,8.6,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57756,CC BY-NC 4.0
+schistura-procera,57757,,freshwater,benthopelagic,8.9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57757,CC BY-NC 4.0
+schistura-punctifasciata,50390,,freshwater,benthopelagic,3.3,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50390,CC BY-NC 4.0
+schistura-quaesita,57758,,freshwater,benthopelagic,5.4,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57758,CC BY-NC 4.0
+schistura-quasimodo,57759,,freshwater,benthopelagic,4.9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57759,CC BY-NC 4.0
+schistura-reidi,26896,,freshwater,benthopelagic,8.9,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26896,CC BY-NC 4.0
+schistura-rikiki,57760,,freshwater,benthopelagic,2.5,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57760,CC BY-NC 4.0
+schistura-russa,57761,,freshwater,benthopelagic,5,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57761,CC BY-NC 4.0
+schistura-schultzi,26897,,freshwater,benthopelagic,9.3,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26897,CC BY-NC 4.0
+schistura-sertata,57762,,freshwater,benthopelagic,5.28,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57762,CC BY-NC 4.0
+schistura-sexcauda,26898,,freshwater,benthopelagic,5.1,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26898,CC BY-NC 4.0
+schistura-sexnubes,67281,,freshwater,demersal,4.79,SL,94768,,,,,,,,,,,,,94768,https://fishbase.se/summary/67281,CC BY-NC 4.0
+schistura-sigillata,57763,,freshwater,benthopelagic,4.59,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57763,CC BY-NC 4.0
+schistura-sokolovi,60946,,freshwater,demersal,9.53,SL,40772,,,,,,,,,,,,,40772,https://fishbase.se/summary/60946,CC BY-NC 4.0
+schistura-sombooni,50391,,freshwater,benthopelagic,6.5,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50391,CC BY-NC 4.0
+schistura-spiloptera,26899,,freshwater,demersal,5.22,SL,40772,,,,,,,,,,,,,40772,https://fishbase.se/summary/26899,CC BY-NC 4.0
+schistura-spilota,26902,,freshwater,benthopelagic,8.8,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26902,CC BY-NC 4.0
+schistura-suber,57788,,freshwater,benthopelagic,2.97,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57788,CC BY-NC 4.0
+schistura-tenura,57789,,freshwater,benthopelagic,4.7,SL,43281,,,,,,,,,,,,,36949,https://fishbase.se/summary/57789,CC BY-NC 4.0
+schistura-tizardi,57790,,freshwater,benthopelagic,4.9,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/57790,CC BY-NC 4.0
+schistura-tubulinaris,50392,,freshwater,benthopelagic,6.1,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50392,CC BY-NC 4.0
+schistura-vinciguerrae,24648,,freshwater,benthopelagic,8,NG,94495,,,,,,,,,,,,,39226,https://fishbase.se/summary/24648,CC BY-NC 4.0
+schistura-waltoni,26910,,freshwater,benthopelagic,7.8,SL,39226,,,,,,,,,,,,,39226,https://fishbase.se/summary/26910,CC BY-NC 4.0
+schistura-xhatensis,57765,,freshwater,benthopelagic,3.86,SL,36949,,,,,,,,,,,,,36949,https://fishbase.se/summary/57765,CC BY-NC 4.0
+schistura-yersini,60952,,freshwater,demersal,6.47,SL,95537,,,,,,,,,,,,,40772,https://fishbase.se/summary/60952,CC BY-NC 4.0
+schizopygopsis-anteroventris,56083,,freshwater,benthopelagic,30.5,SL,33800,,,,,,,,,,,,,33800,https://fishbase.se/summary/56083,CC BY-NC 4.0
+schizothorax-dolichonema,54515,,freshwater,benthopelagic,46.6,SL,111740,,,,1750,111740,,,,,,,,45622,https://fishbase.se/summary/54515,CC BY-NC 4.0
+schizothorax-griseus,55956,,freshwater,benthopelagic,19.7,SL,33800,,,,,,,,,,,,,33800,https://fishbase.se/summary/55956,CC BY-NC 4.0
+schizothorax-lantsangensis,54514,,freshwater,benthopelagic,42,SL,126263,,,,990,126263,,,,,,,,32617,https://fishbase.se/summary/54514,CC BY-NC 4.0
+schizothorax-lissolabiatus,14460,,freshwater,benthopelagic,30,TL,26563,,,,,,,,,,,,,9671,https://fishbase.se/summary/14460,CC BY-NC 4.0
+schizothorax-nudiventris,64876,,freshwater,pelagic,24.3,SL,80483,,,,,,,,,,,,,80483,https://fishbase.se/summary/64876,CC BY-NC 4.0
+schizothorax-yunnanensis,55994,,freshwater,benthopelagic,44.5,SL,33800,,,,,,,,,,,,,94476,https://fishbase.se/summary/55994,CC BY-NC 4.0
+scleropages-formosus,6357,Asian bonytongue,freshwater,benthopelagic,90,TL,6398,,,,,,,,,,,,,94476,https://fishbase.se/summary/6357,CC BY-NC 4.0
+scoliodon-laticaudus,906,Spadenose shark,brackish|marine,demersal,100,TL,5450,,,,,,6,244,,,,,,244,https://fishbase.se/summary/906,CC BY-NC 4.0
+scomberoides-commersonnianus,1950,Talang queenfish,brackish|marine,reef-associated,120,TL,3287,,,,16000,40637,,,,,,,,7300,https://fishbase.se/summary/1950,CC BY-NC 4.0
+scomberoides-lysan,1951,Doublespotted queenfish,brackish|marine,reef-associated,110,TL,4225,,,,11000,9987,,,,,0,100,3197,7300,https://fishbase.se/summary/1951,CC BY-NC 4.0
+scomberoides-tol,1953,Needlescaled queenfish,brackish|marine,reef-associated,60,TL,3197,,,,510,40637,,,,,20,50,28016,7300,https://fishbase.se/summary/1953,CC BY-NC 4.0
+scomberomorus-commerson,121,Narrow-barred Spanish mackerel,marine,pelagic-neritic,240,FL,5765,,,,70000,5765,22,50580,,,10,70,12260,168,https://fishbase.se/summary/121,CC BY-NC 4.0
+scomberomorus-koreanus,124,Korean seerfish,marine,pelagic-neritic,150,FL,168,,,,15000,168,,,,,,,,168,https://fishbase.se/summary/124,CC BY-NC 4.0
+scomberomorus-sinensis,137,Chinese seerfish,freshwater|brackish|marine,pelagic-neritic,247,TL,83530,,,,131,83530,,,,,,,,168,https://fishbase.se/summary/137,CC BY-NC 4.0
+sectoria-heterognathos,60205,,freshwater,demersal,10,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/60205,CC BY-NC 4.0
+selar-crumenophthalmus,387,Bigeye scad,marine,reef-associated,70,TL,48635,,,,,,3,104735,,,0,170,9283,9283,https://fishbase.se/summary/387,CC BY-NC 4.0
+selaroides-leptolepis,388,Yellowstripe scad,brackish|marine,reef-associated,22,TL,28620,,,,625,4883,,,,,1,50,90102,7300,https://fishbase.se/summary/388,CC BY-NC 4.0
+serpenticobitis-cingulata,58057,,freshwater,demersal,3.86,SL,43281,,,,,,,,,,,,,38649,https://fishbase.se/summary/58057,CC BY-NC 4.0
+serpenticobitis-octozona,57409,,freshwater,demersal,5.4,SL,43281,,,,,,,,,,,,,38649,https://fishbase.se/summary/57409,CC BY-NC 4.0
+serpenticobitis-zonata,50394,,freshwater,demersal,4.3,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50394,CC BY-NC 4.0
+setipinna-breviceps,8809,Shorthead hairfin anchovy,brackish|marine,pelagic-neritic,24,SL,189,,,,,,,,,,,,,9822,https://fishbase.se/summary/8809,CC BY-NC 4.0
+setipinna-melanochir,608,Dusky-hairfin anchovy,freshwater|brackish|marine,pelagic-neritic,33,SL,30857,,,,,,,,,,,,,9822,https://fishbase.se/summary/608,CC BY-NC 4.0
+setipinna-taty,611,Scaly hairfin anchovy,brackish|marine,pelagic-neritic,15.3,TL,1479,22.1,SL,1479,,,,,,,0,50,189,9822,https://fishbase.se/summary/611,CC BY-NC 4.0
+sewellia-breviventralis,58402,,freshwater,demersal,5.07,SL,40433,,,,,,,,,,,,,40433,https://fishbase.se/summary/58402,CC BY-NC 4.0
+sewellia-diardi,58060,,freshwater,demersal,7.18,SL,38650,,,,,,,,,,,,,38650,https://fishbase.se/summary/58060,CC BY-NC 4.0
+sewellia-elongata,58061,,freshwater,demersal,7.3,SL,38650,,,,,,,,,,,,,38650,https://fishbase.se/summary/58061,CC BY-NC 4.0
+sewellia-patella,58403,,freshwater,demersal,4.82,SL,40433,,,,,,,,,,,,,40433,https://fishbase.se/summary/58403,CC BY-NC 4.0
+sewellia-speciosa,58059,,freshwater,demersal,5.37,SL,38650,,,,,,,,,,,,,38650,https://fishbase.se/summary/58059,CC BY-NC 4.0
+siganus-canaliculatus,4456,White-spotted spinefoot,brackish|marine,reef-associated,40,TL,108696,,,,,,,,,,1,50,9813,1419,https://fishbase.se/summary/4456,CC BY-NC 4.0
+siganus-fuscescens,4616,Mottled spinefoot,brackish|marine,reef-associated,40,TL,9813,,,,,,,,,,1,50,9813,1419,https://fishbase.se/summary/4616,CC BY-NC 4.0
+siganus-guttatus,4588,Orange-spotted spinefoot,brackish|marine,reef-associated,42,TL,9710,,,,,,,,,,0,25,90102,1419,https://fishbase.se/summary/4588,CC BY-NC 4.0
+siganus-javus,4618,Streaked spinefoot,brackish|marine,reef-associated,53,TL,9710,,,,,,,,,,0,20,90102,1419,https://fishbase.se/summary/4618,CC BY-NC 4.0
+siganus-vermiculatus,4561,Vermiculated spinefoot,brackish|marine,reef-associated,45,TL,1419,,,,2393,125599,,,,,0,20,48637,1419,https://fishbase.se/summary/4561,CC BY-NC 4.0
+sikukia-flavicaudata,58080,,freshwater,benthopelagic,15,SL,43281,,,,,,,,,,,,,43281,https://fishbase.se/summary/58080,CC BY-NC 4.0
+sikukia-gudgeri,27112,,freshwater,benthopelagic,18,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/27112,CC BY-NC 4.0
+sikukia-longibarbata,58222,,freshwater,benthopelagic,,,,,,,,,,,,,,,,36656,https://fishbase.se/summary/58222,CC BY-NC 4.0
+sikukia-stejnegeri,27115,,freshwater,benthopelagic,12,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/27115,CC BY-NC 4.0
+sillaginopsis-panijus,402,Flathead sillago,freshwater|brackish|marine,demersal,44,TL,4833,,,,,,,,,,,,,6205,https://fishbase.se/summary/402,CC BY-NC 4.0
+sillago-aeolus,8491,Oriental sillago,marine,demersal,30,SL,6205,,,,,,,,,,0,60,6205,6205,https://fishbase.se/summary/8491,CC BY-NC 4.0
+sillago-lutea,8529,Mud sillago,marine,demersal,16,SL,6205,,,,,,,,,,0,60,6205,6205,https://fishbase.se/summary/8529,CC BY-NC 4.0
+sillago-sihama,4544,Silver sillago,brackish|marine,reef-associated,31,SL,44894,,,,,,7,43081,,,0,60,6205,6205,https://fishbase.se/summary/4544,CC BY-NC 4.0
+silurichthys-hasseltii,23113,,freshwater,pelagic,11,TL,12693,,,,,,,,,,,,,32835,https://fishbase.se/summary/23113,CC BY-NC 4.0
+silurichthys-schneideri,23116,,freshwater,demersal,16,SL,7050,,,,,,,,,,,,,32835,https://fishbase.se/summary/23116,CC BY-NC 4.0
+silurus-asotus,6566,Amur catfish,freshwater,demersal,130,TL,56557,,,,30000,56557,,,,,,,,9417,https://fishbase.se/summary/6566,CC BY-NC 4.0
+sinibotia-longiventralis,46116,,freshwater,demersal,10.55,SL,26054,,,,,,,,,,,,,26054,https://fishbase.se/summary/46116,CC BY-NC 4.0
+sinibotia-superciliaris,46113,,freshwater,demersal,16.4,TL,111737,,,,43.1,111737,,,,,,,,50472,https://fishbase.se/summary/46113,CC BY-NC 4.0
+sinilabeo-cirrhinoides,56298,,freshwater,benthopelagic,28.5,SL,45621,,,,,,,,,,,,,38630,https://fishbase.se/summary/56298,CC BY-NC 4.0
+solea-ovata,14391,Ovate sole,marine,demersal,10,TL,9893,,,,,,,,,,,,,3505,https://fishbase.se/summary/14391,CC BY-NC 4.0
+sorsogona-tuberculata,10310,Tuberculated flathead,marine,demersal,14,TL,3476,,,,,,,,,,9,80,9790,86965,https://fishbase.se/summary/10310,CC BY-NC 4.0
+speolabeo-musaei,65959,,freshwater,pelagic,7.74,SL,86533,,,,,,,,,,,,,116545,https://fishbase.se/summary/65959,CC BY-NC 4.0
+sphyraena-putnamae,7938,Sawtooth barracuda,marine,reef-associated,90,TL,2334,,,,,,,,,,3,20,90102,2334,https://fishbase.se/summary/7938,CC BY-NC 4.0
+sphyrna-lewini,912,Scalloped hammerhead,brackish|marine,pelagic-oceanic,430,TL,26938,,,,152400,40637,35,31395,,,0,1043,89972,244,https://fishbase.se/summary/912,CC BY-NC 4.0
+spinibarbus-caldwelli,17293,,freshwater,benthopelagic,32.5,SL,43281,,,,,,,,,,,,,94476,https://fishbase.se/summary/17293,CC BY-NC 4.0
+stenogobius-gymnopomus,9998,,freshwater|brackish|marine,demersal,15,SL,12693,,,,,,,,,,,,,4343,https://fishbase.se/summary/9998,CC BY-NC 4.0
+stenogobius-mekongensis,58095,,freshwater,demersal,6.91,SL,34009,6.84,SL,34009,,,,,,,,,,34009,https://fishbase.se/summary/58095,CC BY-NC 4.0
+stigmatogobius-pleurostigma,25118,,freshwater|brackish,benthopelagic,6.4,SL,43716,,,,,,,,,,,,,56945,https://fishbase.se/summary/25118,CC BY-NC 4.0
+stigmatogobius-sadanundio,25119,,freshwater|brackish,benthopelagic,9,SL,12693,,,,,,,,,,,,,56945,https://fishbase.se/summary/25119,CC BY-NC 4.0
+stolephorus-baganensis,563,Bagan anchovy,brackish|marine,pelagic-neritic,10,NG,27550,,,,,,,,,,0,50,189,189,https://fishbase.se/summary/563,CC BY-NC 4.0
+stolephorus-chinensis,565,China anchovy,marine,pelagic-neritic,9,SL,189,,,,3.87,124712,,,,,0,50,189,128119,https://fishbase.se/summary/565,CC BY-NC 4.0
+stolephorus-commersonnii,566,Commerson's anchovy,brackish|marine,pelagic-neritic,11.23,SL,123745,,,,,,,,,,0,50,82332,123745,https://fishbase.se/summary/566,CC BY-NC 4.0
+stolephorus-dubiosus,567,Thai anchovy,brackish|marine,pelagic-neritic,7.5,SL,189,,,,,,,,,,0,50,189,189,https://fishbase.se/summary/567,CC BY-NC 4.0
+stolephorus-indicus,569,Indian anchovy,brackish|marine,pelagic-neritic,15.5,SL,30573,,,,,,,,,,20,50,28016,123745,https://fishbase.se/summary/569,CC BY-NC 4.0
+stolephorus-insularis,571,Hardenberg's anchovy,brackish|marine,pelagic-neritic,8,SL,1602,,,,,,,,,,0,50,189,189,https://fishbase.se/summary/571,CC BY-NC 4.0
+stolephorus-tri,577,Spined anchovy,brackish|marine,pelagic-neritic,9.5,SL,189,,,,,,,,,,0,50,189,9822,https://fishbase.se/summary/577,CC BY-NC 4.0
+strongylura-incisa,8121,Reef needlefish,marine,reef-associated,100,FL,1602,,,,,,,,,,0,3,86942,1602,https://fishbase.se/summary/8121,CC BY-NC 4.0
+strongylura-leiura,1315,Banded needlefish,brackish|marine,reef-associated,100,TL,3678,,,,,,,,,,0,3,86942,2334,https://fishbase.se/summary/1315,CC BY-NC 4.0
+strongylura-strongylura,1316,Spottail needlefish,brackish|marine,pelagic-neritic,40,SL,4833,,,,,,,,,,5,25,122660,3130,https://fishbase.se/summary/1316,CC BY-NC 4.0
+strophidon-sathete,8595,Slender giant moray,freshwater|brackish|marine,reef-associated,400,TL,3258,,,,,,,,,,0,15,1602,6934,https://fishbase.se/summary/8595,CC BY-NC 4.0
+sundasalanx-mekongensis,58056,,freshwater,demersal,2.78,SL,38648,,,,,,,,,,,,,38648,https://fishbase.se/summary/58056,CC BY-NC 4.0
+sundasalanx-microps,23397,,freshwater,demersal,2.3,TL,7050,,,,,,,,,,,,,94476,https://fishbase.se/summary/23397,CC BY-NC 4.0
+sundasalanx-praecox,26775,Dwarf noodlefish,freshwater,demersal,2.25,SL,34809,,,,,,,,,,,,,12693,https://fishbase.se/summary/26775,CC BY-NC 4.0
+synanceia-horrida,6389,Estuarine stonefish,brackish|marine,reef-associated,60,TL,4690,,,,,,,,,,0,40,90102,2334,https://fishbase.se/summary/6389,CC BY-NC 4.0
+synaptura-commersonnii,14395,Commerson's sole,brackish|marine,demersal,36,TL,108711,,,,,,,,,,,,,11298,https://fishbase.se/summary/14395,CC BY-NC 4.0
+syncrossus-beauforti,12242,Chameleon loach,freshwater,demersal,25,SL,30857,,,,,,,,,,,,,50472,https://fishbase.se/summary/12242,CC BY-NC 4.0
+syncrossus-helodes,26856,Tiger botia,freshwater,demersal,30,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/26856,CC BY-NC 4.0
+syncrossus-hymenophysa,10892,Tiger loach,freshwater,demersal,21,SL,7020,,,,,,,,,,,,,50472,https://fishbase.se/summary/10892,CC BY-NC 4.0
+syngnathoides-biaculeatus,5980,Alligator pipefish,marine,reef-associated,29,TL,4281,,,,,,,,,,0,10,90102,1602,https://fishbase.se/summary/5980,CC BY-NC 4.0
+systomus-jacobusboehlkei,50498,,freshwater,benthopelagic,12,SL,27732,,,,,,,,,,,,,27732,https://fishbase.se/summary/50498,CC BY-NC 4.0
+systomus-orphoides,68207,,freshwater,benthopelagic,21,TL,118477,,,,20.59,125890,,,,,,,,104747,https://fishbase.se/summary/68207,CC BY-NC 4.0
+systomus-rubripinnis,4794,Javaen barb,freshwater,benthopelagic,25,SL,30857,,,,,,,,,,,,,43281,https://fishbase.se/summary/4794,CC BY-NC 4.0
+systomus-sarana,13197,Olive barb,freshwater|brackish,benthopelagic,42,TL,1479,,,,1400,1479,,,,,,,,6028,https://fishbase.se/summary/13197,CC BY-NC 4.0
+tachysurus-fulvidraco,28052,Yellow catfish,freshwater,demersal,34.5,TL,1441,,,,300,56557,,,,,,,,43281,https://fishbase.se/summary/28052,CC BY-NC 4.0
+tachysurus-sinensis,58672,,freshwater|brackish,demersal,36.1,SL,45662,,,,,,,,,,,,,82587,https://fishbase.se/summary/58672,CC BY-NC 4.0
+taenioides-anguillaris,25125,Eel worm goby,freshwater|brackish|marine,demersal,40,TL,4833,,,,,,,,,,,,,7050,https://fishbase.se/summary/25125,CC BY-NC 4.0
+taenioides-cirratus,4899,Bearded worm goby,freshwater|brackish|marine,demersal,30,TL,4343,,,,,,,,,,0,6,86942,4343,https://fishbase.se/summary/4899,CC BY-NC 4.0
+taenioides-gracilis,10004,Slender eel goby,freshwater|brackish,demersal,30,TL,4343,,,,,,,,,,,,,4343,https://fishbase.se/summary/10004,CC BY-NC 4.0
+taenioides-nigrimarginatus,26870,Blackfin eel goby,freshwater|brackish,demersal,23,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26870,CC BY-NC 4.0
+takifugu-oblongus,8301,Lattice blaasop,brackish|marine,demersal,40,TL,4919,,,,,,,,,,,,,559,https://fishbase.se/summary/8301,CC BY-NC 4.0
+telatrygon-zugei,8205,Pale-edged stingray,brackish|marine,demersal,29,WD,109651,,,,,,,,,,,,,109651,https://fishbase.se/summary/8205,CC BY-NC 4.0
+tenualosa-thibaudeaui,1599,Laotian shad,freshwater,pelagic,30,SL,30857,,,,1000,9497,,,,,,,,188,https://fishbase.se/summary/1599,CC BY-NC 4.0
+tenualosa-toli,1600,Toli shad,freshwater|brackish|marine,pelagic-neritic,60,TL,12693,,,,,,2,26929,,,,,,188,https://fishbase.se/summary/1600,CC BY-NC 4.0
+terapon-jarbua,4458,Jarbua terapon,freshwater|brackish|marine,demersal,36,TL,9710,,,,,,,,,,20,350,58488,7300,https://fishbase.se/summary/4458,CC BY-NC 4.0
+terapon-puta,7946,Small-scaled terapon,freshwater|brackish|marine,benthopelagic,30,TL,58652,,,,,,,,,,0,30,43448,7300,https://fishbase.se/summary/7946,CC BY-NC 4.0
+terapon-theraps,4829,Largescaled terapon,freshwater|brackish|marine,reef-associated,30,SL,4327,,,,,,,,,,,,,7300,https://fishbase.se/summary/4829,CC BY-NC 4.0
+terateleotris-aspro,50397,,freshwater,benthopelagic,10,SL,92840,,,,,,,,,,,,,42922,https://fishbase.se/summary/50397,CC BY-NC 4.0
+tetraodon-barbatus,67509,,freshwater,demersal,13.62,SL,95519,,,,,,,,,,,,,95519,https://fishbase.se/summary/67509,CC BY-NC 4.0
+thryssa-dussumieri,586,Dussumier's thryssa,brackish|marine,pelagic-neritic,11,SL,189,,,,,,,,,,0,50,189,9822,https://fishbase.se/summary/586,CC BY-NC 4.0
+thryssa-hamiltonii,589,Hamilton's thryssa,freshwater|brackish|marine,pelagic-neritic,27,SL,30691,,,,,,4,127396,,,,,,189,https://fishbase.se/summary/589,CC BY-NC 4.0
+thryssa-setirostris,599,Longjaw thryssa,brackish|marine,pelagic-neritic,18,SL,9822,,,,,,,,,,1,20,6898,9822,https://fishbase.se/summary/599,CC BY-NC 4.0
+thryssocypris-tonlesapensis,27082,,freshwater|brackish,pelagic,6.38,SL,31464,,,,,,,,,,,,,12693,https://fishbase.se/summary/27082,CC BY-NC 4.0
+thynnichthys-thynnoides,16209,,freshwater,benthopelagic,25,TL,4792,,,,,,,,,,,,,12693,https://fishbase.se/summary/16209,CC BY-NC 4.0
+tonlesapia-amnica,66292,Mekong delta dragonet,freshwater,demersal,3.76,SL,87929,,,,,,,,,,,,,87929,https://fishbase.se/summary/66292,CC BY-NC 4.0
+tonlesapia-tsukawakii,62716,,freshwater,benthopelagic,3.36,SL,56950,,,,,,,,,,,,,56950,https://fishbase.se/summary/62716,CC BY-NC 4.0
+tor-ater,57967,,freshwater,pelagic,33.2,SL,35913,,,,,,,,,,,,,35913,https://fishbase.se/summary/57967,CC BY-NC 4.0
+tor-douronensis,5436,Semah mahseer,freshwater,benthopelagic,35,TL,7050,,,,,,,,,,,,,13848,https://fishbase.se/summary/5436,CC BY-NC 4.0
+tor-laterivittatus,28267,,freshwater,benthopelagic,60,SL,27732,,,,,,,,,,,,,13848,https://fishbase.se/summary/28267,CC BY-NC 4.0
+tor-polylepis,28265,,freshwater,benthopelagic,5.27,SL,13848,,,,,,,,,,,,,13848,https://fishbase.se/summary/28265,CC BY-NC 4.0
+tor-sinensis,28270,Red mahseer,freshwater,benthopelagic,46.5,SL,35913,,,,,,,,,,,,,35913,https://fishbase.se/summary/28270,CC BY-NC 4.0
+tor-tambra,22692,,freshwater,benthopelagic,100,TL,7050,,,,,,,,,,,,,35913,https://fishbase.se/summary/22692,CC BY-NC 4.0
+tor-tambroides,12231,Thai mahseer,freshwater,benthopelagic,100,SL,30857,,,,,,,,,,,,,43281,https://fishbase.se/summary/12231,CC BY-NC 4.0
+toxabramis-houdemeri,56110,,freshwater,benthopelagic,14.8,SL,33303,,,,,,,,,,,,,33784,https://fishbase.se/summary/56110,CC BY-NC 4.0
+toxotes-chatareus,8079,Spotted archerfish,freshwater|brackish,pelagic,40,SL,2847,,,,750,6028,,,,,,,,2847,https://fishbase.se/summary/8079,CC BY-NC 4.0
+toxotes-jaculatrix,8229,Banded archerfish,freshwater|brackish,pelagic-neritic,30,TL,4833,,,,,,,,,,,,,2847,https://fishbase.se/summary/8229,CC BY-NC 4.0
+toxotes-microlepis,24840,Smallscale archerfish,freshwater|brackish,pelagic,15,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/24840,CC BY-NC 4.0
+trachicephalus-uranoscopus,59086,Stargazing stonefish,brackish|marine,demersal,10,TL,90102,,,,,,,,,,2,25,90102,39597,https://fishbase.se/summary/59086,CC BY-NC 4.0
+trichiurus-lepturus,1288,Largehead hairtail,brackish|marine,benthopelagic,234,TL,26340,,,,,,,,,,0,589,58018,6181,https://fishbase.se/summary/1288,CC BY-NC 4.0
+trichopodus-cantoris,66131,,freshwater,benthopelagic,,,,,,,,,,,,,,,,87121,https://fishbase.se/summary/66131,CC BY-NC 4.0
+trichopodus-leerii,4674,Pearl gourami,freshwater,benthopelagic,12,TL,7050,,,,,,,,,,,,,2091,https://fishbase.se/summary/4674,CC BY-NC 4.0
+trichopodus-microlepis,4729,Moonlight gourami,freshwater,demersal,14,TL,43281,,,,,,,,,,,,,94476,https://fishbase.se/summary/4729,CC BY-NC 4.0
+trichopodus-pectoralis,499,Snakeskin gourami,freshwater,benthopelagic,25,TL,6028,,,,500,6028,,,,,,,,12693,https://fishbase.se/summary/499,CC BY-NC 4.0
+trichopodus-trichopterus,4675,Three spot gourami,freshwater,benthopelagic,15,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/4675,CC BY-NC 4.0
+trichopsis-pumila,12082,Pygmy gourami,freshwater,benthopelagic,4,SL,30857,,,,,,,,,,,,,12693,https://fishbase.se/summary/12082,CC BY-NC 4.0
+trichopsis-schalleri,12083,Threestripe gourami,freshwater,benthopelagic,5,SL,43281,,,,,,,,,,,,,27732,https://fishbase.se/summary/12083,CC BY-NC 4.0
+trichopsis-vittata,4728,Croaking gourami,freshwater,demersal,8,TL,118477,,,,,,,,,,,,,12693,https://fishbase.se/summary/4728,CC BY-NC 4.0
+trigonopoma-pauciperforatum,10373,Redstripe rasbora,freshwater,benthopelagic,7,TL,1672,,,,,,,,,,,,,82447,https://fishbase.se/summary/10373,CC BY-NC 4.0
+trigonostigma-espei,27073,Lambchop rasbora,freshwater,benthopelagic,2.5,SL,30857,,,,,,,,,,,,,38434,https://fishbase.se/summary/27073,CC BY-NC 4.0
+triplophysa-brevicauda,60167,,freshwater,benthopelagic,8.32,SL,98798,,,,,,,,,,,,,45679,https://fishbase.se/summary/60167,CC BY-NC 4.0
+triplophysa-dorsalis,22849,Gray loach,freshwater,benthopelagic,13,TL,1441,,,,,,,,,,,,,33800,https://fishbase.se/summary/22849,CC BY-NC 4.0
+triplophysa-jianchuanensis,65578,Jianchuan stone loach,freshwater,demersal,4.46,SL,84390,,,,,,,,,,,,,84390,https://fishbase.se/summary/65578,CC BY-NC 4.0
+triplophysa-leptosoma,56100,,freshwater,benthopelagic,14.4,SL,57946,,,,,,,,,,,,,33836,https://fishbase.se/summary/56100,CC BY-NC 4.0
+triplophysa-microps,24662,,freshwater,benthopelagic,10.73,SL,116981,,,,,,,,,,,,,4832,https://fishbase.se/summary/24662,CC BY-NC 4.0
+triplophysa-orientalis,56052,,freshwater,benthopelagic,16.8,TL,111112,,,,,,,,,,,,,33800,https://fishbase.se/summary/56052,CC BY-NC 4.0
+triplophysa-stenura,54500,,freshwater,benthopelagic,13.8,SL,33800,,,,,,,,,,,,,92804,https://fishbase.se/summary/54500,CC BY-NC 4.0
+triplophysa-stolickai,24669,Tibetan stone loach,freshwater,benthopelagic,16.2,TL,111112,,,,,,,,,,,,,4832,https://fishbase.se/summary/24669,CC BY-NC 4.0
+tripodichthys-oxycephalus,15229,Short-tail tripodfish,marine,demersal,20,TL,9804,,,,,,,,,,,,,9804,https://fishbase.se/summary/15229,CC BY-NC 4.0
+troglocyclocheilus-khammouanensis,60128,,freshwater,benthopelagic,,SL,,,,,,,,,,,,,,43281,https://fishbase.se/summary/60128,CC BY-NC 4.0
+trypauchen-pelaeos,63584,,marine,demersal,,,,,,,,,,,,,3,20,58767,58767,https://fishbase.se/summary/63584,CC BY-NC 4.0
+trypauchen-vagina,4897,,brackish|marine,demersal,22,TL,4833,,,,,,,,,,,,,4833,https://fishbase.se/summary/4897,CC BY-NC 4.0
+trypauchenichthys-sumatrensis,25127,Indonesian eelgoby,brackish,demersal,6.6,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25127,CC BY-NC 4.0
+trypauchenopsis-intermedia,25123,Bearded Eel Goby,freshwater,demersal,9.5,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/25123,CC BY-NC 4.0
+tuberoschistura-baenzigeri,56162,,freshwater,demersal,4.2,SL,39226,,,,,,,,,,0,2,39226,26580,https://fishbase.se/summary/56162,CC BY-NC 4.0
+tuberoschistura-cambodgiensis,26850,,freshwater,demersal,4,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26850,CC BY-NC 4.0
+tylosurus-crocodilus,977,Hound needlefish,marine,reef-associated,150,TL,30573,,,,6350,40637,,,,,0,13,58302,2334,https://fishbase.se/summary/977,CC BY-NC 4.0
+upeneus-sulphureus,4445,Sulphur goatfish,brackish|marine,demersal,23,TL,30573,,,,,,,,,,10,90,12260,3470,https://fishbase.se/summary/4445,CC BY-NC 4.0
+urogymnus-polylepis,11693,Giant freshwater whipray,freshwater|brackish,demersal,240,WD,27732,,,,600000,6871,,,,,,,,12693,https://fishbase.se/summary/11693,CC BY-NC 4.0
+vaillantella-maassi,23000,,freshwater,demersal,12.5,SL,2091,,,,,,,,,,,,,2091,https://fishbase.se/summary/23000,CC BY-NC 4.0
+vanmanenia-microcephala,69473,,freshwater,demersal,7.32,SL,120400,,,,,,,,,,,,,120400,https://fishbase.se/summary/69473,CC BY-NC 4.0
+vanmanenia-orcucampus,69481,,freshwater,demersal,,,,,,,,,,,,,,,,120400,https://fishbase.se/summary/69481,CC BY-NC 4.0
+vanmanenia-serrilineata,57771,,freshwater,demersal,6.49,SL,120400,,,,,,,,,,,,,36949,https://fishbase.se/summary/57771,CC BY-NC 4.0
+vanmanenia-striata,57773,,freshwater,demersal,10.56,SL,120400,,,,,,,,,,,,,120400,https://fishbase.se/summary/57773,CC BY-NC 4.0
+vanmanenia-tetraloba,60834,,freshwater,demersal,9.96,SL,120400,,,,,,,,,,,,,45625,https://fishbase.se/summary/60834,CC BY-NC 4.0
+wallago-attu,10243,Wallago,freshwater|brackish,demersal,240,TL,6028,,,,,,,,,,,,,4833,https://fishbase.se/summary/10243,CC BY-NC 4.0
+wallago-micropogon,62302,,freshwater,demersal,154,SL,43281,,,,96000,9497,,,,,,,,51260,https://fishbase.se/summary/62302,CC BY-NC 4.0
+wuhanlinigobius-polylepis,59237,,brackish|marine,demersal,3.15,SL,80545,,,,,,,,,,,,,36648,https://fishbase.se/summary/59237,CC BY-NC 4.0
+xenentodon-cancila,10124,Freshwater garfish,freshwater|brackish,pelagic-neritic,40,TL,4833,,,,,,,,,,0,2,58302,4833,https://fishbase.se/summary/10124,CC BY-NC 4.0
+xenentodon-canciloides,53925,,freshwater,pelagic,30,SL,43281,,,,,,,,,,,,,12693,https://fishbase.se/summary/53925,CC BY-NC 4.0
+yasuhikotakia-caudipunctata,50387,,freshwater,demersal,9,SL,27732,,,,,,,,,,,,,50472,https://fishbase.se/summary/50387,CC BY-NC 4.0
+yasuhikotakia-eos,26854,Sun loach,freshwater,demersal,11,TL,12693,,,,,,,,,,,,,12693,https://fishbase.se/summary/26854,CC BY-NC 4.0
+yasuhikotakia-lecontei,12251,Silver loach,freshwater,demersal,15,SL,27732,,,,,,,,,,,,,12693,https://fishbase.se/summary/12251,CC BY-NC 4.0
+yasuhikotakia-longidorsalis,51221,,freshwater,demersal,8,SL,30857,,,,,,,,,,,,,50472,https://fishbase.se/summary/51221,CC BY-NC 4.0
+yasuhikotakia-modesta,10907,Redtail botia,freshwater,demersal,25,SL,27732,,,,,,,,,,,,,50472,https://fishbase.se/summary/10907,CC BY-NC 4.0
+yasuhikotakia-morleti,11321,Skunk botia,freshwater,demersal,10,TL,7020,,,,,,,,,,,,,50472,https://fishbase.se/summary/11321,CC BY-NC 4.0
+yasuhikotakia-splendida,54703,,freshwater,demersal,10,SL,30857,,,,,,,,,,,,,50472,https://fishbase.se/summary/54703,CC BY-NC 4.0
+yunnanilus-pleurotaenia,26998,,freshwater,demersal,6.5,SL,33800,,,,,,,,,,,,,12040,https://fishbase.se/summary/26998,CC BY-NC 4.0
+zacco-platypus,7762,Freshwater minnow,freshwater,benthopelagic,22.5,TL,126870,,,,387.8,96543,,,,,,,,5258,https://fishbase.se/summary/7762,CC BY-NC 4.0
+zacco-taliensis,55359,,freshwater,benthopelagic,30,NG,45563,,,,200,45563,,,,,,,,33508,https://fishbase.se/summary/55359,CC BY-NC 4.0
+zebrias-quagga,8194,Fringefin zebra sole,marine,demersal,15,TL,30573,,,,,,,,,,,,,3505,https://fishbase.se/summary/8194,CC BY-NC 4.0
+zebrias-zebra,8999,Zebra sole,brackish|marine,reef-associated,26,TL,90102,,,,168.5,124479,,,,,5,40,90102,9893,https://fishbase.se/summary/8999,CC BY-NC 4.0
+zenarchopterus-buffonis,17041,Buffon's river-garfish,brackish|marine,reef-associated,23,TL,7050,,,,,,,,,,,,,10943,https://fishbase.se/summary/17041,CC BY-NC 4.0
+zenarchopterus-clarus,25045,,marine,pelagic-neritic,,,,,,,,,,,,,,,,51649,https://fishbase.se/summary/25045,CC BY-NC 4.0
+zenarchopterus-dispar,9648,Feathered river-garfish,freshwater|brackish|marine,reef-associated,19,TL,7050,,,,,,,,,,0,3,86942,6798,https://fishbase.se/summary/9648,CC BY-NC 4.0
+zenarchopterus-dunckeri,17043,Duncker's river garfish,brackish,pelagic,14,SL,12693,,,,,,,,,,,,,10943,https://fishbase.se/summary/17043,CC BY-NC 4.0
+zenarchopterus-ectuntio,24760,,freshwater|brackish,pelagic,18,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/24760,CC BY-NC 4.0
+zenarchopterus-pappenheimi,24763,Bangkok halfbeak,brackish|marine,pelagic-neritic,18,TL,7050,,,,,,,,,,,,,7050,https://fishbase.se/summary/24763,CC BY-NC 4.0
+zenarchopterus-striga,25052,Hooghly halfbeak,freshwater|brackish,pelagic,,,,,,,,,,,,,,,,4833,https://fishbase.se/summary/25052,CC BY-NC 4.0

@@ -98,5 +98,11 @@
         "2022-05-17"
       ]
     }
+  },
+  "species_catalog": {
+    "version": "1.0.0",
+    "manifest": "species-release.json",
+    "archive": "mekong-species-v1.0.0.zip",
+    "taxa": 1399
   }
 }

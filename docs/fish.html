@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review the evidence behind reports of Mekong zombie fish and search the Mekong–Lancang basin species catalog.">
+  <title>Fish | Mekong River Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/species.css">
+  <script type="module" src="assets/fish-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="fish.html" aria-current="page">Fish</a><a href="map.html">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button></div></div></header>
+  <main id="main">
+    <section class="container fish-feature" aria-labelledby="fish-feature-title">
+      <div class="feature-intro">
+        <p class="eyebrow">Fish health case review</p>
+        <h1 id="fish-feature-title">Mekong “Zombie Fish”</h1>
+        <p class="feature-lead" data-i18n="featured-case-summary">Fishers and fisheries staff in Thailand reported raised bumps, sores and damaged fins on fish known locally as Pla Khae (ปลาแค้).</p>
+        <dl class="case-identity">
+          <div><dt data-i18n="Identification">Identification</dt><dd data-i18n="featured-case-identification">Bagarius is a candidate genus. The species in recent case reports remains unresolved.</dd></div>
+          <div><dt data-i18n="Observation locations">Observation locations</dt><dd>Don Khai, Loei · Hat Kham, Nong Khai · Sob Kham, Chiang Rai</dd></div>
+        </dl>
+        <div class="feature-actions"><a class="button primary" href="#species-catalog">Browse fish species</a><a href="fish-documentary.html">Read the case review</a></div>
+      </div>
+      <figure class="feature-specimen">
+        <img src="assets/bagarius-vegrandis-reference.webp" alt="Identified reference specimen of Bagarius vegrandis, shown from the side" width="1089" height="329" fetchpriority="high">
+        <figcaption><strong>Reference specimen · <i>Bagarius vegrandis</i></strong><span>Reference photograph from a published survey of Mekong tributaries in Vietnam.</span> <a href="https://doi.org/10.32508/stdjns.v6i2.1121">Huy, Pham &amp; Tran, figure 2 (35)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="container feature-evidence research-section reveal" aria-labelledby="visible-title">
+      <div class="section-header"><div><h2 id="visible-title">What the case records document</h2><p>Select a region of the schematic to inspect the reported signs and the corresponding source.</p></div><a href="map.html?location=Hat%20Kham">Open observation locations</a></div>
+      <div class="feature-evidence-grid">
+        <figure class="observation-figure">
+          <div class="observation-image">
+            <canvas id="observation-drawing" width="840" height="300" role="img" aria-label="Simplified fish outline with three selectable anatomical regions"></canvas>
+            <button class="sign-point" style="--x:51%;--y:39%" data-sign="bumps" aria-controls="sign-description" aria-pressed="true" aria-label="Raised bumps">1</button>
+            <button class="sign-point" style="--x:21%;--y:55%" data-sign="redness" aria-controls="sign-description" aria-pressed="false" aria-label="Redness">2</button>
+            <button class="sign-point" style="--x:68%;--y:67%" data-sign="fin" aria-controls="sign-description" aria-pressed="false" aria-label="Fin damage">3</button>
+          </div>
+          <figcaption>Illustrated regions combine descriptions from separate case reports. Original photographs are available from the publishers.</figcaption>
+          <div class="sign-description" id="sign-description" aria-live="polite">
+            <h3 id="sign-title">Raised bumps and lesions</h3>
+            <p id="sign-text">The Don Khai report describes raised bumps on the body of a fish caught on 21 April 2026.</p>
+            <a id="sign-source" href="https://csite.thaipbs.or.th/newsdetail/54495">Original Thai PBS C-Site report and photographs</a>
+          </div>
+        </figure>
+        <div class="case-details">
+          <div><h3>Reported laboratory findings</h3><p>Reports from Chiang Rai describe digenean flukes in bumps and inflammation in examined material. Later reporting on a Loei specimen also describes flukes. These findings apply to the examined samples. <a href="https://www.thaipbsworld.com/environment/mekong-river-fish-deformations-caused-by-parasite,-not-toxins">Thai PBS World</a> · <a href="https://en.thairath.co.th/news/local/2928555">Loei follow-up</a>.</p></div>
+          <div><h3>Water-quality context</h3><p>In its 9–12 November 2026 round, Office 9 reported surface-water arsenic at or below 0.010 mg/L at all 12 stations in four Thai provinces, including Loei and Nong Khai. These observations and monitoring samples have no specimen-level link. <a href="https://epo09.pcd.go.th/th/news/detail/194560">Office 9 report</a> · <a href="./#water-quality">Water-quality charts</a>.</p></div>
+          <details><summary>Possible explanations and evidence gaps</summary><p>Parasites, infection, physical injury and contaminant exposure are among the possibilities discussed in the literature and reports. Paired fish, pathology and chemistry data would be needed to establish causes or prevalence. The supplied photograph remains in local review because its publication rights are unresolved. <a href="fish-documentary.html#explanations">Research references and case limitations</a>.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="container research-section reveal" id="species-catalog" aria-labelledby="species-catalog-title">
+      <div class="section-header"><div><h2 id="species-catalog-title">Mekong–Lancang fish species</h2><p>Search scientific names, documented local names, and historical names. Country filters use records with country-level evidence.</p></div><a href="sources.html?collection=species">Catalog sources</a></div>
+      <form class="filters species-filters" id="species-filters">
+        <label><span class="filter-label">Search species</span><input id="species-query" type="search" placeholder="Common, scientific, or local name" data-placeholder="Common, scientific, or local name"></label>
+        <label><span class="filter-label">Country</span><select id="species-country"></select></label>
+      </form>
+      <p class="catalog-tally" id="species-count" aria-live="polite">Loading the species catalog…</p>
+      <div id="species-list" class="species-list"></div>
+      <div id="species-pagination" class="pager"></div>
+      <noscript><p>Enable JavaScript to search the profiles. <a href="data/species-inventory.csv" download>Download the inventory CSV</a>.</p></noscript>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="./">Mekong River Research Dashboard</a><a href="sources.html?collection=species">Catalog sources</a></div></footer>
+</body>
+</html>

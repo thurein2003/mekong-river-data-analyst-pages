@@ -1,0 +1,26 @@
+species_id,historical_name,note,source_url
+bagarius-lica,Bagarius yarrelli,Historical Southeast Asian usage. The revision assigns the name-bearing South Asian taxon to Bagarius bagarius.,https://doi.org/10.11646/zootaxa.4926.1.9
+bagarius-vegrandis,Bagarius bagarius,Historical Mekong usage for some populations. Bagarius bagarius remains a separate valid species under the revision.,https://doi.org/10.11646/zootaxa.4926.1.9
+henicorhynchus-entmema,Tylognathus entmema,Original combination.,https://par.nsf.gov/servlets/purl/10202113#page=9
+henicorhynchus-entmema,Henicorhynchus lobatus,Junior synonym widely used by fisheries sources.,https://par.nsf.gov/servlets/purl/10202113#page=9
+henicorhynchus-entmema,Cirrhinus lobatus,Earlier combination for the junior synonym.,https://par.nsf.gov/servlets/purl/10202113#page=9
+henicorhynchus-entmema,Gymnostomus lobatus,Earlier combination for the junior synonym.,https://par.nsf.gov/servlets/purl/10202113#page=9
+henicorhynchus-entmema,Crossocheilus thai,Junior synonym assigned by the 2020 revision.,https://par.nsf.gov/servlets/purl/10202113#page=10
+henicorhynchus-siamensis,Cirrhinus siamensis,Historical combination.,https://www.gbif.org/taxon/6M297
+incisilabeo-behri,Labeo behri,Original combination.,https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=3494
+incisilabeo-behri,Bangana behri,Previous genus placement.,https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=3494
+incisilabeo-behri,Osteochilus tatumi,Synonym.,https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=3494
+macrognathus-siamensis,Rhynchobdella aculeata siamensis,Original name combination.,https://www.gbif.org/taxon/3X5B7
+oreochromis-niloticus,Tilapia nilotica,Historical taxonomic combination.,https://www.fao.org/fishery/en/culturedspecies/oreochromis_niloticus/en
+pangasianodon-gigas,Pangasius gigas,Historical generic combination.,https://www.mrcmekong.org/?document_id=01BMXYOAB5PDE5N6ZPXNEYITFY7N3LKYBG&download_document=1&name=Mekong-Giant-Fish-Species-On-Their-Management-and-Biology.pdf#page=16
+pangasianodon-hypophthalmus,Pangasius hypophthalmus,Historical genus placement.,https://www.fishbase.se/summary/Pangasianodon-hypophthalmus
+pangasianodon-hypophthalmus,Pangasius sutchi,Historical synonym encoded in fishery sources.,https://www.fishbase.se/summary/Pangasianodon-hypophthalmus
+pangasius-larnaudii,Pangasius larnaudiei,Spelling used in the historical MRC account.,https://archive.iwlearn.net/mrcmekong.org/programmes/fisheries/mig_pangasius_l.htm
+poropuntius-huangchuchieni,Poropuntius angustus,Treated as a synonym in the 2024 revision.,https://pmc.ncbi.nlm.nih.gov/articles/PMC11176814/
+poropuntius-huangchuchieni,Barbodes huangchuchieni,Previous generic placement in a cited regional reference.,https://fishbase.se/References/SpeciesUsedRefList.php?refno=13848
+scaphostoma-krongnoense,Onychostoma krongnoensis,Original combination in 2015 and specimen label in the Vietnamese tributary survey.,https://www.mapress.com/zootaxa/2015/f/zt03962p138.pdf#page=5
+scaphostoma-krongnoense,Onychostoma krongnoense,Historical spelling and combination.,https://researcharchive.calacademy.org/research/ichthyology/catalog/fishcatget.asp?spid=73790
+schistura-kengtungensis,Nemacheilus kengtungensis,Original scientific combination.,https://lkcnhm.nus.edu.sg/wp-content/uploads/sites/10/2021/01/S13_27-32.pdf#page=1
+trichopodus-trichopterus,Trichogaster trichopterus,Earlier scientific combination in Thai publications.,https://chm-thai.onep.go.th/wp-content/uploads/2021/10/ONEP_V12.pdf#page=110
+urogymnus-polylepis,Himantura polylepis,Previous generic placement.,https://doi.org/10.3390/w15132487
+urogymnus-polylepis,Himantura chaophraya,Name used in earlier references to the giant freshwater whipray.,https://doi.org/10.3390/w15132487

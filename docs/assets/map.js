@@ -1,3 +1,5 @@
+import {loadSpecies} from './species-data.js';
+import {addSpeciesEvidence, readRegions} from './species-map.js';
 import {byId, countries, count, element, fetchFile, label, link, releaseInfo} from './common.js';
 import {t} from './language.js';
 
@@ -127,12 +129,68 @@ async function start() {
     shapes.set(row.id, shape);
     geoLayers[p.layer].addLayer(shape);
   }
-  const layers = {...clusters, ...geoLayers};
+  const layers = {...clusters, ...geoLayers, species: L.featureGroup()};
+  const mapState = new URLSearchParams(location.search);
+  const speciesSelect = byId('map-species');
+  const speciesControl = byId('map-species-control');
+  const speciesStatus = byId('map-species-status');
+  const speciesCaption = byId('map-species-caption');
+  const speciesToggle = document.querySelector('#layer-selector input[value=species]');
+  let speciesData;
+  let speciesRow;
+
+  async function updateSpecies(focus) {
+    if (!speciesToggle.checked) return;
+    speciesStatus.hidden = false;
+    speciesStatus.textContent = t('Loading species distribution…');
+    try {
+      const [{index}, regions] = await (speciesData ??= Promise.all([loadSpecies(), readRegions()]));
+      if (!speciesToggle.checked) return;
+      const choices = [...index.values()].filter(row => row.ranges.length || row.locations.some(site => site.latitude && site.longitude))
+        .sort((a, b) => a.scientific.localeCompare(b.scientific));
+      const previous = speciesSelect.value || mapState.get('species') || '';
+      speciesSelect.replaceChildren(new Option(t('Choose a species'), ''));
+      for (const row of choices) speciesSelect.add(new Option(row.scientific, row.id));
+      if (choices.some(row => row.id === previous)) speciesSelect.value = previous;
+      speciesRow = index.get(speciesSelect.value);
+      addSpeciesEvidence(layers.species, speciesRow, regions);
+      speciesStatus.textContent = speciesRow
+        ? t('Shading shows modeled ecoregions. Dots show published locality coordinates.')
+        : t('Select a species with mapped evidence.');
+      speciesCaption.replaceChildren();
+      speciesCaption.hidden = !speciesRow;
+      if (speciesRow) {
+        const profile = element('a', speciesRow.scientific);
+        profile.href = `species.html?id=${encodeURIComponent(speciesRow.id)}`;
+        speciesCaption.append(profile, ' · ', speciesStatus.textContent);
+      }
+      if (focus && speciesRow && layers.species.getBounds().isValid()) {
+        map.fitBounds(layers.species.getBounds(), {padding: [16, 16], maxZoom: 9});
+      }
+    } catch (error) {
+      console.error(error);
+      speciesStatus.textContent = t('Species distribution could not load.');
+    }
+  }
+  speciesSelect.addEventListener('change', () => {
+    mapState.delete('species');
+    updateSpecies(true);
+  });
+  if (mapState.has('species')) speciesToggle.checked = true;
   const toggles = [...document.querySelectorAll('#layer-selector input[type=checkbox]')];
 
   function displayLayer(layer, on) {
     if (on) layers[layer].addTo(map);
     else map.removeLayer(layers[layer]);
+    if (layer === 'species') {
+      speciesControl.hidden = !on;
+      speciesStatus.hidden = !on;
+      if (!on) speciesCaption.hidden = true;
+      if (on) {
+        map.attributionControl.addAttribution('<a href="https://doi.org/10.5281/zenodo.15273072">Sun et al. / HydroBASINS</a>');
+        updateSpecies(mapState.has('species'));
+      } else map.attributionControl.removeAttribution('<a href="https://doi.org/10.5281/zenodo.15273072">Sun et al. / HydroBASINS</a>');
+    }
   }
   for (const toggle of toggles) {
     displayLayer(toggle.value, toggle.checked);
@@ -169,6 +227,7 @@ async function start() {
   }
 
   const query = byId('location-query');
+  if (mapState.has('location')) query.value = mapState.get('location');
   const results = byId('map-results');
   const searchRecords = [...records].sort((a, b) => (focusRank[a.country] ?? 99) - (focusRank[b.country] ?? 99) || a.name.localeCompare(b.name));
   function render() {
@@ -230,7 +289,7 @@ async function start() {
       fullscreen.focus();
     }
   });
-  document.addEventListener('mekong-language', () => { render(); if (selected) showDetails(selected); syncFull(); });
+  document.addEventListener('mekong-language', () => { render(); if (selected) showDetails(selected); syncFull(); if (speciesToggle.checked) updateSpecies(false); });
   new ResizeObserver(() => map.invalidateSize({pan: false})).observe(byId('basin-map'));
 
   const credits = byId('map-credits');

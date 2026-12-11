@@ -53,3 +53,6 @@
   .map-sidebar { border: 0; border-top: 1px solid var(--line); max-height: 335px; }
   .map-legend { max-width: calc(100% - 22px); }
 }
+.map-layer-menu .map-species-control { display: grid; gap: .3rem; font-weight: 620; }
+.map-species-control select { width: 100%; min-height: 35px; font: inherit; border: 1px solid var(--line); border-radius: 5px; background: white; padding: .35rem; }
+#map-species-status { max-width: 24ch; margin-bottom: 0; }

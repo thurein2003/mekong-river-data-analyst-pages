@@ -1,0 +1,632 @@
+{
+  "bagarius-vegrandis": {
+    "src": "assets/bagarius-vegrandis-reference.webp",
+    "alt": "Lateral view of a photographed Bagarius vegrandis specimen with barbels, mottling and intact fins",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Figure 2, specimen 35. Cropped reference photograph. This fish is a verified reference specimen. The reported affected Pla Khae has unresolved species identification."
+  },
+  "chitala-blanci": {
+    "src": "assets/species/chitala-blanci.webp",
+    "alt": "Specimen photograph of Chitala blanci from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 1. Cropped to the identified fish panel."
+  },
+  "gyrinocheilus-aymonieri": {
+    "src": "assets/species/gyrinocheilus-aymonieri.webp",
+    "alt": "Specimen photograph of Gyrinocheilus aymonieri from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 2. Cropped to the identified fish panel."
+  },
+  "syncrossus-beauforti": {
+    "src": "assets/species/syncrossus-beauforti.webp",
+    "alt": "Specimen photograph of Syncrossus beauforti from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 3. Cropped to the identified fish panel."
+  },
+  "schistura-kontumensis": {
+    "src": "assets/species/schistura-kontumensis.webp",
+    "alt": "Specimen photograph of Schistura kontumensis from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 5. Cropped to the identified fish panel."
+  },
+  "schistura-yersini": {
+    "src": "assets/species/schistura-yersini.webp",
+    "alt": "Specimen photograph of Schistura yersini from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 6. Cropped to the identified fish panel."
+  },
+  "annamia-normani": {
+    "src": "assets/species/annamia-normani.webp",
+    "alt": "Specimen photograph of Annamia normani from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 7. Cropped to the identified fish panel."
+  },
+  "sewellia-elongata": {
+    "src": "assets/species/sewellia-elongata.webp",
+    "alt": "Specimen photograph of Sewellia elongata from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 8. Cropped to the identified fish panel."
+  },
+  "sewellia-breviventralis": {
+    "src": "assets/species/sewellia-breviventralis.webp",
+    "alt": "Specimen photograph of Sewellia breviventralis from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 9. Cropped to the identified fish panel."
+  },
+  "sewellia-speciosa": {
+    "src": "assets/species/sewellia-speciosa.webp",
+    "alt": "Specimen photograph of Sewellia speciosa from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 10. Cropped to the identified fish panel."
+  },
+  "incisilabeo-behri": {
+    "src": "assets/species/incisilabeo-behri.webp",
+    "alt": "Specimen photograph of Incisilabeo behri from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 11. Cropped to the identified fish panel."
+  },
+  "garra-cyrano": {
+    "src": "assets/species/garra-cyrano.webp",
+    "alt": "Specimen photograph of Garra cyrano from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 12. Cropped to the identified fish panel."
+  },
+  "crossocheilus-reticulatus": {
+    "src": "assets/species/crossocheilus-reticulatus.webp",
+    "alt": "Specimen photograph of Crossocheilus reticulatus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 13. Cropped to the identified fish panel."
+  },
+  "osteochilus-vittatus": {
+    "src": "assets/species/osteochilus-vittatus.webp",
+    "alt": "Specimen photograph of Osteochilus vittatus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 14. Cropped to the identified fish panel."
+  },
+  "mekongina-erythrospila": {
+    "src": "assets/species/mekongina-erythrospila.webp",
+    "alt": "Specimen photograph of Mekongina erythrospila from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 15. Cropped to the identified fish panel."
+  },
+  "discherodontus-ashmeadi": {
+    "src": "assets/species/discherodontus-ashmeadi.webp",
+    "alt": "Specimen photograph of Discherodontus ashmeadi from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 20. Cropped to the identified fish panel."
+  },
+  "cyclocheilichthys-apogon": {
+    "src": "assets/species/cyclocheilichthys-apogon.webp",
+    "alt": "Specimen photograph of Cyclocheilichthys apogon from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 21. Cropped to the identified fish panel."
+  },
+  "cosmochilus-harmandi": {
+    "src": "assets/species/cosmochilus-harmandi.webp",
+    "alt": "Specimen photograph of Cosmochilus harmandi from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 22. Cropped to the identified fish panel."
+  },
+  "puntioplites-falcifer": {
+    "src": "assets/species/puntioplites-falcifer.webp",
+    "alt": "Specimen photograph of Puntioplites falcifer from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 23. Cropped to the identified fish panel."
+  },
+  "scaphognathops-stejnegeri": {
+    "src": "assets/species/scaphognathops-stejnegeri.webp",
+    "alt": "Specimen photograph of Scaphognathops stejnegeri from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 24. Cropped to the identified fish panel."
+  },
+  "poropuntius-kontumensis": {
+    "src": "assets/species/poropuntius-kontumensis.webp",
+    "alt": "Specimen photograph of Poropuntius kontumensis from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 25. Cropped to the identified fish panel."
+  },
+  "mystacoleucus-atridorsalis": {
+    "src": "assets/species/mystacoleucus-atridorsalis.webp",
+    "alt": "Specimen photograph of Mystacoleucus atridorsalis from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 26. Cropped to the identified fish panel."
+  },
+  "opsarius-pulchellus": {
+    "src": "assets/species/opsarius-pulchellus.webp",
+    "alt": "Specimen photograph of Opsarius pulchellus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 27. Cropped to the identified fish panel."
+  },
+  "devario-gibber": {
+    "src": "assets/species/devario-gibber.webp",
+    "alt": "Specimen photograph of Devario gibber from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 28. Cropped to the identified fish panel."
+  },
+  "wallago-micropogon": {
+    "src": "assets/species/wallago-micropogon.webp",
+    "alt": "Specimen photograph of Wallago micropogon from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 29. Cropped to the identified fish panel."
+  },
+  "wallago-attu": {
+    "src": "assets/species/wallago-attu.webp",
+    "alt": "Specimen photograph of Wallago attu from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 30. Cropped to the identified fish panel."
+  },
+  "kryptopterus-geminus": {
+    "src": "assets/species/kryptopterus-geminus.webp",
+    "alt": "Specimen photograph of Kryptopterus geminus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 31. Cropped to the identified fish panel."
+  },
+  "pangasius-conchophilus": {
+    "src": "assets/species/pangasius-conchophilus.webp",
+    "alt": "Specimen photograph of Pangasius conchophilus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 32. Cropped to the identified fish panel."
+  },
+  "hemibagrus-spilopterus": {
+    "src": "assets/species/hemibagrus-spilopterus.webp",
+    "alt": "Specimen photograph of Hemibagrus spilopterus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 33. Cropped to the identified fish panel."
+  },
+  "glyptothorax-porrectus": {
+    "src": "assets/species/glyptothorax-porrectus.webp",
+    "alt": "Specimen photograph of Glyptothorax porrectus from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 36. Cropped to the identified fish panel."
+  },
+  "glyptothorax-longinema": {
+    "src": "assets/species/glyptothorax-longinema.webp",
+    "alt": "Specimen photograph of Glyptothorax longinema from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 37. Cropped to the identified fish panel."
+  },
+  "pristolepis-fasciata": {
+    "src": "assets/species/pristolepis-fasciata.webp",
+    "alt": "Specimen photograph of Pristolepis fasciata from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 38. Cropped to the identified fish panel."
+  },
+  "trichopodus-microlepis": {
+    "src": "assets/species/trichopodus-microlepis.webp",
+    "alt": "Specimen photograph of Trichopodus microlepis from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 40. Cropped to the identified fish panel."
+  },
+  "xenentodon-canciloides": {
+    "src": "assets/species/xenentodon-canciloides.webp",
+    "alt": "Specimen photograph of Xenentodon canciloides from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 41. Cropped to the identified fish panel."
+  },
+  "anabas-testudineus": {
+    "src": "assets/species/anabas-testudineus.webp",
+    "alt": "Reference photograph of Anabas testudineus",
+    "credit": "Sahat Ratmuangkhwang",
+    "source": "https://commons.wikimedia.org/wiki/File:Anabas_testudineus.png",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "barbonymus-gonionotus": {
+    "src": "assets/species/barbonymus-gonionotus.webp",
+    "alt": "Reference photograph of Barbonymus gonionotus",
+    "credit": "Wibowo Djatmiko (Wie146)",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbon_gonion_120127-22830_tsm.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "barbonymus-schwanenfeldii": {
+    "src": "assets/species/barbonymus-schwanenfeldii.webp",
+    "alt": "Reference photograph of Barbonymus schwanenfeldii",
+    "credit": "Mattia Nocciola",
+    "source": "https://commons.wikimedia.org/wiki/File:Barbonymus_schwanefeldii_Natural_History_Museum_University_of_Pisa.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "channa-lucius": {
+    "src": "assets/species/channa-lucius.webp",
+    "alt": "Reference photograph of Channa lucius",
+    "credit": "Wibowo Djatmiko (Wie146)",
+    "source": "https://commons.wikimedia.org/wiki/File:Channa_lucius_090819-12086_tsa.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "channa-striata": {
+    "src": "assets/species/channa-striata.webp",
+    "alt": "Reference photograph of Channa striata",
+    "credit": "Wie146",
+    "source": "https://commons.wikimedia.org/wiki/File:Gabus_070909_0074_rwg.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "chitala-lopis": {
+    "src": "assets/species/chitala-lopis.webp",
+    "alt": "Reference photograph of Chitala lopis",
+    "credit": "BEDO (Thailand)",
+    "source": "https://commons.wikimedia.org/wiki/File:Chitala_lopis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "chitala-ornata": {
+    "src": "assets/species/chitala-ornata.webp",
+    "alt": "Reference photograph of Chitala ornata",
+    "credit": "Parkourprincess",
+    "source": "https://commons.wikimedia.org/wiki/File:Chitala_Ornata.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "clarias-macrocephalus": {
+    "src": "assets/species/clarias-macrocephalus.webp",
+    "alt": "Reference photograph of Clarias macrocephalus",
+    "credit": "Chattarin patinattang",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%B8%E0%B8%81%E0%B9%89%E0%B8%B2%E0%B8%99.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "ctenopharyngodon-idella": {
+    "src": "assets/species/ctenopharyngodon-idella.webp",
+    "alt": "Reference photograph of Ctenopharyngodon idella",
+    "credit": "Dezidor",
+    "source": "https://commons.wikimedia.org/wiki/File:2x_amur_b%C3%ADl%C3%BD.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "cyprinus-carpio": {
+    "src": "assets/species/cyprinus-carpio.webp",
+    "alt": "Reference photograph of Cyprinus carpio",
+    "credit": "George Chernilevsky",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyprinus_carpio_2008_G1_(cropped).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "datnioides-undecimradiatus": {
+    "src": "assets/species/datnioides-undecimradiatus.webp",
+    "alt": "Reference photograph of Datnioides undecimradiatus",
+    "credit": "BEDO (Thailand)",
+    "source": "https://commons.wikimedia.org/wiki/File:Datnioides_undecimradiatus_(Roberts_%26_Kottelat,_1994).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "epalzeorhynchos-bicolor": {
+    "src": "assets/species/epalzeorhynchos-bicolor.webp",
+    "alt": "Reference photograph of Epalzeorhynchos bicolor",
+    "credit": "Astellar87",
+    "source": "https://commons.wikimedia.org/wiki/File:Epalzeorhynchos_bicolor1.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "gambusia-affinis": {
+    "src": "assets/species/gambusia-affinis.webp",
+    "alt": "Reference photograph of Gambusia affinis",
+    "credit": "NOZO",
+    "source": "https://commons.wikimedia.org/wiki/File:Gambusia_affinis_male.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "hampala-macrolepidota": {
+    "src": "assets/species/hampala-macrolepidota.webp",
+    "alt": "Reference photograph of Hampala macrolepidota",
+    "credit": "Sahat Ratmuangkhwang",
+    "source": "https://commons.wikimedia.org/wiki/File:Hampala_macrolepidota.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "hemibagrus-wyckioides": {
+    "src": "assets/species/hemibagrus-wyckioides.webp",
+    "alt": "Reference photograph of Hemibagrus wyckioides",
+    "credit": "FloUdon",
+    "source": "https://commons.wikimedia.org/wiki/File:Redtail-Catfish.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "hemitrygon-laosensis": {
+    "src": "assets/species/hemitrygon-laosensis.webp",
+    "alt": "Reference photograph of Hemitrygon laosensis",
+    "credit": "BEDO (Thailand)",
+    "source": "https://commons.wikimedia.org/wiki/File:Dasyatis_laosensis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "henicorhynchus-siamensis": {
+    "src": "assets/species/henicorhynchus-siamensis.webp",
+    "alt": "Reference photograph of Henicorhynchus siamensis",
+    "credit": "BigYoi",
+    "source": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%AD%E0%B8%A2%E0%B8%82%E0%B8%B2%E0%B8%A7.JPG",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "hypophthalmichthys-nobilis": {
+    "src": "assets/species/hypophthalmichthys-nobilis.webp",
+    "alt": "Reference photograph of Hypophthalmichthys nobilis",
+    "credit": "Invasive Carp Regional Coordinating Committee",
+    "source": "https://commons.wikimedia.org/wiki/File:Bighead_carp_(March_2012).jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "luciosoma-setigerum": {
+    "src": "assets/species/luciosoma-setigerum.webp",
+    "alt": "Reference photograph of Luciosoma setigerum",
+    "credit": "Fanli Marine",
+    "source": "https://commons.wikimedia.org/wiki/File:Luciosoma_setigerum.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "macrognathus-siamensis": {
+    "src": "assets/species/macrognathus-siamensis.webp",
+    "alt": "Reference photograph of Macrognathus siamensis",
+    "credit": "Turner Brockman",
+    "source": "https://commons.wikimedia.org/wiki/File:Macrognathus_siamensis_-_Turner_Brockman_-_488905228.jpeg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "notopterus-notopterus": {
+    "src": "assets/species/notopterus-notopterus.webp",
+    "alt": "Reference photograph of Notopterus notopterus",
+    "credit": "Xufanc",
+    "source": "https://commons.wikimedia.org/wiki/File:Notopterus_notopterus46.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "oreochromis-mossambicus": {
+    "src": "assets/species/oreochromis-mossambicus.webp",
+    "alt": "Reference photograph of Oreochromis mossambicus",
+    "credit": "Greg Hume",
+    "source": "https://commons.wikimedia.org/wiki/File:Oreochromis_mossambicus.JPG",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "oreochromis-niloticus": {
+    "src": "assets/species/oreochromis-niloticus.webp",
+    "alt": "Reference photograph of Oreochromis niloticus",
+    "credit": "Germano Roberto Schüür",
+    "source": "https://commons.wikimedia.org/wiki/File:Til%C3%A1pia_ou_Sarotherodon_niloticus_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "osphronemus-exodon": {
+    "src": "assets/species/osphronemus-exodon.webp",
+    "alt": "Reference photograph of Osphronemus exodon",
+    "credit": "Ngo Van Tri",
+    "source": "https://commons.wikimedia.org/wiki/File:Osphronemus_exodon.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "oxyeleotris-marmorata": {
+    "src": "assets/species/oxyeleotris-marmorata.webp",
+    "alt": "Reference photograph of Oxyeleotris marmorata",
+    "credit": "W.A. Djatmiko (Wie146)",
+    "source": "https://commons.wikimedia.org/wiki/File:Oxyel_marmor_080425_7661_tdp.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "pangasianodon-gigas": {
+    "src": "assets/species/pangasianodon-gigas.webp",
+    "alt": "Reference photograph of Pangasianodon gigas",
+    "credit": "Cool critter channel",
+    "source": "https://commons.wikimedia.org/wiki/File:Mekong_giant_catfish.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "pao-baileyi": {
+    "src": "assets/species/pao-baileyi.webp",
+    "alt": "Reference photograph of Pao baileyi",
+    "credit": "M.S.",
+    "source": "https://commons.wikimedia.org/wiki/File:Baileyi.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "parambassis-siamensis": {
+    "src": "assets/species/parambassis-siamensis.webp",
+    "alt": "Reference photograph of Parambassis siamensis",
+    "credit": "Dimas Angga Hedianto",
+    "source": "https://commons.wikimedia.org/wiki/File:Parambassis_siamensis.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "poecilia-reticulata": {
+    "src": "assets/species/poecilia-reticulata.webp",
+    "alt": "Reference photograph of Poecilia reticulata",
+    "credit": "Per Harald Olsen",
+    "source": "https://commons.wikimedia.org/wiki/File:Guppy_pho_0048.jpg",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "probarbus-labeamajor": {
+    "src": "assets/species/probarbus-labeamajor.webp",
+    "alt": "Reference photograph of Probarbus labeamajor",
+    "credit": "Jony Cooper",
+    "source": "https://commons.wikimedia.org/wiki/File:Thicklip_burb.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "pterygoplichthys-disjunctivus": {
+    "src": "assets/species/pterygoplichthys-disjunctivus.webp",
+    "alt": "Reference photograph of Pterygoplichthys disjunctivus",
+    "credit": "harum.koh from Kobe city, Japan",
+    "source": "https://commons.wikimedia.org/wiki/File:Pterygoplichthys_disjunctivus_(16037457256).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "rhinogobius-giurinus": {
+    "src": "assets/species/rhinogobius-giurinus.webp",
+    "alt": "Reference photograph of Rhinogobius giurinus",
+    "credit": "Seotaro",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhinogobius_giurinus(Hamamatsu,Shizuoka,Japan).jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "toxotes-chatareus": {
+    "src": "assets/species/toxotes-chatareus.webp",
+    "alt": "Reference photograph of Toxotes chatareus",
+    "credit": "Photo by David J. Stang",
+    "source": "https://commons.wikimedia.org/wiki/File:Toxotes_chatareus_3zz.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "trichopsis-vittata": {
+    "src": "assets/species/trichopsis-vittata.webp",
+    "alt": "Reference photograph of Trichopsis vittata",
+    "credit": "BEDO (Thailand)",
+    "source": "https://commons.wikimedia.org/wiki/File:Trichopsis_vittata.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "urogymnus-polylepis": {
+    "src": "assets/species/urogymnus-polylepis.webp",
+    "alt": "Reference photograph of Urogymnus polylepis",
+    "credit": "Barry Rogge",
+    "source": "https://commons.wikimedia.org/wiki/File:Himantura_polylepis.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "note": "Wikimedia Commons identification and credit. Resized WebP derivative. Photograph location alone provides no basin occurrence record."
+  },
+  "scaphostoma-krongnoense": {
+    "src": "assets/species/onychostoma-krongnoensis.webp",
+    "alt": "Specimen photograph of Onychostoma krongnoensis from the Vietnam Mekong tributaries fish survey",
+    "credit": "Hoang Duc Huy, Pham Manh Hung and Tran Trong Ngan",
+    "source": "https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "2022 survey, Figure 2, specimen image 17. Cropped to the identified fish panel. The study published this specimen under Onychostoma krongnoensis. Current accepted spelling follows Eschmeyer’s Catalog of Fishes."
+  }
+}

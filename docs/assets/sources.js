@@ -13,21 +13,21 @@ try {
       return [];
     }
   }
-  const [releaseRows, references, spatial] = await Promise.all([
-    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'),
+  const [releaseRows, references, spatial, species] = await Promise.all([
+    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'),
   ]);
-  const rows = [...releaseRows, ...references, ...spatial];
+  const rows = [...releaseRows, ...references, ...spatial, ...species];
   const collection = byId('source-collection');
   const wanted = new URLSearchParams(location.search).get('collection');
-  const catalogue = row => row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : 'release';
+  const catalogue = row => row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : row.release_source_id.startsWith('species:') ? 'species' : 'release';
   const search = byId('source-search'), country = byId('source-country'), status = byId('source-status');
   function labels() {
-    options(collection, [['release', 'Dataset release'], ['documentary', 'Fish documentary'], ['gis', 'Map and standards']], {all: 'All sources'});
+    options(collection, [['release', 'Dataset release'], ['documentary', 'Fish documentary'], ['gis', 'Map and standards'], ['species', 'Species catalog']], {all: 'All sources'});
     options(country, Object.entries(countries), {all: 'All countries'});
     options(status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
   }
   labels();
-  if (['release', 'documentary', 'gis'].includes(wanted)) collection.value = wanted;
+  if (['release', 'documentary', 'gis', 'species'].includes(wanted)) collection.value = wanted;
   const show = tablePanel(byId('source-table'), byId('source-pagination'), [
     ['Title and publisher', row => {
       const cell = element('div');
@@ -59,7 +59,7 @@ try {
       (!country.value || row.country_codes.split('|').includes(country.value)) &&
       (!status.value || status.value === row.status)).map(([row]) => row);
     show(filtered);
-    byId('source-count').textContent = `${count(filtered.length)}  ${t('of')} ${count(scopeCount)} ${t('sources')} · v${release.version}`;
+    byId('source-count').textContent = `${count(filtered.length)}  ${t('of')} ${count(scopeCount)} ${t('sources')}${collection.value === 'species' ? '' : ` · v${release.version}`}`;
     byId('source-download').disabled = !filtered.length;
   }
   collection.addEventListener('change', draw);

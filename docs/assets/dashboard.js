@@ -60,7 +60,7 @@ function startNews(rows, release) {
 
 function navCurrent() {
   const section = ['#water-quality', '#fish-health'].includes(location.hash) ? location.hash : '';
-  const href = `./${section}`;
+  const href = section === '#fish-health' ? 'fish.html' : `./${section}`;
   for (const item of document.querySelectorAll('.main-nav a')) {
     if (item.getAttribute('href') === href) item.setAttribute('aria-current', section ? 'location' : 'page');
     else item.removeAttribute('aria-current');

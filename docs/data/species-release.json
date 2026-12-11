@@ -1,0 +1,93 @@
+{
+  "version": "1.0.0",
+  "release_date": "2026-12-11",
+  "monitoring_version": "1.2.0",
+  "species_count": 1399,
+  "checklist_rows": 1393,
+  "reviewed_profiles": 33,
+  "documented_photo_count": 70,
+  "distribution_records": 115,
+  "fishbase_species": 1301,
+  "local_name_rows": 6114,
+  "modeled_region_links": 2611,
+  "species_with_modeled_regions": 859,
+  "open_or_historical_names": 43,
+  "country_profile_counts": {
+    "CN": 16,
+    "KH": 23,
+    "LA": 25,
+    "MM": 6,
+    "TH": 20,
+    "VN": 14
+  },
+  "files": {
+    "species-conservation.csv": {
+      "sha256": "bfa8d76b5039f49d53db4f6241faa387431082821c94bd96468c56f5f397b22b",
+      "rows": 1409
+    },
+    "species-distribution.csv": {
+      "sha256": "f62e7de1bf1d84319af3fa3a190041d68c0f82507f81af0f95bc2f22475bec24",
+      "rows": 115
+    },
+    "species-fishbase-names.csv": {
+      "sha256": "2e1c37ea53d15df342c937f209840efa515e67a98d8fda0541586be01c5185bd",
+      "rows": 6076
+    },
+    "species-fishbase.csv": {
+      "sha256": "911aeba102ed559e8704eedfe2d6669e24cf654ab30f4737b7e0955cd824412c",
+      "rows": 1301
+    },
+    "species-health-links.csv": {
+      "sha256": "8cd6eb8166b12c298f256ec963c51b8d6d843f7360398b9314f03e292093826b",
+      "rows": 9
+    },
+    "species-historical-names.csv": {
+      "sha256": "d3441b9846d9d3858fe473d0d3b32b1664a887254b5c8cf7db9100060ad153f0",
+      "rows": 25
+    },
+    "species-image-metadata.csv": {
+      "sha256": "f4e61611508154040869f99090b42874bef9a9f03eec6b484569584535c8486c",
+      "rows": 70
+    },
+    "species-images.json": {
+      "sha256": "ea72c114b6c8d844516a8b931f9dda24440236addad8278386b12b1e202174df"
+    },
+    "species-inventory.csv": {
+      "sha256": "e12e1d7437eff68107813c42b11c171f9440168723f38892b32d606e3b3684cd",
+      "rows": 1393
+    },
+    "species-local-names.csv": {
+      "sha256": "7a29b5c8c9d8548c68287336c6a9d1e581f8c720e5b51733885b2edb0daed991",
+      "rows": 6114
+    },
+    "species-profiles.json": {
+      "sha256": "1ecfcaf884f16a66fb9351fb9d8fd12065e8580f78ad22e2560d4200d0dc709f"
+    },
+    "species-ranges.csv": {
+      "sha256": "4de7d9ac54c63795cb0a60dbc5ef2936529548aac6c943ee0cc16b8da8e7cbab",
+      "rows": 2611
+    },
+    "species-references.csv": {
+      "sha256": "c75c576c33bafd684e4e0d8c834f8bbcbe9bf2921b54ddc79dd1a4efa2570ed3",
+      "rows": 1533
+    },
+    "species-regions.geojson": {
+      "sha256": "f3ec80b2837e0d9d17d1fa99850e8568ba2e67ec4bd32c4cffc3edc54b01da69"
+    },
+    "species-sources.csv": {
+      "sha256": "08c4b2a8b2c83021150d73bac40d765b6ed92ed93e2e92a4d452baadb85c5a86",
+      "rows": 148
+    },
+    "species-traits.csv": {
+      "sha256": "5e0f8196826c92f38ae8c1c61edc35b1ca44f5dcf8eb000e243e17043d430f32",
+      "rows": 155
+    },
+    "species-validation.json": {
+      "sha256": "030ef0c9742338d43411b3210dc6156563e53d27ae30937f363b31963cafac6a"
+    },
+    "species.csv": {
+      "sha256": "4d552e56cf76b99685533f316165bda49297f19259a2572019090ea4467ebdd9",
+      "rows": 1399
+    }
+  }
+}

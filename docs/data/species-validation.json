@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "release": "1.0.0",
+  "checked_on": "2026-12-11",
+  "catalog_ids": 1399,
+  "monitoring_component": "1.2.0",
+  "checks": {
+    "monitoring_manifest_checksums_and_counts": "passed",
+    "unique_catalog_ids_and_link_integrity": "passed",
+    "reviewed_coordinate_pairs_and_regional_bounds": "passed",
+    "mapped_ecoregion_ids_and_case_event_ids": "passed",
+    "image_source_credit_and_license_metadata": "passed"
+  },
+  "documented_scope": [
+    "Published inventory names include historical and open identifications.",
+    "Modeled ecoregions remain separate from documented localities.",
+    "Pla Khae cases have unresolved species identification."
+  ]
+}

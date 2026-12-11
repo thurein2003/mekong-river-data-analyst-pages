@@ -53,3 +53,19 @@ Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analy
 - Made with [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). The basin outline uses [World Bank Major River Basins of the World](https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world). The regional river network uses [ADB Environment Operations Center and FAO data via Open Development Mekong](https://data.opendevelopmentmekong.net/en/dataset/greater-mekong-subregion-rivers). The World Bank and river network layers use CC BY 4.0. Geographic layers have been simplified and cropped for this site.
 - The approximate named localities use [GeoNames](https://www.geonames.org/about.html), CC BY 4.0.
 - Leaflet 1.9.4, Leaflet.markercluster 1.5.3 and Inter 5.2.6 are bundled with [their license notices](docs/assets/vendor).
+
+## Fish catalog
+
+The [Fish page](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish.html) opens with the reported Pla Khae case, an anatomical schematic, original photo links, and monitoring context. The catalog supports common, scientific, local and historical names. The country selector uses documented basin localities. Individual profiles link to the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) and identify source gaps.
+
+The [species component v1.0.0](https://thurein2003.github.io/mekong-river-data-analyst-pages/data/mekong-species-v1.0.0.zip) is linked to monitoring v1.2.0. [Data dictionary](SPECIES_DATA_DICTIONARY.md) · [Species source catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=species)
+
+To regenerate the checklist and coarse spatial layers, obtain the original archives at the cited DOIs and extract the publisher files. Run this from the repository root with openpyxl, pyshp and Shapely 2 installed.
+
+```sh
+python3 tools/import_species_inventory.py brfs_a_2401018_sm2785.xlsx updated_fish_distribution.xlsx path/to/Basins
+python3 tools/import_fishbase_traits.py species.parquet comnames.parquet
+python3 tools/build_species_release.py --version 1.0.0 --date 2026-12-11
+```
+
+The FishBase exporter uses DuckDB with the [v24.07 parquet snapshot](https://source.coop/cboettig/fishbase), limited to exact catalog names. The last command validates joins and media metadata, exports the profile tables, and packages the release. The downloadable manifest records row counts and SHA-256 values. Review the species-photo credits, current assessment sources, and locality precision before changing the curated inputs in `docs/data/species-profiles.json` or `docs/data/species-images.json`.
