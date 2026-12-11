@@ -1,7 +1,9 @@
+import {locale, t} from './language.js';
+
 export const countries = {MM: 'Myanmar', TH: 'Thailand', CN: 'China', LA: 'Laos', KH: 'Cambodia', VN: 'Vietnam'};
 export const byId = id => document.getElementById(id);
-export const count = value => new Intl.NumberFormat('en').format(value);
-export const countryLabel = value => value.split('|').filter(Boolean).map(code => countries[code] || code).join(', ');
+export const count = value => new Intl.NumberFormat(locale()).format(value);
+export const countryLabel = value => value.split('|').filter(Boolean).map(code => t(countries[code] || code)).join(', ');
 export const label = value => value ? value.replaceAll('_', ' ').replace(/^[a-z]/, char => char.toUpperCase()) : '';
 
 export function element(tag, text, className) {
@@ -75,17 +77,21 @@ export async function recordsFor(release, key) {
 
 export async function releaseInfo() {
   const release = await (await fetchFile('data/release.json')).json();
-  for (const node of document.querySelectorAll('[data-release]')) {
-    node.textContent = `Dataset v${release.version} · ${release.release_date}`;
+  function stamp() {
+    for (const node of document.querySelectorAll('[data-release]')) {
+      node.textContent = `${t('Dataset')} v${release.version} · ${release.release_date}`;
+    }
   }
+  document.addEventListener('mekong-language', stamp);
+  stamp();
   return release;
 }
 
 export function options(select, values, {all = 'All', preferred = ''} = {}) {
   const prior = select.value || preferred;
   select.replaceChildren();
-  if (all != null) select.add(new Option(all, ''));
-  for (const [value, text] of values) select.add(new Option(text, value));
+  if (all != null) select.add(new Option(t(all), ''));
+  for (const [value, text] of values) select.add(new Option(t(text), value));
   if ([...select.options].some(option => option.value === prior)) select.value = prior;
   select.disabled = !values.length;
 }
@@ -95,7 +101,7 @@ export function tablePanel(table, pager, columns, pageSize = 12) {
     table.replaceChildren();
     pager.replaceChildren();
     if (!rows.length) {
-      table.append(element('p', 'No public records match the selected filters.', 'empty'));
+      table.append(element('p', t('No public records match the selected filters.'), 'empty'));
       return;
     }
     const pages = Math.ceil(rows.length / pageSize);
@@ -103,7 +109,7 @@ export function tablePanel(table, pager, columns, pageSize = 12) {
     const tab = element('table');
     const headings = element('tr');
     for (const [heading] of columns) {
-      const cell = element('th', heading);
+      const cell = element('th', t(heading));
       cell.scope = 'col';
       headings.append(cell);
     }
@@ -125,8 +131,8 @@ export function tablePanel(table, pager, columns, pageSize = 12) {
     tab.append(body);
     table.append(tab);
     if (pages > 1) {
-      const previous = element('button', 'Previous', 'button');
-      const next = element('button', 'Next', 'button');
+      const previous = element('button', t('Previous'), 'button');
+      const next = element('button', t('Next'), 'button');
       previous.type = next.type = 'button';
       previous.disabled = current === 0;
       next.disabled = current === pages - 1;

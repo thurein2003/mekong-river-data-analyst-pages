@@ -10,28 +10,23 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a>
-      <nav aria-label="Main navigation"><a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a><a href="fish-documentary.html">Fish Documentary</a><a href="sources.html" aria-current="page">Data Sources</a></nav>
-    </div>
-  </header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a><a href="map.html">Interactive Map</a><a href="sources.html" aria-current="page">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button></div></div></header>
   <main id="main" class="container sources-main">
     <header class="source-header"><p class="eyebrow">Mekong–Lancang basin</p><h1>Data Sources</h1><p>Search publishers and original records. Coverage describes the locations represented by the records. Access and verification status show what could be inspected.</p><p class="release-label" data-release>Public data release</p></header>
     <section class="chart-panel catalog" aria-label="Search source catalog">
       <form class="filters source-filters" id="source-filters" aria-label="Filter source catalog">
-        <label>Search sources<input type="search" id="source-search" placeholder="Publisher, title, place, or source ID"></label>
-        <label>Collection<select id="source-collection"><option value="">All sources</option><option value="release">Dataset release</option><option value="documentary">Fish documentary</option></select></label>
-        <label>Country covered<select id="source-country"></select></label>
-        <label>Source status<select id="source-status"></select></label>
+        <label><span class="filter-label">Search sources</span><input type="search" id="source-search" placeholder="Publisher, title, place, or source ID" data-placeholder="Publisher, title, place, or source ID"></label>
+        <label><span class="filter-label">Collection</span><select id="source-collection"><option value="">All sources</option><option value="release">Dataset release</option><option value="documentary">Fish documentary</option></select></label>
+        <label><span class="filter-label">Country covered</span><select id="source-country"></select></label>
+        <label><span class="filter-label">Source status</span><select id="source-status"></select></label>
         <button class="button reset" id="source-reset" type="button">Reset filters</button>
       </form>
       <div class="records-actions catalog-actions"><p class="chart-context" id="source-count" aria-live="polite">Loading the source catalog…</p><button class="button" id="source-download" type="button">Download filtered CSV</button></div>
-      <p id="source-warning" class="empty" role="status" hidden>The documentary references could not load. The release catalog remains available.</p>
+      <p id="source-warning" class="empty" role="status" hidden>Some supporting references could not load. The release catalog remains available.</p>
       <div id="source-table" class="table-scroll"></div><div id="source-pagination" class="pager"></div>
       <noscript><p class="empty">Enable JavaScript to search the catalog. <a href="data/sources.csv" download>Download the full source catalog</a>.</p></noscript>
     </section>
-    <section class="reuse reveal" aria-labelledby="reuse-title"><h2 id="reuse-title">Reuse and attribution</h2><p>The public measurement tables contain normalized publisher data. The fish and news indexes contain dates, locations, evidence labels, and publisher links.</p><ul id="license-list"></ul><p><a href="data/sources.csv" download>Download the release source catalog</a> · <a href="data/documentary-sources.csv" download>Download documentary references</a> · <a href="data/release.json">Release manifest and checksums</a></p></section>
+    <section class="reuse reveal" aria-labelledby="reuse-title"><h2 id="reuse-title">Reuse and attribution</h2><p>The public measurement tables contain normalized publisher data. The fish and news indexes contain dates, locations, evidence labels, and publisher links.</p><ul id="license-list"></ul><p><a href="data/sources.csv" download>Download the release source catalog</a> · <a href="data/documentary-sources.csv" download>Download documentary references</a> · <a href="data/map-sources.csv" download>Map and standards references</a> · <a href="data/release.json">Release manifest and checksums</a></p></section>
   </main>
   <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="./">Return to dashboard</a></div></footer>
 </body>

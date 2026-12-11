@@ -1,0 +1,41 @@
+import { translations } from './translations.js';
+
+const key = 'mekong-language';
+const locales = {en: 'en', my: 'my', th: 'th'};
+let language = 'en';
+try { language = localStorage.getItem(key) || 'en'; } catch { /* Local storage can be disabled. */ }
+if (!(language in locales)) language = 'en';
+
+export const t = value => translations[value]?.[language] || value;
+export const locale = () => locales[language];
+
+function apply() {
+  document.documentElement.lang = locale();
+  for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
+  for (const node of document.querySelectorAll('[data-placeholder]')) node.placeholder = t(node.dataset.placeholder);
+  for (const button of document.querySelectorAll('[data-language]')) button.setAttribute('aria-pressed', String(button.dataset.language === language));
+  const heading = document.querySelector('h1[data-i18n]');
+  if (heading) document.title = heading.textContent;
+  for (const summary of document.querySelectorAll('[data-translated-summary]')) summary.hidden = language === 'en';
+}
+
+function setup() {
+  const tags = 'a,h1,h2,h3,nav a,.button,.main-nav a,.eyebrow,summary,.filter-label,.site-lead,.question,.introduction,.brand-subtitle,legend,.style-option,.map-label,.status-copy,.chart-method';
+  for (const node of document.querySelectorAll(tags)) {
+    if (!node.hasAttribute('data-i18n') && !node.children.length && translations[node.textContent.trim()]) {
+      node.dataset.i18n = node.textContent.trim();
+    }
+  }
+  for (const button of document.querySelectorAll('[data-language]')) {
+    button.addEventListener('click', () => {
+      language = button.dataset.language;
+      try { localStorage.setItem(key, language); } catch { /* The current page still translates. */ }
+      apply();
+      document.dispatchEvent(new Event('mekong-language'));
+    });
+  }
+  apply();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, {once: true});
+else setup();

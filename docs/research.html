@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare verified Mekong water measurements and documented fish evidence.">
+  <title>Research &amp; Analysis | Mekong River Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/plotly-cartesian-3.4.0.min.js"></script>
+  <script type="module" src="assets/research.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a><a href="map.html">Interactive Map</a><a href="sources.html">Data Sources</a><a href="research.html" aria-current="page">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button></div></div></header>
+  <main id="main" class="container sources-main">
+    <header class="source-header"><h1>Research &amp; Analysis</h1><p class="site-lead">Explore measured relationships, distributions, monitoring coverage and categories in the released records.</p><p class="release-label" data-release>Public data release</p></header>
+    <aside class="feature-link"><a href="fish-documentary.html" data-i18n="Understanding the Mekong Zombie Fish">Understanding the Mekong Zombie Fish</a><p class="site-lead">Species identification, photographs, reported laboratory findings and scientific references.</p></aside>
+    <form class="filters analysis-filter" id="research-filters" aria-label="Research water filters">
+      <label><span class="filter-label">Country</span><select id="research-country"></select></label>
+      <label><span class="filter-label">River or catchment</span><select id="research-river"></select></label>
+      <label><span class="filter-label">From</span><input type="date" id="research-from"></label>
+      <label><span class="filter-label">To</span><input type="date" id="research-to"></label>
+      <label><span class="filter-label">Parameter</span><select id="research-parameter"></select></label>
+      <details class="extra-filters"><summary>More filters</summary>
+        <div class="extra-grid">
+          <label><span class="filter-label">Material</span><select id="research-matrix"></select></label>
+          <label><span class="filter-label">Unit</span><select id="research-unit"></select></label>
+          <label><span class="filter-label">Horizontal-axis parameter</span><select id="research-x"></select></label>
+        </div>
+      </details>
+    </form>
+    <div class="analysis-grid">
+      <section id="relationships" class="reveal">
+        <h2>Water chemistry relationships</h2>
+        <p class="chart-method">Pairs share a source, station, sample ID, material and record type. The scatter plot uses quantified pairs and counts pairs excluded because of limits or missing values.</p>
+        <div class="chart-panel">
+          <p class="chart-context" id="relationship-count" aria-live="polite">Loading records…</p>
+          <p class="chart-reference" id="relationship-reference"></p>
+          <div class="plot" id="relationship-plot" role="img" aria-label="Chart of released records" hidden></div>
+          <div class="empty" id="relationship-empty" role="status" hidden></div>
+          <details class="records" id="relationship-records">
+            <summary>Chart actions and records</summary>
+            <div class="records-inner">
+              <div class="records-actions"><p id="relationship-rows"></p><button class="button" type="button" id="relationship-download" disabled>Download filtered CSV</button><button class="button" type="button" id="relationship-image" disabled>Export chart PNG</button></div>
+              <div class="table-scroll" id="relationship-table"></div><div id="relationship-pagination" class="pager"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="distributions" class="reveal">
+        <h2>Measurement distributions</h2>
+        <p class="chart-method">Boxes summarize quantified results by river. Reporting limits remain available in source rows and are excluded from quartiles.</p>
+        <div class="chart-panel">
+          <p class="chart-context" id="distribution-count" aria-live="polite">Loading records…</p>
+          <p class="chart-reference" id="distribution-reference"></p>
+          <div class="plot" id="distribution-plot" role="img" aria-label="Chart of released records" hidden></div>
+          <div class="empty" id="distribution-empty" role="status" hidden></div>
+          <details class="records" id="distribution-records">
+            <summary>Chart actions and records</summary>
+            <div class="records-inner">
+              <div class="records-actions"><p id="distribution-rows"></p><button class="button" type="button" id="distribution-download" disabled>Download filtered CSV</button><button class="button" type="button" id="distribution-image" disabled>Export chart PNG</button></div>
+              <div class="table-scroll" id="distribution-table"></div><div id="distribution-pagination" class="pager"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="monitoring-coverage" class="reveal">
+        <h2>Monitoring coverage over time</h2>
+        <p class="chart-method">Each record contributes to its sampling year or the year its sampling window starts. Empty cells have zero records in this selection.</p>
+        <div class="chart-panel">
+          <p class="chart-context" id="heatmap-count" aria-live="polite">Loading records…</p>
+          <p class="chart-reference" id="heatmap-reference"></p>
+          <div class="plot" id="heatmap-plot" role="img" aria-label="Chart of released records" hidden></div>
+          <div class="empty" id="heatmap-empty" role="status" hidden></div>
+          <details class="records" id="heatmap-records">
+            <summary>Chart actions and records</summary>
+            <div class="records-inner">
+              <div class="records-actions"><p id="heatmap-rows"></p><button class="button" type="button" id="heatmap-download" disabled>Download filtered CSV</button><button class="button" type="button" id="heatmap-image" disabled>Export chart PNG</button></div>
+              <div class="table-scroll" id="heatmap-table"></div><div id="heatmap-pagination" class="pager"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="fish-categories" class="reveal">
+        <h2>Reported signs and fish names</h2>
+        <p class="chart-method">Counts are for distinct reports. An event can have several signs. Pla Khae is a reported local name with species identity unresolved in these sources.</p>
+        <div class="chart-panel"><form class="filters news-filters" aria-label="Fish category"><label><span class="filter-label">Chart category</span><select id="categories-mode"></select></label></form>
+          <p class="chart-context" id="categories-count" aria-live="polite">Loading records…</p>
+          <p class="chart-reference" id="categories-reference"></p>
+          <div class="plot" id="categories-plot" role="img" aria-label="Chart of released records" hidden></div>
+          <div class="empty" id="categories-empty" role="status" hidden></div>
+          <details class="records" id="categories-records">
+            <summary>Chart actions and records</summary>
+            <div class="records-inner">
+              <div class="records-actions"><p id="categories-rows"></p><button class="button" type="button" id="categories-download" disabled>Download filtered CSV</button><button class="button" type="button" id="categories-image" disabled>Export chart PNG</button></div>
+              <div class="table-scroll" id="categories-table"></div><div id="categories-pagination" class="pager"></div>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a></div></footer>
+</body>
+</html>

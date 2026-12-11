@@ -47,3 +47,8 @@
   .comparison-grid { grid-template-columns: minmax(0,1fr); }
   .chapter { padding-block: 1.75rem; }
 }
+
+.documentary-hero { background: var(--pale); }
+.chapter h2 { color: var(--ink); font-family: Inter, system-ui, sans-serif; font-weight: 700; }
+.feature-hero h1 { max-width: 13ch; }
+@media (max-width: 800px) { .feature-hero h1 { max-width: 20ch; } }

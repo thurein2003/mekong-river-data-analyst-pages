@@ -1,23 +1,33 @@
+import {t} from './language.js';
 import {byId, count, countries, countryLabel, downloadCSV, element, fetchFile, label, link, options, parseCSV, recordsFor, releaseInfo, tablePanel} from './common.js';
 
 const normalize = string => string.normalize('NFKD').toLocaleLowerCase();
 try {
   const release = await releaseInfo();
-  const [releaseRows, references] = await Promise.all([
-    recordsFor(release, 'sources'),
-    fetchFile('data/documentary-sources.csv').then(async response => parseCSV(await response.text())).catch(error => {
+  async function supplemental(file) {
+    try {
+      return parseCSV(await (await fetchFile(`data/${file}.csv`)).text());
+    } catch (error) {
       console.error(error);
       byId('source-warning').hidden = false;
       return [];
-    }),
+    }
+  }
+  const [releaseRows, references, spatial] = await Promise.all([
+    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'),
   ]);
-  const rows = [...releaseRows, ...references];
+  const rows = [...releaseRows, ...references, ...spatial];
   const collection = byId('source-collection');
-  if (new URLSearchParams(location.search).get('collection') === 'documentary') collection.value = 'documentary';
-  const isDocumentary = row => row.release_source_id.startsWith('documentary:');
+  const wanted = new URLSearchParams(location.search).get('collection');
+  const catalogue = row => row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : 'release';
   const search = byId('source-search'), country = byId('source-country'), status = byId('source-status');
-  options(country, Object.entries(countries), {all: 'All countries'});
-  options(status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
+  function labels() {
+    options(collection, [['release', 'Dataset release'], ['documentary', 'Fish documentary'], ['gis', 'Map and standards']], {all: 'All sources'});
+    options(country, Object.entries(countries), {all: 'All countries'});
+    options(status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
+  }
+  labels();
+  if (['release', 'documentary', 'gis'].includes(wanted)) collection.value = wanted;
   const show = tablePanel(byId('source-table'), byId('source-pagination'), [
     ['Title and publisher', row => {
       const cell = element('div');
@@ -31,8 +41,8 @@ try {
     }],
     ['Access and verification', row => {
       const cell = element('div');
-      cell.append(element('span', row.status, row.license ? 'source-status open' : 'source-status'),
-        element('span', (isDocumentary(row) ? row.access_status : label(row.access_status)) || 'Access status not recorded', 'subline'));
+      cell.append(element('span', t(row.status), row.license ? 'source-status open' : 'source-status'),
+        element('span', (catalogue(row) === 'release' ? label(row.access_status) : row.access_status) || 'Access status not recorded', 'subline'));
       return cell;
     }],
     ['Reuse', row => row.license ? link(row.license_url, row.license) : 'Source reference'],
@@ -41,14 +51,15 @@ try {
   const index = rows.map(row => [row, normalize(`${row.release_source_id} ${row.title} ${row.publisher} ${row.coverage} ${countryLabel(row.country_codes)} ${row.source_language} ${row.status}`)]);
   let filtered = [];
   function draw() {
-    const scope = rows.filter(row => !collection.value || (collection.value === 'documentary') === isDocumentary(row));
+    const inScope = row => !collection.value || collection.value === catalogue(row);
+    const scopeCount = rows.filter(inScope).length;
     const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     filtered = index.filter(([row, text]) => terms.every(term => text.includes(term)) &&
-      (!collection.value || (collection.value === 'documentary') === isDocumentary(row)) &&
+      inScope(row) &&
       (!country.value || row.country_codes.split('|').includes(country.value)) &&
       (!status.value || status.value === row.status)).map(([row]) => row);
     show(filtered);
-    byId('source-count').textContent = `${count(filtered.length)} of ${count(scope.length)} sources · Dataset v${release.version} · ${count(references.length)} documentary references`;
+    byId('source-count').textContent = `${count(filtered.length)}  ${t('of')} ${count(scopeCount)} ${t('sources')} · v${release.version}`;
     byId('source-download').disabled = !filtered.length;
   }
   collection.addEventListener('change', draw);
@@ -63,6 +74,7 @@ try {
     item.append(link(row.source_url, row.title), document.createTextNode(' · '), link(row.license_url, row.license), element('span', row.attribution, 'subline'));
     byId('license-list').append(item);
   }
+  document.addEventListener('mekong-language', () => {labels(); draw();});
   draw();
 } catch (error) {
   console.error(error);

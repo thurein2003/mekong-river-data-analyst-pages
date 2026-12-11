@@ -23,7 +23,7 @@ The release manifest records the counts and SHA-256 for each public CSV. The [Da
 - [Bijiang River workbook](https://doi.org/10.17632/mm6mm82wnt.1), Li et al. CC BY 4.0.
 - [Lao catchment measurements](https://doi.org/10.23708/1YZQHH), Ribolzi et al. CC BY 4.0 with credit to M-TROPICS CZO, IRD, INSU and OMP. Related publication [Boithias et al.](https://doi.org/10.5194/essd-14-2883-2022).
 - [Nong Khai photograph](https://commons.wikimedia.org/wiki/File:Mekong_in_Nong_Khai_4.jpg), Christophe95. CC BY-SA 4.0. The browser presents a CSS crop of the unmodified source image.
-- Plotly.js Basic 3.4.0. [MIT license](docs/assets/plotly-LICENSE.txt).
+- Plotly.js Cartesian 3.4.0. [MIT license](docs/assets/plotly-LICENSE.txt).
 
 ## Fish documentary
 
@@ -34,3 +34,22 @@ The [documentary catalog](https://thurein2003.github.io/mekong-river-data-analys
 - [Vietnamese Mekong tributary survey, figure 2, photograph 35](https://doi.org/10.32508/stdjns.v6i2.1121), Hoang Duc Huy, Hung Manh Pham and Ngan Trong Tran (2022). CC BY 4.0. The WebP extract isolates the pictured <em>Bagarius vegrandis</em> and removes part of the adjacent panel.
 - [Natural Earth basemap](https://www.naturalearthdata.com/about/terms-of-use/). Public domain. Specimen locations are transcribed from [Ng & Kottelat’s taxonomic treatment](https://treatment.plazi.org/id/0E51927E-FFF0-7000-95B9-FD23B2DAF8F9).
 - Submitted photo provenance and publication rights are unresolved. The original and its interactive review are retained in the local research workspace. Public case photographs are linked to the publishers.
+
+
+## GIS, scientific charts and language controls
+
+Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) or [research charts](https://thurein2003.github.io/mekong-river-data-analyst-pages/research.html). The site runs on GitHub Pages without a build or API key. The language selector remembers English, Burmese or Thai locally. Translations cover navigation, dashboard controls and summaries. Publisher data, source citations and the English documentary body retain their original wording.
+
+- The map search covers the public location index and published geographic layers. Only source-cited station and voucher coordinates are pinned precisely. Red fish markers represent the named Hat Kham and Jinghong localities. The cited reports lack exact fish-event coordinates. The other unpositioned records remain searchable. Each station detail displays one identified example result and links to the original measurement and location references.
+- Use `python3 tools/export_map_records.py /path/to/reviewed/mekong-data-VERSION.zip` after running the public release exporter. The command takes the reviewed redistribution archive and matches its site metadata to the public environmental and fish rows. It writes `docs/data/map-records.json`.
+- Use `python3 tools/export_map_boundaries.py --cache-dir /path/to/geography-cache` to rebuild the regional overlays with pyshp 3.0.3 and Shapely 2.0.7. Published GIS and benchmark metadata are in `docs/data/map-sources.csv`. The offline terrain background is a Web Mercator crop of Natural Earth 1:50m Shaded Relief v3.2.0, covering 67–134°E and 5°S–46°N.
+- Water trend lines connect quantified values in consecutive published Office 1 sampling rounds. Triangles locate the original reporting limit. Scatter points use quantified pairs with matching source, station, sample, material and record type. Distribution quartiles exclude censored results. The coverage heatmap uses one reporting year per row based on the sample date or start of a sampling window.
+- PCD reference lines apply only to matching Thai source, analyte, material and units. Sediment arsenic also requires a dry-weight basis. The site links to the pertinent PCD reference and leaves jurisdiction-specific interpretation to staff.
+- `docs/data/fish-categories.csv` links reviewed sign descriptions and local fish names to four public fish-event IDs. The categories can overlap and are counted by event. The reported Pla Khae name has unresolved species identification. Review those joins and citations when refreshing a release.
+
+### Map and interface attribution
+
+- Standard basemap © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), served under the [OSM tile usage policy](https://operations.osmfoundation.org/policies/tiles/).
+- Made with [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/). The basin outline uses [World Bank Major River Basins of the World](https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world). The regional river network uses [ADB Environment Operations Center and FAO data via Open Development Mekong](https://data.opendevelopmentmekong.net/en/dataset/greater-mekong-subregion-rivers). The World Bank and river network layers use CC BY 4.0. Geographic layers have been simplified and cropped for this site.
+- The approximate named localities use [GeoNames](https://www.geonames.org/about.html), CC BY 4.0.
+- Leaflet 1.9.4, Leaflet.markercluster 1.5.3 and Inter 5.2.6 are bundled with [their license notices](docs/assets/vendor).

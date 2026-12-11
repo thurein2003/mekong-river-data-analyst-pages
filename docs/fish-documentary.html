@@ -7,20 +7,12 @@
   <title>Understanding the Mekong Zombie Fish | Mekong River Research</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/documentary.css">
-  <script defer src="assets/plotly-3.4.0.min.js"></script>
+  <script defer src="assets/plotly-cartesian-3.4.0.min.js"></script>
   <script type="module" src="assets/documentary.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a>
-      <nav aria-label="Main navigation">
-        <a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a>
-        <a href="fish-documentary.html" aria-current="page">Fish Documentary</a><a href="sources.html">Data Sources</a>
-      </nav>
-    </div>
-  </header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a><a href="map.html">Interactive Map</a><a href="sources.html">Data Sources</a><a href="research.html" aria-current="page">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button></div></div></header>
   <main id="main">
     <div class="documentary-hero">
       <div class="container feature-hero">
@@ -53,6 +45,11 @@
         </nav>
       </aside>
       <article class="documentary">
+        <aside class="note-box translated-summary" data-translated-summary hidden>
+          <h2>Documentary summary</h2>
+          <p data-i18n="documentary-summary"></p>
+          <p data-i18n="documentary-language"></p>
+        </aside>
         <section id="identification" class="chapter">
           <h2>Species identification and natural appearance</h2>
           <p class="chapter-lead">The scientific identity of the fish in the submitted image is unresolved.</p>
@@ -91,7 +88,7 @@
           <h2>Natural habitat and geographic distribution</h2>
           <p><i>B. lica</i> is reported near the bed of large rivers, including boulder habitats and fast rapids. The original description of <i>B. vegrandis</i> lists specimens from the Mekong main channel, backwaters and tributaries. The Kunming Institute of Zoology also records the species in China’s Lancang. The Vietnamese Mekong tributary survey records both <i>B. vegrandis</i> and <i>B. lica</i>. Myanmar records from the Irrawaddy and Salween systems refer to different drainages and cannot establish a Myanmar Mekong locality. <a href="https://www.fishbase.se/summary/23314">FishBase ecology</a> · <a href="https://treatment.plazi.org/id/0E51927E-FFF0-7000-95B9-FD23B2DAF8F9">Type localities</a> · <a href="https://kiz.cas.cn/xwzx/kydt/202506/t20250625_7874635.html">Kunming Institute</a> · <a href="https://doi.org/10.32508/stdjns.v6i2.1121">Vietnamese survey</a>.</p>
           <div class="chart-panel">
-            <form class="filters map-filters" id="map-filters" aria-label="Specimen map filters"><label>Collection country<select id="map-country"></select></label></form>
+            <form class="filters map-filters" id="map-filters" aria-label="Specimen map filters"><label><span class="filter-label">Collection country</span><select id="map-country"></select></label></form>
             <p class="chart-context" id="map-count" aria-live="polite">Loading voucher localities…</p>
             <div class="plot" id="map-plot" role="img" aria-label="Map of Bagarius vegrandis specimen collection localities" hidden></div>
             <div class="empty" id="map-empty" role="status" hidden></div>
@@ -143,42 +140,38 @@
           <h3 class="documentary-chart-title">Arsenic by station and sampling window</h3>
           <p class="figure-note">Each marker is one released arsenic record. Open triangles show the reporting limit for below-detection rows. Thailand’s Office 1 records are matched to the original reports. China’s Bijiang surface-water results are published station summaries. Material and unit are filtered separately.</p>
           <div class="chart-panel">
-          <form id="water-filters" class="filters" aria-label="Water quality filters">
-            <label>Country<select id="water-country"></select></label>
-            <label>Material<select id="water-matrix"></select></label>
-            <label>River or catchment<select id="water-river"></select></label>
-            <label>Station<select id="water-site"></select></label>
-            <select id="water-parameter" aria-label="Parameter" hidden></select>
-            <label>Unit<select id="water-unit"></select></label>
-            <label>From<input id="water-from" type="date"></label>
-            <label>To<input id="water-to" type="date"></label>
-            <button class="button reset" type="button" id="water-reset">Reset filters</button>
+          <form id="water-filters" class="filters" aria-label="Water filters">
+            <label><span class="filter-label">Country</span><select id="water-country"></select></label>
+            <label><span class="filter-label">River or catchment</span><select id="water-river"></select></label>
+            <label><span class="filter-label">Station</span><select id="water-site"></select></label>
+            <label><span class="filter-label">From</span><input id="water-from" type="date"></label>
+            <label><span class="filter-label">To</span><input id="water-to" type="date"></label><select id="water-parameter" aria-label="Parameter" hidden></select>
+            <details class="extra-filters"><summary>More filters</summary><div class="extra-grid"><label><span class="filter-label">Material</span><select id="water-matrix"></select></label><label><span class="filter-label">Unit</span><select id="water-unit"></select></label><div class="filter-actions"><button class="button" type="button" id="water-reset">Reset filters</button></div></div></details>
           </form>
-          <p class="chart-context" id="water-count" aria-live="polite">Loading measurements…</p>
+          <p id="water-reference" class="chart-reference"></p><p class="chart-context" id="water-count" aria-live="polite">Loading measurements…</p>
           <div class="plot" id="water-plot" role="img" aria-label="Timeline of station measurements" hidden></div>
           <div class="empty" id="water-empty" role="status" hidden></div>
           <details class="records" id="water-records">
-            <summary>View source records</summary>
-            <div class="records-inner"><div class="records-actions"><p id="water-rows"></p><button class="button" type="button" id="water-download">Download filtered CSV</button></div><div class="table-scroll" id="water-table"></div><div id="water-pagination" class="pager"></div></div>
+            <summary>Chart actions and records</summary>
+            <div class="records-inner"><div class="records-actions"><p id="water-rows"></p><button class="button" type="button" id="water-download" disabled>Download filtered CSV</button><button class="button" type="button" id="water-image" disabled>Export chart PNG</button></div><div class="table-scroll" id="water-table"></div><div id="water-pagination" class="pager"></div></div>
           </details>
         </div>
           <p class="figure-note">For the November 2026 Nong Khai monitoring report and availability, see the <a href="https://epo09.pcd.go.th/th/news/detail/194560">Office 9 publisher record</a> or search the <a href="sources.html">Data Sources catalog</a>. <a href="data/environmental.csv" download>Download the complete environmental table</a>.</p>
           <h3 class="documentary-chart-title">Fish events involving visible abnormalities</h3>
           <p class="figure-note">One record per distinct event in this subset of the public index. Evidence labels belong to the cited record. Undated reports appear in the table. The chronology above includes additional reporting, which can describe more than one specimen.</p>
           <div class="chart-panel">
-          <form id="fish-filters" class="filters fish-filters" aria-label="Fish observation filters">
-            <label>Country<select id="fish-country"></select></label>
-            <label>Evidence status<select id="fish-status"></select></label>
-            <label>From<input id="fish-from" type="date"></label>
-            <label>To<input id="fish-to" type="date"></label>
-            <button class="button reset" type="button" id="fish-reset">Reset filters</button>
+          <form id="fish-filters" class="filters" aria-label="Fish filters">
+            <label><span class="filter-label">Country</span><select id="fish-country"></select></label>
+            <label><span class="filter-label">From</span><input id="fish-from" type="date"></label>
+            <label><span class="filter-label">To</span><input id="fish-to" type="date"></label>
+            <details class="extra-filters"><summary>More filters</summary><div class="extra-grid"><label><span class="filter-label">Evidence status</span><select id="fish-status"></select></label><div class="filter-actions"><button class="button" type="button" id="fish-reset">Reset filters</button></div></div></details>
           </form>
           <p class="chart-context" id="fish-count" aria-live="polite">Loading fish events…</p>
           <div class="plot" id="fish-plot" role="img" aria-label="Timeline of distinct fish observation records" hidden></div>
           <div class="empty" id="fish-empty" role="status" hidden></div>
           <details class="records" id="fish-records">
-            <summary>View source records</summary>
-            <div class="records-inner"><div class="records-actions"><p id="fish-rows"></p><button class="button" type="button" id="fish-download">Download filtered CSV</button></div><div class="table-scroll" id="fish-table"></div><div id="fish-pagination" class="pager"></div></div>
+            <summary>Chart actions and records</summary>
+            <div class="records-inner"><div class="records-actions"><p id="fish-rows"></p><button class="button" type="button" id="fish-download" disabled>Download filtered CSV</button><button class="button" type="button" id="fish-image" disabled>Export chart PNG</button></div><div class="table-scroll" id="fish-table"></div><div id="fish-pagination" class="pager"></div></div>
           </details>
         </div>
           <p class="figure-note"><a href="./#news">Explore news articles and mentions separately</a> · <a href="./#fish-health">See the full fish-event index</a> · <a href="data/fish-events.csv" download>Download the event index</a>.</p>

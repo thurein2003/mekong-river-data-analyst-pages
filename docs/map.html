@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Mekong monitoring stations, documented fish locations and basin geography.">
+  <title>Interactive Map | Mekong River Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="assets/map.css">
+  <script defer src="assets/vendor/leaflet.js"></script>
+  <script defer src="assets/vendor/leaflet.markercluster.js"></script>
+  <script type="module" src="assets/map.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a><a href="map.html" aria-current="page">Interactive Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button></div></div></header>
+  <main id="main" class="container sources-main">
+    <header class="source-header"><h1>Mekong–Lancang research map</h1><p class="site-lead">Search mapped and unpositioned records. Fish markers show the named locality when an exact observation point is unavailable.</p><p class="release-label" data-release>Public data release</p></header>
+    <div id="map-workspace" class="map-workspace">
+      <div class="map-toolbar">
+        <form id="location-search" role="search">
+          <input type="search" id="location-query" placeholder="Find a place, station or river" data-placeholder="Find a place, station or river" aria-label="Find a place, station or river">
+          <button class="button primary" type="submit">Search</button>
+        </form>
+        <button class="button" type="button" id="map-reset">Basin view</button>
+        <button class="button" type="button" id="map-fullscreen">Fullscreen</button>
+        <details class="map-layers" id="layer-selector">
+          <summary class="button">Map layers</summary>
+          <div class="map-layer-menu">
+            <fieldset><legend>Basemap</legend>
+              <label><input type="radio" name="basemap" value="standard" checked><span class="style-option">Standard</span></label>
+              <label><input type="radio" name="basemap" value="terrain"><span class="style-option">Terrain</span></label>
+            </fieldset>
+            <fieldset><legend>Data layers</legend>
+              <label><input type="checkbox" value="station" checked><span class="style-option">Monitoring stations</span></label>
+              <label><input type="checkbox" value="fish" checked><span class="style-option">Documented fish observations</span></label>
+              <label><input type="checkbox" value="specimen"><span class="style-option">Specimen locations</span></label>
+              <label><input type="checkbox" value="country" checked><span class="style-option">Countries</span></label>
+              <label><input type="checkbox" value="province" checked><span class="style-option">Provinces and states</span></label>
+              <label><input type="checkbox" value="basin" checked><span class="style-option">Mekong basin boundary</span></label>
+              <label><input type="checkbox" value="river" checked><span class="style-option">Mekong and tributaries</span></label>
+              <label><input type="checkbox" value="direction" checked><span class="style-option">Upstream and downstream</span></label>
+            </fieldset>
+          </div>
+        </details>
+      </div>
+      <div class="map-body">
+        <div class="map-display">
+          <div id="basin-map" aria-label="Interactive map of Mekong and Lancang basin" tabindex="0"></div>
+          <p id="tile-status" class="map-tile-status" role="status" hidden></p>
+          <div class="map-legend" aria-label="Map symbols">
+            <span><i class="map-symbol station" aria-hidden="true"></i><span class="map-label">Monitoring stations</span></span>
+            <span><i class="map-symbol fish" aria-hidden="true"></i><span class="map-label">Fish locality</span></span>
+            <span><i class="map-symbol specimen" aria-hidden="true"></i><span class="map-label">Specimen locations</span></span>
+          </div>
+        </div>
+        <section class="map-sidebar" aria-labelledby="results-heading">
+          <div class="map-side-title"><h2 id="results-heading">Location records</h2><p id="map-report" aria-live="polite">Loading map records…</p></div>
+          <div id="map-detail" class="map-detail" hidden>
+            <div class="map-detail-top"><h3 id="map-detail-title" tabindex="-1"></h3><button id="map-detail-close" class="button" type="button">Close</button></div>
+            <div id="map-detail-content"></div>
+          </div>
+          <div id="map-results" class="map-results"></div>
+        </section>
+      </div>
+      <div id="map-credits" class="map-credits"></div>
+    </div>
+    <p class="coverage-note"><span data-i18n="Generalized river and administrative layers are for geographic context.">Generalized river and administrative layers are for geographic context.</span> <a href="data/map-records.json" download>Download available records</a> · <a href="data/map-boundaries.json" download>GeoJSON layers</a>.</p>
+    <noscript><p>Enable JavaScript for the map, or download the records and geographic layers above.</p></noscript>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a></div></footer>
+</body>
+</html>
