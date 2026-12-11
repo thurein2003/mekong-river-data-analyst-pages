@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search publication and measurement sources, coverage and access for the Mekong–Lancang public dataset.">
+  <title>Data Sources · Mekong River Research Dashboard</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="assets/sources.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a>
+      <nav aria-label="Main navigation"><a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a><a href="sources.html" aria-current="page">Data Sources</a></nav>
+    </div>
+  </header>
+  <main id="main" class="container sources-main">
+    <header class="source-header"><p class="eyebrow">Mekong–Lancang basin</p><h1>Data Sources</h1><p>Search publishers and original records. Coverage describes the locations represented by the records. Access and verification status show what could be inspected.</p><p class="release-label" data-release>Public data release</p></header>
+    <section class="chart-panel catalog" aria-label="Search source catalog">
+      <form class="filters source-filters" id="source-filters" aria-label="Filter source catalog">
+        <label>Search sources<input type="search" id="source-search" placeholder="Publisher, title, place, or source ID"></label>
+        <label>Country covered<select id="source-country"></select></label>
+        <label>Source status<select id="source-status"></select></label>
+        <button class="button reset" id="source-reset" type="button">Reset filters</button>
+      </form>
+      <div class="records-actions catalog-actions"><p class="chart-context" id="source-count" aria-live="polite">Loading the source catalog…</p><button class="button" id="source-download" type="button">Download filtered CSV</button></div>
+      <div id="source-table" class="table-scroll"></div><div id="source-pagination" class="pager"></div>
+      <noscript><p class="empty">Enable JavaScript to search the catalog. <a href="data/sources.csv" download>Download the full source catalog</a>.</p></noscript>
+    </section>
+    <section class="reuse reveal" aria-labelledby="reuse-title"><h2 id="reuse-title">Reuse and attribution</h2><p>The public measurement tables contain normalized publisher data. The fish and news indexes contain dates, locations, evidence labels, and publisher links.</p><ul id="license-list"></ul><p><a href="data/sources.csv" download>Download the complete catalog</a> · <a href="data/release.json">Release manifest and checksums</a></p></section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="./">Return to dashboard</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "version": "1.2.0",
+  "release_date": "2026-12-11",
+  "edition": "Public dashboard edition",
+  "files": {
+    "water": {
+      "file": "environmental.csv",
+      "rows": 12435,
+      "sha256": "2d084f4daf5ac8d8ba6fa4dd8bf79df726f7a7c14f49bf585092d093721141ff"
+    },
+    "fish": {
+      "file": "fish-events.csv",
+      "rows": 14,
+      "sha256": "21efc7b55e7d8a1fbe66af1bf1a14221f249fe483658ccc8afcc7bd6f289df00"
+    },
+    "news": {
+      "file": "news-mentions.csv",
+      "rows": 100,
+      "sha256": "983bb3a40cbb12c7f0cc1a0e3bb53897870c1c194257a7df0e1490f9004a0bbc"
+    },
+    "sources": {
+      "file": "sources.csv",
+      "rows": 214,
+      "sha256": "86188f6a904eaca9138bc851a55018a802723ba5df2b6b7d72dc93191492d338"
+    }
+  },
+  "article_count": 65,
+  "coverage": {
+    "MM": {
+      "measurements": 0,
+      "fish_events": 1,
+      "articles": 15,
+      "mentions": 16,
+      "water_span": [],
+      "event_span": []
+    },
+    "TH": {
+      "measurements": 2138,
+      "fish_events": 4,
+      "articles": 49,
+      "mentions": 79,
+      "water_span": [
+        "2025-03-19",
+        "2026-08-07"
+      ],
+      "event_span": [
+        "2026-04-21",
+        "2026-11-24"
+      ]
+    },
+    "CN": {
+      "measurements": 896,
+      "fish_events": 1,
+      "articles": 4,
+      "mentions": 7,
+      "water_span": [
+        "2021-01-01",
+        "2022-12-31"
+      ],
+      "event_span": [
+        "2014-07-01",
+        "2014-07-01"
+      ]
+    },
+    "LA": {
+      "measurements": 9401,
+      "fish_events": 3,
+      "articles": 5,
+      "mentions": 5,
+      "water_span": [
+        "2011-05-27",
+        "2021-05-25"
+      ],
+      "event_span": [
+        "2023-06-26",
+        "2026-04-28"
+      ]
+    },
+    "KH": {
+      "measurements": 0,
+      "fish_events": 2,
+      "articles": 1,
+      "mentions": 1,
+      "water_span": [],
+      "event_span": [
+        "2026-03-30",
+        "2026-03-30"
+      ]
+    },
+    "VN": {
+      "measurements": 0,
+      "fish_events": 3,
+      "articles": 0,
+      "mentions": 0,
+      "water_span": [],
+      "event_span": [
+        "2022-05-13",
+        "2022-05-17"
+      ]
+    }
+  }
+}
