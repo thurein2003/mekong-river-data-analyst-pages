@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A scientific documentary on Pla Khae, Mekong catfish identification, photographed abnormalities, and the evidence behind reports of zombie fish.">
+  <title>Understanding the Mekong Zombie Fish | Mekong River Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/documentary.css">
+  <script defer src="assets/plotly-3.4.0.min.js"></script>
+  <script type="module" src="assets/documentary.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="./#water-quality">Water Quality</a><a href="./#fish-health">Fish Health</a>
+        <a href="fish-documentary.html" aria-current="page">Fish Documentary</a><a href="sources.html">Data Sources</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="documentary-hero">
+      <div class="container feature-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Mekong–Lancang field documentary</p>
+          <h1>Understanding the Mekong Zombie Fish</h1>
+          <p class="introduction">What can photographs, laboratory reports and river measurements tell us about the fish locally called Pla Khae <span lang="th">(ปลาแค้)</span>?</p>
+          <div class="hero-actions"><a class="button primary" href="#cases">Read the case records</a><a class="button" href="#datasets">Explore the data</a></div>
+          <p class="release-label" data-release>Public data release</p>
+        </div>
+        <figure class="feature-river">
+          <img src="assets/mekong-nong-khai.jpg" width="4032" height="3024" fetchpriority="high" alt="The Mekong River at dusk from the Nong Khai riverfront">
+          <figcaption>Mekong at Nong Khai, Thailand · <a href="https://commons.wikimedia.org/wiki/File:Mekong_in_Nong_Khai_4.jpg">Christophe95</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="container documentary-layout">
+      <aside class="contents">
+        <nav aria-label="Documentary sections">
+          <a href="#identification">Species identification</a>
+          <a href="#comparison">Photographic comparison</a>
+          <a href="#habitat">Habitat and range</a>
+          <a href="#diet">Diet and food web</a>
+          <a href="#life-cycle">Life cycle and migration</a>
+          <a href="#cases">Symptoms and laboratory findings</a>
+          <a href="#explanations">Possible explanations</a>
+          <a href="#communities">Ecology and livelihoods</a>
+          <a href="#datasets">Explore the data</a>
+          <a href="#references">Scientific references</a>
+        </nav>
+      </aside>
+      <article class="documentary">
+        <section id="identification" class="chapter">
+          <h2>Species identification and natural appearance</h2>
+          <p class="chapter-lead">The scientific identity of the fish in the submitted image is unresolved.</p>
+          <p>Pla Khae <span lang="th">(ปลาแค้, also written ปลาแข้)</span> is a local name used in reports about the affected fish. The Mekong basin has three documented <i>Bagarius</i> species in the sisorid catfish family: <i>B. lica</i>, <i>B. suchus</i> and <i>B. vegrandis</i>. The MRC photo guide lists <span lang="th">แค้</span> for <i>B. suchus</i> and <span lang="th">แค้ควาย</span> for <i>B. lica</i>. Local usage and a view of the body from above leave the identification open. <a href="https://doi.org/10.11646/zootaxa.4926.1.9">Ng &amp; Kottelat, 2021</a> · <a href="https://doi.org/10.1080/23308249.2026.2636521">Mekong fish review, 2026</a> · <a href="https://www.mrcmekong.org/?document_id=01BMXYOAC3MO6MEMDHFFBI6BLIKXQQTRII&amp;download_document=1&amp;name=Fishes-Photo-Book-for-Fish-Abundance-and-Diversity-Monitoring-in-Lower-Mekong-Basin.pdf#page=160">MRC field guide</a>.</p>
+          <p>Use the reference image to examine the flattened head, barbels, dark saddles, and forked tail. Identification also depends on finer anatomy, including head shape and fin positions. For example, the adipose fin in <i>B. vegrandis</i> begins well behind the origin of the anal fin. A linked specimen with a scale and intact lateral, dorsal and ventral views could support a taxonomic review. <a href="https://treatment.plazi.org/id/0E51927E-FFF0-7000-95B9-FD23B2DAF8F9">Species description</a> · <a href="https://zenodo.org/records/4500772">Holotype images, figure 1</a>.</p>
+          <details class="note-box">
+            <summary>Why older publications use other names</summary>
+            <p>The 2021 revision treated <i>B. yarrelli</i> as a synonym of South Asian <i>B. bagarius</i> and reinstated <i>B. lica</i> for a Southeast Asian species. Older Mekong records require review against the updated taxonomy before a name can be assigned to a historical specimen. <a href="https://doi.org/10.11646/zootaxa.4926.1.9">Taxonomic revision</a>.</p>
+          </details>
+        </section>
+
+        <section id="comparison" class="chapter reveal">
+          <h2>Reference specimen and visibly abnormal fish</h2>
+          <div class="comparison-grid">
+            <figure class="comparison-card">
+              <p class="eyebrow">Identified reference specimen</p>
+              <img src="assets/bagarius-vegrandis-reference.webp" width="1089" height="329" loading="lazy" alt="Lateral photograph of Bagarius vegrandis with a flattened head, dark saddles and a forked tail">
+              <figcaption><strong><i>Bagarius vegrandis</i></strong><br>Hoang Duc Huy, Hung Manh Pham &amp; Ngan Trong Tran (2022), figure 2, specimen image 35. Cropped to isolate the fish and remove part of the adjacent figure panel. <a href="https://doi.org/10.32508/stdjns.v6i2.1121">Original figure and caption</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+            </figure>
+            <div class="comparison-card case-photo">
+              <p class="eyebrow">Published case photographs</p>
+              <h3>Don Khai, Loei</h3>
+              <p>The case report shows a fish identified by the local name Pla Khae with many raised bumps. The publisher hosts the photographs.</p>
+              <a class="button" href="https://csite.thaipbs.or.th/newsdetail/54495">View Thai PBS C‑Site photographs</a>
+              <p class="credit">Thai PBS C‑Site · <span lang="th">อยู่ดีมีแฮง</span> · April 2026</p>
+            </div>
+          </div>
+          <p class="figure-note">The reference shows normal external appearance as illustrated in the survey. It has no clinical health assessment. A same-species comparison awaits identification of the affected fish. See also <a href="https://zenodo.org/records/4500786">Ng &amp; Kottelat’s specimen photograph of <i>B. lica</i></a>.</p>
+          <aside class="note-box" aria-labelledby="submitted-title">
+            <h3 id="submitted-title">Submitted image review</h3>
+            <p>The supplied image shows two fish-like forms with apparent raised areas, swelling, red discoloration and irregular areas near fins. The image lacks a documented capture site, date, specimen number and photographer. Its provenance and reuse rights remain unresolved, so the annotated image is available only in the project’s local review file.</p>
+          </aside>
+        </section>
+
+        <section id="habitat" class="chapter reveal">
+          <h2>Natural habitat and geographic distribution</h2>
+          <p><i>B. lica</i> is reported near the bed of large rivers, including boulder habitats and fast rapids. The original description of <i>B. vegrandis</i> lists specimens from the Mekong main channel, backwaters and tributaries. The Kunming Institute of Zoology also records the species in China’s Lancang. The Vietnamese Mekong tributary survey records both <i>B. vegrandis</i> and <i>B. lica</i>. Myanmar records from the Irrawaddy and Salween systems refer to different drainages and cannot establish a Myanmar Mekong locality. <a href="https://www.fishbase.se/summary/23314">FishBase ecology</a> · <a href="https://treatment.plazi.org/id/0E51927E-FFF0-7000-95B9-FD23B2DAF8F9">Type localities</a> · <a href="https://kiz.cas.cn/xwzx/kydt/202506/t20250625_7874635.html">Kunming Institute</a> · <a href="https://doi.org/10.32508/stdjns.v6i2.1121">Vietnamese survey</a>.</p>
+          <div class="chart-panel">
+            <form class="filters map-filters" id="map-filters" aria-label="Specimen map filters"><label>Collection country<select id="map-country"></select></label></form>
+            <p class="chart-context" id="map-count" aria-live="polite">Loading voucher localities…</p>
+            <div class="plot" id="map-plot" role="img" aria-label="Map of Bagarius vegrandis specimen collection localities" hidden></div>
+            <div class="empty" id="map-empty" role="status" hidden></div>
+            <details class="records">
+              <summary>View locality records</summary>
+              <div class="records-inner"><div class="records-actions"><p>Original coordinates and voucher IDs</p><a href="data/documentary-localities.csv" download>Download all mapped localities</a></div><div class="table-scroll" id="map-table"></div><div class="pager" id="map-pagination"></div></div>
+            </details>
+          </div>
+          <p class="figure-note">Selected museum-voucher collection sites from 1975 and 1997. The source gives coordinates for these points. They provide neither a complete range map nor locations for the recent cases. Map boundaries from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>.</p>
+        </section>
+
+        <section id="diet" class="chapter reveal">
+          <h2>Diet, feeding behavior and food web</h2>
+          <p>FishBase describes adult <i>B. lica</i> as a bottom-associated predator that feeds mainly on prawns and also takes small fish and aquatic insects. These prey link the riverbed and water-column food webs. The available sources do not establish prey proportions, seasonal feeding patterns, or a diet for the fish in the submitted image. <a href="https://www.fishbase.se/summary/23314">FishBase species and ecology summary</a>.</p>
+        </section>
+
+        <section id="life-cycle" class="chapter reveal">
+          <h2>Life cycle, reproduction and migration</h2>
+          <p>Mekong River Commission interviews under a historical <i>Bagarius</i> name recorded fishers observing eggs mostly from April through September and reporting seasonal movements that varied by river reach. An acoustic study in the Thai–Lao Mekong tracked upstream movements in five adults identified under the historical name <i>B. yarrelli</i>. The tracking documents movement of those individuals. It cannot establish a migration schedule for all three Mekong species. Data cited here leave age at maturity, spawning habitat and early life stages poorly resolved at species level. <a href="https://archive.iwlearn.net/mrcmekong.org/programmes/fisheries/mig_bagarius.htm">MRC fisher interviews</a> · <a href="https://doi.org/10.3390/w13050641">Acoustic telemetry study</a>.</p>
+        </section>
+
+        <section id="cases" class="chapter reveal">
+          <h2>Documented symptoms and laboratory findings</h2>
+          <p>“Zombie fish” describes the visible appearance in news reports. Evidence below is tied to the fish or material described by each source.</p>
+          <div class="case-list">
+            <article class="case-entry"><p class="eyebrow">Reported laboratory findings · 2025</p><h3>Sob Kham, Chiang Rai</h3><p>A provincial fisheries examination reported by Thai PBS described red bumps near fins, tail, barbels and mouth on a fish from the Mekong by the Nam Kham confluence and attributed to the lab the finding of digenean flukes in the bumps, <i>Aeromonas hydrophila</i> in some areas, and changes in several organs. Separate Naresuan University findings reported in June describe inflammation, parasites and abnormal blood findings in submitted material. In June, the Fisheries Department publicly identified affected material to genus as <i>Bagarius</i> sp. and reported digenean flukes associated with inflamed tissue. These reports describe separate examinations. <a href="https://theactive.thaipbs.or.th/news/pollution-20250521-2">Thai PBS The Active</a> · <a href="https://www.thaipbs.or.th/news/content/354075">Thai PBS university findings</a> · <a href="https://www.thaipbsworld.com/environment/mekong-river-fish-deformations-caused-by-parasite,-not-toxins">Department results as reported by Thai PBS World</a>.</p></article>
+            <article class="case-entry"><p class="eyebrow">Photographed report and lab follow-up · April 2026</p><h3>Don Khai, Chiang Khan, Loei</h3><p>Reporting places the catch on 21 April and gives a length of 23 cm and a mass of about 100 g. A 24 April follow-up attributed to fisheries staff and a Naresuan University specialist reports digenean flukes in submitted material. The sources do not provide a specimen-linked diagnostic report or a scientific species identification. <a href="https://www.khaosodenglish.com/news/2026/04/22/abnormal-fish-found-in-mekong-near-loei-sent-for-tests/amp/">Catch record</a> · <a href="https://csite.thaipbs.or.th/newsdetail/54495">Case photographs</a> · <a href="https://en.thairath.co.th/news/local/2928555">Lab follow-up</a>.</p></article>
+            <article class="case-entry"><p class="eyebrow">Reported tissue testing · May 2026</p><h3>Two specimens from Loei and Nong Khai</h3><p>Thai PBS and Daily News reported results presented by Naresuan University: lead and mercury findings in the Loei fish, and higher manganese and cadmium relative to a comparison fish in the Nong Khai sample. Specimen IDs, methods, tissue-specific concentrations and the underlying comparison and threshold documentation were unavailable in the cited sources. These samples cannot be matched to the submitted image or to the November Hat Kham fish. <a href="https://www.thaipbs.or.th/program/EveningNews/watch/276844">Thai PBS broadcast</a> · <a href="https://www.dailynews.co.th/news/5853979/">Daily News researcher interview</a>.</p></article>
+            <article class="case-entry"><p class="eyebrow">Documented field examination · 24 November 2026</p><h3>Hat Kham, Nong Khai</h3><p>Fisheries staff described a juvenile locally called Pla Khae with fin erosion and a hole on one side. They reported seeing no body bumps and announced contaminant testing. A December provincial briefing reported findings across several fish types without enough identifiers to connect a result to this individual. <a href="https://www.tnews.co.th/social/social-news/664416">Field examination</a> · <a href="https://www.khaosod.co.th/update-news/news_10491606">Provincial briefing coverage</a>.</p></article>
+          </div>
+        </section>
+
+        <section id="explanations" class="chapter reveal">
+          <h2>Pollution, arsenic, other metals, parasites and infection</h2>
+          <p>Laboratory studies show that arsenic can affect fish physiology, with effects varying by chemical form, concentration and exposure history. Other metals can also affect fish health. Water and sediment samples measure environmental concentrations, while fish-tissue samples document what was measured in the sampled tissue. The 9–12 November 2026 Office 9 survey describes conditions across 12 surface-water stations and provides no specimen-level linkage. <a href="https://pubmed.ncbi.nlm.nih.gov/34198209/">Arsenic toxicology review</a> · <a href="https://epo09.pcd.go.th/th/news/detail/194560">Thai Office 9 station report</a>.</p>
+          <p>A 2008 study examined 672 catfish from the Chiang Rai Mekong and documented diverse parasites, including in fish identified under an older <i>Bagarius</i> name. This provides historical context for parasite occurrence. The survey and the recent case reports sampled different fish. <a href="https://li01.tci-thaijo.org/index.php/anres/article/view/244524">Chiang Rai parasitology study</a>.</p>
+          <p>Parasites can produce nodules. Bacterial disease and physical injury can also present with reddening, sores or fin damage. Parasites and contaminants can interact, with effects depending on the host, parasite and exposure. The published case sources support investigation of several possibilities. They do not resolve why the abnormalities arose across the reported fish. A case-level assessment would need matched specimen records, pathology, chemistry and comparison fish. <a href="https://doi.org/10.1017/S0031182022001172">Parasite–contaminant review</a> · <a href="https://www.merckvetmanual.com/exotic-and-laboratory-animals/aquarium-fish/bacterial-diseases-of-fish">Veterinary reference on visible signs</a>.</p>
+        </section>
+
+        <section id="communities" class="chapter reveal">
+          <h2>Ecological consequences and fishing communities</h2>
+          <p>A sustained loss of riverbed predators could affect prey and the fisheries that catch them. Available fish reports lack consistent sampling effort and counts of affected and examined fish, so they cannot establish how common the signs are or whether these populations declined. The MRC’s standardized fish surveys illustrate the catch and effort records needed to study change. <a href="https://www.mrcmekong.org/publications/status-and-trends-of-fish-abundance-and-diversity-in-the-lower-mekong-basin-during-2007-2018-4/">MRC fish abundance monitoring</a>.</p>
+          <p>Fishers and sellers interviewed in Nong Khai in November reported smaller catches and reluctance to buy river fish. The reports document their experiences and concerns. The size, timing and causes of any change in catch or income require comparable catch, effort and sales records. <a href="https://www.khaosod.co.th/around-thailand/news_10475552">Khaosod interviews</a> · <a href="https://www.mrcmekong.org/fisheries-monitoring/">MRC fisheries monitoring</a>.</p>
+        </section>
+
+        <section id="datasets" class="chapter reveal">
+          <h2>Explore the public data</h2>
+          <p>Compare source-linked environmental records and fish events in <span data-release>the public data release</span>. These tables contain no landings or survey denominators for estimating the percentage of fish affected. Water sampling windows and fish observation dates come from separate records.</p>
+          <h3 class="documentary-chart-title">Arsenic by station and sampling window</h3>
+          <p class="figure-note">Each marker is one released arsenic record. Open triangles show the reporting limit for below-detection rows. Thailand’s Office 1 records are matched to the original reports. China’s Bijiang surface-water results are published station summaries. Material and unit are filtered separately.</p>
+          <div class="chart-panel">
+          <form id="water-filters" class="filters" aria-label="Water quality filters">
+            <label>Country<select id="water-country"></select></label>
+            <label>Material<select id="water-matrix"></select></label>
+            <label>River or catchment<select id="water-river"></select></label>
+            <label>Station<select id="water-site"></select></label>
+            <select id="water-parameter" aria-label="Parameter" hidden></select>
+            <label>Unit<select id="water-unit"></select></label>
+            <label>From<input id="water-from" type="date"></label>
+            <label>To<input id="water-to" type="date"></label>
+            <button class="button reset" type="button" id="water-reset">Reset filters</button>
+          </form>
+          <p class="chart-context" id="water-count" aria-live="polite">Loading measurements…</p>
+          <div class="plot" id="water-plot" role="img" aria-label="Timeline of station measurements" hidden></div>
+          <div class="empty" id="water-empty" role="status" hidden></div>
+          <details class="records" id="water-records">
+            <summary>View source records</summary>
+            <div class="records-inner"><div class="records-actions"><p id="water-rows"></p><button class="button" type="button" id="water-download">Download filtered CSV</button></div><div class="table-scroll" id="water-table"></div><div id="water-pagination" class="pager"></div></div>
+          </details>
+        </div>
+          <p class="figure-note">For the November 2026 Nong Khai monitoring report and availability, see the <a href="https://epo09.pcd.go.th/th/news/detail/194560">Office 9 publisher record</a> or search the <a href="sources.html">Data Sources catalog</a>. <a href="data/environmental.csv" download>Download the complete environmental table</a>.</p>
+          <h3 class="documentary-chart-title">Fish events involving visible abnormalities</h3>
+          <p class="figure-note">One record per distinct event in this subset of the public index. Evidence labels belong to the cited record. Undated reports appear in the table. The chronology above includes additional reporting, which can describe more than one specimen.</p>
+          <div class="chart-panel">
+          <form id="fish-filters" class="filters fish-filters" aria-label="Fish observation filters">
+            <label>Country<select id="fish-country"></select></label>
+            <label>Evidence status<select id="fish-status"></select></label>
+            <label>From<input id="fish-from" type="date"></label>
+            <label>To<input id="fish-to" type="date"></label>
+            <button class="button reset" type="button" id="fish-reset">Reset filters</button>
+          </form>
+          <p class="chart-context" id="fish-count" aria-live="polite">Loading fish events…</p>
+          <div class="plot" id="fish-plot" role="img" aria-label="Timeline of distinct fish observation records" hidden></div>
+          <div class="empty" id="fish-empty" role="status" hidden></div>
+          <details class="records" id="fish-records">
+            <summary>View source records</summary>
+            <div class="records-inner"><div class="records-actions"><p id="fish-rows"></p><button class="button" type="button" id="fish-download">Download filtered CSV</button></div><div class="table-scroll" id="fish-table"></div><div id="fish-pagination" class="pager"></div></div>
+          </details>
+        </div>
+          <p class="figure-note"><a href="./#news">Explore news articles and mentions separately</a> · <a href="./#fish-health">See the full fish-event index</a> · <a href="data/fish-events.csv" download>Download the event index</a>.</p>
+        </section>
+
+        <section id="references" class="chapter reveal">
+          <h2>Scientific references and photographic evidence</h2>
+          <ul class="reference-list">
+            <li>Ng &amp; Kottelat (2021), taxonomic revision and description of <i>B. vegrandis</i>. <a href="https://doi.org/10.11646/zootaxa.4926.1.9">Paper</a> · <a href="https://zenodo.org/records/4500772">Holotype photograph</a> · <a href="https://zenodo.org/records/4500786"><i>B. lica</i> voucher photograph</a> · <a href="https://www.mrcmekong.org/?document_id=01BMXYOAC3MO6MEMDHFFBI6BLIKXQQTRII&amp;download_document=1&amp;name=Fishes-Photo-Book-for-Fish-Abundance-and-Diversity-Monitoring-in-Lower-Mekong-Basin.pdf#page=160"><i>B. suchus</i> photograph by Prachya Musikasinthorn, MRC photo book</a>.</li>
+            <li>Hoang Duc Huy, Hung Manh Pham &amp; Ngan Trong Tran (2022), Vietnamese Mekong tributary survey and published photograph of <i>B. vegrandis</i>. <a href="https://doi.org/10.32508/stdjns.v6i2.1121">Paper and figure 2</a>.</li>
+            <li>2021 Mekong acoustic telemetry study and MRC historical interviews. <a href="https://doi.org/10.3390/w13050641">Telemetry study</a> · <a href="https://archive.iwlearn.net/mrcmekong.org/programmes/fisheries/mig_bagarius.htm">MRC interview summary</a>.</li>
+            <li>Thai PBS C‑Site’s original Don Khai photographic coverage. <a href="https://csite.thaipbs.or.th/newsdetail/54495">Case photographs</a>. For images of the Chiang Khan specimen examination, see <a href="https://mekongindependent.com/2026/05/transboundary-mining-pollution-spreads-further-down-thailands-mekong/">Mekong Independent’s May 2026 reporting and photo captions</a>.</li>
+          </ul>
+          <a class="button primary" href="sources.html?collection=documentary">Search all documentary sources</a>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Source catalog and reuse terms</a></div></footer>
+</body>
+</html>

@@ -24,3 +24,13 @@ The release manifest records the counts and SHA-256 for each public CSV. The [Da
 - [Lao catchment measurements](https://doi.org/10.23708/1YZQHH), Ribolzi et al. CC BY 4.0 with credit to M-TROPICS CZO, IRD, INSU and OMP. Related publication [Boithias et al.](https://doi.org/10.5194/essd-14-2883-2022).
 - [Nong Khai photograph](https://commons.wikimedia.org/wiki/File:Mekong_in_Nong_Khai_4.jpg), Christophe95. CC BY-SA 4.0. The browser presents a CSS crop of the unmodified source image.
 - Plotly.js Basic 3.4.0. [MIT license](docs/assets/plotly-LICENSE.txt).
+
+## Fish documentary
+
+[Understanding the Mekong Zombie Fish](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish-documentary.html) presents specimen identification, individual cases, and environmental context. Its arsenic and fish-event charts read the public release tables at runtime. The fish chart selects events indexed as visible abnormalities. For future releases, keep the existing schema and evidence labels or update the selection logic in `docs/assets/documentary.js`.
+
+The [documentary catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=documentary) reads `docs/data/documentary-sources.csv`. Its references and the historical voucher records in `docs/data/documentary-localities.csv` sit alongside the versioned environmental and event tables. Update the references and their evidence or access descriptions as sources change.
+
+- [Vietnamese Mekong tributary survey, figure 2, photograph 35](https://doi.org/10.32508/stdjns.v6i2.1121), Hoang Duc Huy, Hung Manh Pham and Ngan Trong Tran (2022). CC BY 4.0. The WebP extract isolates the pictured <em>Bagarius vegrandis</em> and removes part of the adjacent panel.
+- [Natural Earth basemap](https://www.naturalearthdata.com/about/terms-of-use/). Public domain. Specimen locations are transcribed from [Ng & Kottelat’s taxonomic treatment](https://treatment.plazi.org/id/0E51927E-FFF0-7000-95B9-FD23B2DAF8F9).
+- Submitted photo provenance and publication rights are unresolved. The original and its interactive review are retained in the local research workspace. Public case photographs are linked to the publishers.

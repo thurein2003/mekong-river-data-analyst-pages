@@ -103,7 +103,7 @@ tr:last-child td { border-bottom: 0; }
 .source-header h1 { margin-bottom: .75rem; }
 .source-header p:not(.eyebrow) { max-width: 50rem; color: var(--muted); }
 .source-header .release-label { margin-bottom: 1.45rem; }
-.source-filters { grid-template-columns: 1.8fr 1fr 1fr auto; }
+.source-filters { grid-template-columns: 1.5fr 1fr .85fr 1.1fr auto; }
 .catalog-actions { padding: .4rem 1rem 0; }
 .catalog .pager { padding: .7rem 1rem; }
 .source-status { display: inline-block; background: var(--pale); border: 1px solid var(--line); border-radius: 3px; padding: .12rem .4rem; font-size: .78rem; }

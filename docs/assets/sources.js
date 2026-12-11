@@ -1,9 +1,20 @@
-import {byId, count, countries, countryLabel, downloadCSV, element, label, link, options, recordsFor, releaseInfo, tablePanel} from './common.js';
+import {byId, count, countries, countryLabel, downloadCSV, element, fetchFile, label, link, options, parseCSV, recordsFor, releaseInfo, tablePanel} from './common.js';
 
 const normalize = string => string.normalize('NFKD').toLocaleLowerCase();
 try {
   const release = await releaseInfo();
-  const rows = await recordsFor(release, 'sources');
+  const [releaseRows, references] = await Promise.all([
+    recordsFor(release, 'sources'),
+    fetchFile('data/documentary-sources.csv').then(async response => parseCSV(await response.text())).catch(error => {
+      console.error(error);
+      byId('source-warning').hidden = false;
+      return [];
+    }),
+  ]);
+  const rows = [...releaseRows, ...references];
+  const collection = byId('source-collection');
+  if (new URLSearchParams(location.search).get('collection') === 'documentary') collection.value = 'documentary';
+  const isDocumentary = row => row.release_source_id.startsWith('documentary:');
   const search = byId('source-search'), country = byId('source-country'), status = byId('source-status');
   options(country, Object.entries(countries), {all: 'All countries'});
   options(status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
@@ -21,28 +32,31 @@ try {
     ['Access and verification', row => {
       const cell = element('div');
       cell.append(element('span', row.status, row.license ? 'source-status open' : 'source-status'),
-        element('span', label(row.access_status) || 'Access status not recorded', 'subline'));
+        element('span', (isDocumentary(row) ? row.access_status : label(row.access_status)) || 'Access status not recorded', 'subline'));
       return cell;
     }],
     ['Reuse', row => row.license ? link(row.license_url, row.license) : 'Source reference'],
     ['Last checked', row => row.last_checked],
   ], 18);
-  const index = rows.map(row => [row, normalize(`${row.release_source_id} ${row.title} ${row.publisher} ${row.coverage} ${countryLabel(row.country_codes)}`)]);
+  const index = rows.map(row => [row, normalize(`${row.release_source_id} ${row.title} ${row.publisher} ${row.coverage} ${countryLabel(row.country_codes)} ${row.source_language} ${row.status}`)]);
   let filtered = [];
   function draw() {
+    const scope = rows.filter(row => !collection.value || (collection.value === 'documentary') === isDocumentary(row));
     const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
     filtered = index.filter(([row, text]) => terms.every(term => text.includes(term)) &&
+      (!collection.value || (collection.value === 'documentary') === isDocumentary(row)) &&
       (!country.value || row.country_codes.split('|').includes(country.value)) &&
       (!status.value || status.value === row.status)).map(([row]) => row);
     show(filtered);
-    byId('source-count').textContent = `${count(filtered.length)} of ${count(rows.length)} sources · Dataset v${release.version}`;
+    byId('source-count').textContent = `${count(filtered.length)} of ${count(scope.length)} sources · Dataset v${release.version} · ${count(references.length)} documentary references`;
     byId('source-download').disabled = !filtered.length;
   }
+  collection.addEventListener('change', draw);
   search.addEventListener('input', draw);
   country.addEventListener('change', draw);
   status.addEventListener('change', draw);
   byId('source-filters').addEventListener('submit', event => event.preventDefault());
-  byId('source-reset').addEventListener('click', () => { search.value = country.value = status.value = ''; draw(); search.focus(); });
+  byId('source-reset').addEventListener('click', () => { search.value = country.value = status.value = collection.value = ''; draw(); search.focus(); });
   byId('source-download').addEventListener('click', () => downloadCSV(filtered, `source-catalog-v${release.version}.csv`));
   for (const row of rows.filter(row => row.license)) {
     const item = element('li');
