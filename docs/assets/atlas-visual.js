@@ -22,6 +22,8 @@ const glyphs = {
   incident: 'M12 4 3 20h18L12 4Zm0 6v4m0 3h.01',
   infrastructure: 'M3 7h18M5 17V7m14 10V7M5 15l7-5 7 5M3 19h18',
   protected: 'M12 3 5 6v5c0 4 2 7 7 10 5-3 7-6 7-10V6l-7-3Zm-3 9 2 2 4-5',
+  basin: 'm8 4-3 3m-1 3 1 4m1 3 3 3m3 0 4-1m3-2 1-4m0-3-3-4m-3-1-3-1',
+  river: 'M8 3c-7 6 8 8 8 13 0 2-2 4-4 5M20 4c0 4-6 5-8 7',
   direction: 'M5 12h14m-6-6 6 6-6 6',
   place: 'M4 20h16m-14 0v-8l6-5 6 5v8m-8 0v-5h4v5',
 };

@@ -99,6 +99,8 @@
 .atlas-icon.industry { --icon-color: #4e5a6e; border-radius: 7px; }
 .atlas-icon.protected { --icon-color: #267146; }
 .atlas-icon.infrastructure { --icon-color: #715139; border-radius: 7px; }
+.atlas-icon.basin { --icon-color: #176477; border-radius: 6px; }
+.atlas-icon.river { --icon-color: #04759d; }
 .atlas-icon.direction { --icon-color: #17626d; }
 .map-cluster.mine { background: #f8edd7; border-color: #8c5f13; }
 .map-cluster.dam, .map-cluster.industry, .map-cluster.infrastructure { background: #e9edf8; border-color: #545d78; }
@@ -107,11 +109,14 @@
 .map-legend { display: block; max-width: calc(100% - 1.5rem); border: 1px solid var(--line); box-shadow: 0 2px 6px #0f172a18; font-size: .82rem; }
 .map-legend summary { font-weight: 680; cursor: pointer; }
 #atlas-symbols { display: grid; gap: .3rem; padding: .35rem .15rem .1rem; max-height: 35dvh; overflow: auto; }
-#atlas-symbols > span { display: flex; align-items: center; gap: .38rem; }
+.atlas-legend-entry { display: flex; align-items: center; gap: .38rem; }
+button.atlas-legend-entry { padding: .22rem .25rem; margin-inline: -.25rem; border: 1px solid transparent; border-radius: 5px; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+button.atlas-legend-entry:is(:hover, :focus-visible) { background: var(--pale); border-color: var(--line); }
+button.atlas-legend-entry[aria-pressed="false"] { color: var(--muted); }
+button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-color); background: white; border-color: currentColor; box-shadow: none; }
 #atlas-symbols .atlas-icon { width: 20px; height: 20px; }
 #atlas-symbols .atlas-icon svg { width: 12px; height: 12px; }
 .atlas-line-key { width: 22px; height: 0; border-top: 2px solid #04759d; flex: 0 0 auto; }
-.atlas-line-key.basin { border-top-style: dashed; }
 .atlas-line-key.agriculture { border-top-color: #f096ff; border-top-width: 5px; }
 .atlas-downloads { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .8rem 0 .45rem; font-size: .87rem; font-weight: 650; }
 .atlas-chart { margin-top: .65rem; }

@@ -368,6 +368,7 @@ async function start() {
   speciesOrigin.addEventListener('change', () => updateSpecies(true).then(syncURL));
   if (mapState.has('species')) speciesToggle.checked = true;
   const toggles = [...document.querySelectorAll('#layer-selector input[type=checkbox]')];
+  const legendLayers = new Set(['basin', 'river']);
 
   function displayLayer(layer, on) {
     if (on && layer === 'agriculture') cropDetail();
@@ -387,20 +388,34 @@ async function start() {
   }
   function renderLegend() {
     const legend = byId('atlas-symbols');
-    legend.replaceChildren();
-    for (const item of toggles.filter(input => input.checked)) {
+    const focusedLayer = legend.querySelector('button:focus')?.dataset.layer;
+    const scrollTop = legend.scrollTop;
+    const entries = [];
+    let focus;
+    for (const item of toggles) {
       const kind = item.value;
+      const interactive = legendLayers.has(kind);
+      if (!item.checked && !interactive) continue;
       const key = kind === 'agriculture'
         ? cropLayer.hasLayer(areas.agriculture) ? 'atlas-crop-grid-key' : 'atlas-cropland-key'
         : mapKinds[kind] || geographical[kind];
       if (!key || ['country', 'province'].includes(kind)) continue;
-      const row = element('span');
+      const row = element(interactive ? 'button' : 'span', null, 'atlas-legend-entry');
+      if (interactive) {
+        row.type = 'button';
+        row.dataset.layer = kind;
+        row.setAttribute('aria-pressed', String(item.checked));
+        row.addEventListener('click', () => item.click());
+        if (kind === focusedLayer) focus = row;
+      }
       const mark = element('span');
       mark.innerHTML = symbol(kind) || `<i class="atlas-line-key ${kind}" aria-hidden="true"></i>`;
       row.append(mark, document.createTextNode(t(key)));
-      legend.append(row);
-
+      entries.push(row);
     }
+    legend.replaceChildren(...entries);
+    legend.scrollTop = scrollTop;
+    focus?.focus({preventScroll: true});
   }
 
   for (const toggle of toggles) {
