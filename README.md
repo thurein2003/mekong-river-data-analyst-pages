@@ -44,21 +44,28 @@ The [documentary catalog](https://thurein2003.github.io/mekong-river-data-analys
 
 ## Water Quality dashboard
 
-The [Water Quality page](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) opens with the environmental map. Selecting a station opens its measurements below the map. Facility selections use published river-network paths for related measurements. Reservoir time series, environmental inventories and documented impacts have their own views.
+The [Water Quality page](https://thurein2003.github.io/mekong-river-data-analyst-pages/water-quality.html) explores 15,478 published measurements from monitoring v1.2.0 and water supplement v1.0.0. Choose a chart, location, material and parameter. Use the chart records menu to inspect and download filtered results. Thirteen source-backed environmental pressure topics show documented examples and licensed photographs.
 
-The [Water Quality supplement v1.0.0 documentation](WATER_QUALITY_RELEASE.md) lists new rows, reuse terms, the data dictionary, source gaps and exact refresh commands. It loads alongside monitoring v1.2.0 and Environmental Atlas v1.0.0. Use the local preview command above, open `map.html`, and check the source rows and the Pages deployment for each published release.
+The [Water Quality release notes](WATER_QUALITY_RELEASE.md) describe source coverage, censored values, applicable thresholds, reuse terms and the refresh commands. Use the local preview command above and check `water-quality.html` after any monitoring refresh.
 
-## Environmental Atlas
+## Environmental and Biodiversity Atlas
 
-Open the [Mekong–Lancang Environmental Atlas v1.0.0](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html). Its layer menu starts with the public monitoring stations and fish observations. Additional layers include dams, reservoirs, mines, wastewater and industrial facilities, incidents, habitats, infrastructure, and land cover. The coverage page exposes the geographic inventory and data limits. [Coverage and downloads](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [Release documentation and refresh commands](ATLAS_RELEASE.md)
+The [atlas v1.1.0](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) combines water, fish, human activities and geographic layers. Use the same search field for local names, station codes, facilities, fish localities and rivers. A selected feature is saved in the page URL. For example, [NK08 on the map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html?feature=th-epo09-nk08) and [NK08 arsenic results](https://thurein2003.github.io/mekong-river-data-analyst-pages/water-quality.html?feature=th-epo09-nk08&measure=arsenic%7Cmg%2FL#water-analytics) share a site ID. The fish profiles link directly to source localities and modeled regions.
 
-The atlas preserves the public monitoring v1.2.0 and species v1.0.0 releases. Refresh the atlas indexes after changing the monitoring release. Confirm the updated GIS source catalog, checksums and mapped record counts before publishing.
+The [Atlas release notes](ATLAS_RELEASE.md) document its source catalog, file grain, identifiers, photo licenses, validation commands and data limitations. From this checkout, update public datasets, rerun their native validators, then generate and check the integration manifest:
+
+```sh
+python tools/build_atlas_integration_release.py --date YYYY-MM-DD
+python tools/build_atlas_integration_release.py --date YYYY-MM-DD --check
+```
+
+Review changes in `docs/` and use the [collaboration workflow](#work-on-the-public-website-together) or push `main`. Verify the [Pages deployment](https://github.com/thurein2003/mekong-river-data-analyst-pages/deployments) against its commit. [Country coverage](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [GIS sources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis)
 
 ## GIS, scientific charts and language controls
 
 Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) or [research charts](https://thurein2003.github.io/mekong-river-data-analyst-pages/research.html). The site runs on GitHub Pages without a build or API key. The language selector remembers English, Burmese, Thai or Simplified Chinese locally. Translations cover navigation, dashboard controls, the 2026 Fish feature and the archived pathology interface. Publisher data, source citations and the English documentary body retain their original wording.
 
-- The map search covers the public location index and published geographic layers. Only source-cited station and voucher coordinates are pinned precisely. Red fish markers represent the named Hat Kham and Jinghong localities. The cited reports lack exact fish-event coordinates. The other unpositioned records remain searchable. Each station detail displays one identified example result and links to the original measurement and location references.
+- The map search covers the public location index and published geographic layers. Only source-cited station and voucher coordinates are pinned precisely. Red fish markers represent the named Hat Kham and Jinghong localities. The cited reports lack exact fish-event coordinates. The other unpositioned records remain searchable. Station details provide cited example and latest results where available, with links to the dedicated chart and original records.
 - Use `python3 tools/export_map_records.py /path/to/reviewed/mekong-data-VERSION.zip` after running the public release exporter. The command takes the reviewed redistribution archive and matches its site metadata to the public environmental and fish rows. It writes `docs/data/map-records.json`.
 - Use `python3 tools/export_map_boundaries.py --cache-dir /path/to/geography-cache` to rebuild the regional overlays with pyshp 3.0.3 and Shapely 2.0.7. Published GIS and benchmark metadata are in `docs/data/map-sources.csv`. The offline terrain background is a Web Mercator crop of Natural Earth 1:50m Shaded Relief v3.2.0, covering 67–134°E and 5°S–46°N.
 - Water trend lines connect quantified values in consecutive published Office 1 sampling rounds. Triangles locate the original reporting limit. Scatter points use quantified pairs with matching source, station, sample, material and record type. Distribution quartiles exclude censored results. The coverage heatmap uses one reporting year per row based on the sample date or start of a sampling window.

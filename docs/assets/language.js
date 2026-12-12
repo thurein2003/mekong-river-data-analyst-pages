@@ -4,6 +4,7 @@ import { pathologyTranslations } from './pathology-translations.js';
 import { atlasTranslations } from './atlas-translations.js';
 import { loricariidTranslations } from './loricariid-translations.js';
 import { waterTranslations } from './water-translations.js';
+import { atlasIntegrationTranslations } from './atlas-integration-translations.js';
 
 const key = 'mekong-language';
 const locales = {en: 'en', my: 'my', th: 'th', zh: 'zh-Hans'};
@@ -11,8 +12,9 @@ let language = 'en';
 try { language = localStorage.getItem(key) || 'en'; } catch { /* Local storage can be disabled. */ }
 if (!(language in locales)) language = 'en';
 
-export const t = value => waterTranslations[value]?.[language] || loricariidTranslations[value]?.[language] || atlasTranslations[value]?.[language] || pathologyTranslations[value]?.[language] ||
-  (language === 'zh' ? chinese[value] : translations[value]?.[language]) || value;
+export const t = value => atlasIntegrationTranslations[value]?.[language] || waterTranslations[value]?.[language] ||
+  loricariidTranslations[value]?.[language] || atlasTranslations[value]?.[language] || pathologyTranslations[value]?.[language] ||
+  (language === 'zh' ? chinese[value] : translations[value]?.[language]) || atlasIntegrationTranslations[value]?.en || value;
 export const locale = () => locales[language];
 
 function apply() {

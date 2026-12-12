@@ -1,7 +1,7 @@
-import {byId, countries, element, fetchFile, link, tablePanel} from './common.js';
+import {byId, countries, element, link, tablePanel} from './common.js';
 import {t} from './language.js';
 import {loadSpecies, photoPath} from './species-data.js';
-import {addSpeciesEvidence, readRegions} from './species-map.js';
+import {mapLink, speciesLocalityID, speciesRegionID} from './atlas-data.js';
 
 const root = byId('profile-content');
 const requested = new URLSearchParams(location.search).get('id') || '';
@@ -16,7 +16,6 @@ const traitFields = [
 ];
 const candidates = new Set(['bagarius-vegrandis', 'bagarius-lica', 'bagarius-suchus']);
 const marketLanguages = {MM: 'Burmese', TH: 'Thai', CN: 'Chinese', LA: 'Lao', KH: 'Khmer', VN: 'Vietnamese'};
-let map;
 
 function section(title) {
   const node = element('section');
@@ -45,6 +44,12 @@ function figure(row) {
   return holder;
 }
 
+function mapAnchor(href) {
+  const anchor = element('a', t('view-on-map'));
+  anchor.href = href;
+  return anchor;
+}
+
 function locationSection(row) {
   const location = section('Origin and distribution');
   const p = row.profile || {};
@@ -54,26 +59,22 @@ function locationSection(row) {
     ['Waterway or locality', record => record.waterbody],
     ['Native or introduced', record => record.origin || t('Unrecorded')],
     ['Source', record => link(record.source_url, record.source_locator || t('Original source'))],
+    ['Map', record => mapAnchor(mapLink(speciesLocalityID(row.id, record), row.id))],
   ], row.locations));
   else location.append(element('p', t('The checklist records this name at basin level. Country-level localities have not been verified for this profile.')));
-  const mapbox = element('div', null, 'profile-map');
-  mapbox.id = 'profile-map';
-  mapbox.setAttribute('aria-label', t('Interactive distribution map'));
-  location.append(mapbox);
-  const context = row.ranges.length
-    ? t('Shading identifies ecoregions containing modeled sub-basins. Dots mark separately published coordinates.')
-    : t('The basin outline provides geographic context. Dots appear only for locations with published coordinates.');
-  const mapNote = element('p', context, 'profile-map-caption');
-  mapNote.append(' ', link('https://doi.org/10.5281/zenodo.15273072', 'Sun et al. (2025)'), ' · ');
-  const full = element('a', t('Open species in the basin map'));
-  full.href = `map.html?species=${encodeURIComponent(row.id)}`;
-  mapNote.append(full);
-  location.append(mapNote);
+  if (row.locations.length || row.ranges.length) {
+    const mapNote = element('p', row.ranges.length
+      ? t('Shading identifies ecoregions containing modeled sub-basins. Dots mark separately published coordinates.')
+      : t('The basin outline provides geographic context. Dots appear only for locations with published coordinates.'), 'profile-map-caption');
+    mapNote.append(' ', mapAnchor(mapLink('', row.id)));
+    location.append(mapNote);
+  }
   if (row.ranges.length) {
     const more = element('details');
     more.append(element('summary', t('Modeled ecoregion records')), table([
       ['Ecoregion', entry => entry.basin_region],
       ['Modeled sub-basins', entry => entry.subbasin_count],
+      ['Map', entry => mapAnchor(mapLink(speciesRegionID(row.id, entry.region_id), row.id))],
       ['Source', entry => link(entry.source_url, entry.source_locator)],
     ], row.ranges));
     location.append(more);
@@ -102,8 +103,6 @@ function references(row) {
 }
 
 function drawProfile(row, release) {
-  map?.remove();
-  map = null;
   const p = row.profile || {};
   const main = element('div', null, `profile-hero${photoPath(row.photo) ? '' : ' without-photo'}`);
   const introduction = element('div');
@@ -205,7 +204,7 @@ function drawProfile(row, release) {
     const cases = section('Related fish reports and monitoring');
     cases.append(element('p', t('Pla Khae is a local name in the case reports. The affected fish have no confirmed species-level link to this profile.')));
     const list = element('ul');
-    for (const [href, name] of [['fish.html#visible-title','Read the case review'], ['fish-documentary.html#cases','Documented symptoms and laboratory findings'], ['./#water-quality','Water Quality']]) {
+    for (const [href, name] of [['fish.html#visible-title','Read the case review'], ['fish-documentary.html#cases','Documented symptoms and laboratory findings'], ['water-quality.html','Water Quality']]) {
       const item = element('li');
       const a = element('a', t(name));
       a.href = href;
@@ -235,33 +234,6 @@ function drawProfile(row, release) {
   root.replaceChildren(main, body);
 }
 
-let baseShapePromise;
-function renderMap(row) {
-  const output = byId('profile-map');
-  baseShapePromise ??= fetchFile('data/map-boundaries.json').then(response => response.json());
-  return Promise.all([baseShapePromise, readRegions()]).then(([geometry, regions]) => {
-    if (!output.isConnected) return;
-    if (!window.L) throw new Error('The map library could not load');
-    map = L.map(output, {scrollWheelZoom: false, minZoom: 4});
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
-      maxNativeZoom: 19,
-    }).addTo(map);
-    L.geoJSON(geometry.features.filter(feature => feature.properties.layer === 'basin'), {
-      style: {fill: false, color: '#64748B', dashArray: '4 4', weight: 1.5},
-      attribution: '<a href="https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world">World Bank</a>',
-    }).addTo(map);
-    const evidence = L.featureGroup().addTo(map);
-    addSpeciesEvidence(evidence, row, regions);
-    if (row.ranges.length) map.attributionControl.addAttribution('<a href="https://doi.org/10.5281/zenodo.15273072">Sun et al. / HydroBASINS</a>');
-    const bounds = evidence.getBounds();
-    map.fitBounds(bounds.isValid() ? bounds : [[9, 94], [34, 110]], {maxZoom: 9, padding: [20, 20]});
-  }).catch(error => {
-    console.error(error);
-    output.replaceChildren(element('p', t('The map could not load. The source records remain available.'), 'empty'));
-  });
-}
-
 loadSpecies().then(({index, release}) => {
   const row = index.get(requested);
   if (!row) {
@@ -270,7 +242,6 @@ loadSpecies().then(({index, release}) => {
   }
   function draw() {
     drawProfile(row, release);
-    renderMap(row);
   }
   draw();
   document.addEventListener('mekong-language', draw);

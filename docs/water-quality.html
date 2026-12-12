@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore environmental activity and verified water-quality measurements across the Mekong–Lancang basin.">
+  <title>Water Quality | Mekong River Research</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/water-dashboard.css">
+  <script type="module" src="assets/water-page.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html" aria-current="page">Water Quality</a><a href="fish.html">Fish</a><a href="map.html">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <main id="main" class="container sources-main water-page">
+
+    <header class="atlas-header water-intro">
+      <h1 data-i18n="Water Quality">Water Quality</h1>
+      <p data-i18n="water-intro-page">Explore published water and sediment measurements across the Mekong–Lancang basin, and the processes that can affect them.</p>
+      <p id="water-release-label" class="release-label" aria-live="polite"></p>
+      <div class="water-intro-links">
+        <a href="#water-analytics" data-i18n="wq-analytics">Water Quality Analytics</a>
+        <a href="#water-pressures" data-i18n="water-pressures">Environmental pressures</a>
+        <a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a>
+      </div>
+    </header>
+    <section class="water-coverage" aria-labelledby="water-coverage-title">
+      <div class="water-section-heading"><h2 id="water-coverage-title" data-i18n="wq-coverage">Monitoring coverage</h2></div>
+      <dl id="water-inventory" class="water-inventory"></dl>
+      <details class="water-parameters"><summary data-i18n="water-parameters">Available parameters</summary><p id="water-parameters"></p></details>
+      <p class="subline" data-i18n="water-coverage-gap">No accessible station chemistry records for Myanmar in this release. Nutrient, organic-pollution and fish-tissue series are also unavailable.</p>
+    </section>
+
+    <section id="water-pressures" class="research-section water-section reveal" aria-labelledby="pressure-title">
+      <div class="water-section-heading"><h2 id="pressure-title" data-i18n="water-pressures">Environmental pressures</h2></div>
+      <p class="subline" data-i18n="pressure-intro">Documented examples and the processes that can affect water quality.</p>
+      <label class="pressure-control"><span class="filter-label" data-i18n="pressure-topic">Topic</span><select id="pressure-topic"></select></label>
+      <article id="pressure-detail" class="pressure-detail" aria-live="polite"></article>
+    </section>
+    <section id="water-analytics" class="research-section water-section reveal" aria-labelledby="water-analytics-title">
+      <div class="water-section-heading"><h2 id="water-analytics-title" data-i18n="wq-analytics">Water Quality Analytics</h2></div>
+      <div class="wq-selection"><p id="wq-location" aria-live="polite" data-i18n="wq-basin">Mekong–Lancang Basin</p><div class="water-location-actions"><a id="wq-on-map" href="map.html" data-i18n="view-on-map" hidden>View on Map</a><button id="wq-reset" class="button" type="button" data-i18n="wq-reset">Clear location filters</button></div></div>
+      <section class="chart-panel wq-panel" id="wq-chart-panel" aria-labelledby="wq-chart-title">
+        <h3 id="wq-chart-title" class="wq-chart-title" data-i18n="wq-trends">Water-quality trends</h3>
+        <form class="filters wq-filters" id="wq-filters">
+          <label><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="wq-view"></select></label>
+          <label><span class="filter-label" data-i18n="Country">Country</span><select id="wq-country"></select></label>
+          <label><span class="filter-label" data-i18n="atlas-river">River / sub-basin</span><select id="wq-river"></select></label>
+          <label><span class="filter-label" data-i18n="Station">Station</span><select id="wq-site"></select></label>
+          <label id="wq-matrix-control"><span class="filter-label" data-i18n="Material">Material</span><select id="wq-matrix"></select></label>
+          <label id="wq-measure-control"><span class="filter-label" data-i18n="Parameter">Parameter</span><select id="wq-measure"></select></label>
+          <label id="wq-x-control" hidden><span class="filter-label" data-i18n="wq-horizontal">Horizontal parameter</span><select id="wq-x"></select></label>
+          <details class="extra-filters"><summary data-i18n="wq-dates">Date range</summary><div class="extra-grid">
+            <label><span class="filter-label" data-i18n="From">From</span><input id="wq-from" type="date"></label>
+            <label><span class="filter-label" data-i18n="To">To</span><input id="wq-to" type="date"></label>
+          </div></details>
+        </form>
+        <p id="wq-context" class="chart-context" aria-live="polite" data-i18n="wq-loading">Loading source records…</p>
+        <p id="wq-reference" class="chart-reference" hidden></p>
+        <div id="wq-plot" class="plot" role="img" hidden></div><div id="wq-empty" class="empty" role="status" hidden></div>
+        <details class="records"><summary data-i18n="Chart actions and records">Chart actions and records</summary><div class="records-inner">
+          <div class="records-actions"><p id="wq-rows"></p><button class="button" id="wq-download" type="button" data-i18n="Download filtered CSV" disabled>Download filtered CSV</button><button class="button" id="wq-image" type="button" data-i18n="Export chart PNG" disabled>Export chart PNG</button><button class="button" id="wq-fullscreen" type="button" data-i18n="Fullscreen">Fullscreen</button></div>
+          <p id="wq-method" class="chart-method"></p><div id="wq-table" class="table-scroll"></div><div id="wq-pagination" class="pager"></div>
+        </div></details>
+      </section>
+    </section>
+
+    <section id="environmental-activity" class="research-section water-section reveal" aria-labelledby="activity-title">
+      <div class="water-section-heading"><h2 id="activity-title" data-i18n="wq-activity">Environmental Activity Analysis</h2></div>
+      <div class="chart-panel wq-panel">
+        <label class="wq-activity-control"><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="activity-view"></select></label>
+        <p id="activity-context" class="chart-context" aria-live="polite" data-i18n="wq-loading">Loading source records…</p>
+        <div id="activity-plot" class="plot" role="img" hidden></div><div id="activity-empty" class="empty" role="status" hidden></div>
+        <details class="records"><summary data-i18n="Chart actions and records">Chart actions and records</summary><div class="records-inner">
+          <div class="records-actions"><p id="activity-rows"></p><button class="button" id="activity-download" type="button" data-i18n="Download filtered CSV" disabled>Download filtered CSV</button><button class="button" id="activity-image" type="button" data-i18n="Export chart PNG" disabled>Export chart PNG</button></div>
+          <p class="chart-method" id="activity-method">Counts represent published inventory records. Coverage and reporting dates vary by source.</p><div id="activity-table" class="table-scroll"></div><div id="activity-pagination" class="pager"></div>
+        </div></details>
+      </div>
+    </section>
+
+    <section id="environmental-impact" class="research-section water-section reveal" aria-labelledby="water-impact-title">
+      <div class="water-section-heading"><h2 id="water-impact-title" data-i18n="wq-impact">Environmental Impact Documentation</h2></div>
+      <p class="subline" data-i18n="wq-evidence-types">Incident reports, measured results and documented river connections have distinct evidence labels.</p>
+      <div id="wq-impacts"></div>
+    </section>
+
+    <section id="water-sources" class="research-section water-section reveal" aria-labelledby="water-source-title">
+      <div class="water-section-heading"><h2 id="water-source-title" data-i18n="wq-sources">Scientific Evidence and Data Sources</h2></div>
+      <p class="subline" data-i18n="wq-source-method">Explore record provenance, reuse terms, coverage gaps and the methods used to check river connections.</p>
+      <p class="atlas-downloads">
+        <a href="sources.html?collection=gis" data-i18n="atlas-sources">Map source catalog</a><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a>
+        <a href="data/environmental.csv" download data-i18n="wq-monitoring-csv">Monitoring CSV</a>
+        <a href="data/water-measurements.csv" download data-i18n="wq-extended-csv">Additional measurements CSV</a><a href="data/water-hydrology.csv" download data-i18n="wq-hydrology-csv">Rainfall and hydrology CSV</a>
+        <a href="data/water-release.json" data-i18n="wq-manifest">Water release manifest</a>
+      </p>
+    </section>
+    <noscript><p>Enable JavaScript for the charts, or download the monitoring CSV above.</p></noscript>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a></div></footer>
+</body>
+</html>

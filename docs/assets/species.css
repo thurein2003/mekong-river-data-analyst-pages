@@ -26,7 +26,6 @@
 .profile-aside ul { margin: .65rem 0; padding-left: 1.1rem; }
 .profile-aside li { margin-bottom: .55rem; overflow-wrap: anywhere; }
 .profile-article details summary { cursor: pointer; font-weight: 680; color: var(--dark-red); }
-.profile-map { height: 345px; border: 1px solid var(--line); border-radius: 6px; background: #edf4f8; margin: .8rem 0; }
 .profile-map-caption { color: var(--muted); font-size: .85rem; }
 .profile-article .table-scroll table { min-width: 420px; }
 .data-field { margin: .35rem 0 .65rem; }

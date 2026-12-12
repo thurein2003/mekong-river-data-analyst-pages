@@ -1,0 +1,46 @@
+{
+  "version": "1.1.0",
+  "release_date": "2026-12-12",
+  "atlas_base_version": "1.0.0",
+  "monitoring_version": "1.2.0",
+  "water_version": "1.0.0",
+  "species_version": "1.0.0",
+  "loricariid_version": "1.0.0",
+  "place_count": 966,
+  "places_by_country": {
+    "CN": 71,
+    "KH": 276,
+    "LA": 96,
+    "MM": 6,
+    "TH": 397,
+    "VN": 120
+  },
+  "pressure_topics": 13,
+  "pressure_photos": 13,
+  "additional_sources": 26,
+  "water_measurements": 15478,
+  "species_localities": 115,
+  "introduced_occurrences": 153,
+  "introduced_occurrences_in_basin": 22,
+  "sha256": {
+    "atlas-places.geojson": "62645013bda2c6b27d2d57f198a410d096275c360ff2a70ea94312f26dc6584a",
+    "pressure-examples.json": "728a442078c90463706251aaf635b2a9ab8b6f15ee62e1885e28c6209bfc0ef6",
+    "pressure-photos.json": "4b644ccf91cc3860aecb27e36e26dee92b7ee809a5ae30e7c4fc8a7f5409ead2",
+    "atlas-integration-sources.csv": "fa53b9a3f522afddbb7df90b7b816c29a8cdad9fee5229bf0d7636be7074bb4f"
+  },
+  "photo_sha256": {
+    "assets/pressures/gold.webp": "62bc6ccf1ea8ac135182386595075ffc0f8e779fdc0e3bfb0e6eb076e9ce37dd",
+    "assets/pressures/rare.webp": "7fcbebedadd14671df8b4ad95991818e991c2c66d4d00ad22b90d0bbf7245964",
+    "assets/pressures/minerals.webp": "09bf3fcb47fda585f37e0efd0257e45f9a3c60d2811ef7b35508c22ba8895a52",
+    "assets/pressures/industry.webp": "6a9318d2412b739633772bcee0c5ad5f25a69febecfa2c35c7a7f122045c64a8",
+    "assets/pressures/agriculture.webp": "295bd975699b224fd07371d8a00f21d5f02dfcb53f24fa499ba3e9036cd5441d",
+    "assets/pressures/aquaculture.webp": "34ee21c728ce7c5a4a1274d72138289b15220b5623570c536be38fd5c7066842",
+    "assets/pressures/wastewater.webp": "a919ec0b406dfbb37de77c78e7f7192a9477c8d7d64613b09dcc81a8f692bfce",
+    "assets/pressures/waste.webp": "cd53298eb026c7f105b1fd338ccd3a61843e047720d52b5f3f0d6e65cb25cfe5",
+    "assets/pressures/sand.webp": "d254ed9b47f28d252016264f9509f777c70e97afa5d71c49a57457b4ca43ed85",
+    "assets/pressures/forest.webp": "4b3d6270975be3ffcc0f69de2be10735b1ba149b9d032f32186a16d3ce796594",
+    "assets/pressures/climate.webp": "21fb5f4d1b8e664dea7dd62241045832c306f805dd73a24f78955bfec0cb7066",
+    "assets/atlas/atlas-jinghong.jpg": "da19df71d7de044dae396cc45b3c140f5cbd4185f3b36afc2223fabe74fc3570",
+    "assets/atlas/atlas-yongchang.jpg": "d33ae4b375042866e3215b9f374d0e5cd5eecbea638963eafe07162e48213929"
+  }
+}

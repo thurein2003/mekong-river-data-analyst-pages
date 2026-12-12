@@ -1,0 +1,132 @@
+{
+  "gold": {
+    "src": "assets/pressures/gold.webp",
+    "caption": "Martha gold and silver mine, Waihi, New Zealand",
+    "credit": "W. Bulach",
+    "url": "https://commons.wikimedia.org/wiki/File:00_2934_Gold_and_Silver_Mine_(Martha_Mine)_in_New_Zealand.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "rare": {
+    "src": "assets/pressures/rare.webp",
+    "caption": "ASTER false-color satellite image of the Bayan Obo mining district, Inner Mongolia, China",
+    "credit": "NASA Earth Observatory",
+    "url": "https://commons.wikimedia.org/wiki/File:Baiyunebo_ast_2006181.jpg",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Baiyunebo_ast_2006181.jpg#Licensing",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "minerals": {
+    "src": "assets/pressures/minerals.webp",
+    "caption": "Kennecott copper mine and smelter, Utah, United States",
+    "credit": "Bruce McAllister",
+    "url": "https://commons.wikimedia.org/wiki/File:KENNECOTT_SMELTER_AND_MINE_-_THE_LARGEST_OPEN-PIT_COPPER_MINE_IN_THE_WORLD_-_NARA_-_544792.tif",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:KENNECOTT_SMELTER_AND_MINE_-_THE_LARGEST_OPEN-PIT_COPPER_MINE_IN_THE_WORLD_-_NARA_-_544792.tif#Licensing",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "industry": {
+    "src": "assets/pressures/industry.webp",
+    "caption": "Industrial park and docks in Hải Phòng, Vietnam",
+    "credit": "Vuong Tri Binh",
+    "url": "https://commons.wikimedia.org/wiki/File:Haiphong_industrial_park_and_docks_in_2015_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "agriculture": {
+    "src": "assets/pressures/agriculture.webp",
+    "caption": "Rice paddies in central Laos",
+    "credit": "R. E. N. at Wu Wikipedia",
+    "url": "https://commons.wikimedia.org/wiki/File:Uul-Rice-Fields-in-Central-Laos.jpg",
+    "license": "Public domain",
+    "license_url": "https://commons.wikimedia.org/wiki/File:Uul-Rice-Fields-in-Central-Laos.jpg#Licensing",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "aquaculture": {
+    "src": "assets/pressures/aquaculture.webp",
+    "caption": "Fish farm in Vietnam",
+    "credit": "FrogsLegs71",
+    "url": "https://commons.wikimedia.org/wiki/File:Fish_farm_in_Vietnam.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "wastewater": {
+    "src": "assets/pressures/wastewater.webp",
+    "caption": "Seafield sewage treatment works, Edinburgh, United Kingdom",
+    "credit": "Richard Webb",
+    "url": "https://commons.wikimedia.org/wiki/File:Seafield_Sewage_Works_-_geograph.org.uk_-_8265871.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "waste": {
+    "src": "assets/pressures/waste.webp",
+    "caption": "Plastic debris on the Marilao River, Philippines",
+    "credit": "JFVelasquez Floro",
+    "url": "https://commons.wikimedia.org/wiki/File:1088Garbage-plastic_pollution_in_Marilao_River_06.jpg",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "sand": {
+    "src": "assets/pressures/sand.webp",
+    "caption": "Sand mining on the Kollidam River, Tamil Nadu, India",
+    "credit": "PJeganathan",
+    "url": "https://commons.wikimedia.org/wiki/File:Sand_mining_in_kollidam_river_thanjavur_dt.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "forest": {
+    "src": "assets/pressures/forest.webp",
+    "caption": "Forest clearing near Luang Prabang, Laos",
+    "credit": "shankar s. from Dubai, united arab emirates",
+    "url": "https://commons.wikimedia.org/wiki/File:Slash_and_burn-_so_deforestation-_damn!_(14625146093).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "climate": {
+    "src": "assets/pressures/climate.webp",
+    "caption": "Floodplain tree on the Mekong near Don Loppadi, Laos",
+    "credit": "Basile Morin",
+    "url": "https://commons.wikimedia.org/wiki/File:Flooded_Albizia_Saman_(rain_tree)_in_the_Mekong.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "image_role": "context",
+    "changes": "Resized WebP; browser displays a crop"
+  },
+  "dams": {
+    "src": "assets/atlas/atlas-jinghong.jpg",
+    "caption": "Jinghong Dam and its reservoir",
+    "credit": "Ulrich Gail",
+    "url": "https://commons.wikimedia.org/wiki/File:Jinghong_dam.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "image_role": "example",
+    "changes": "Reduced-size Wikimedia Commons preview"
+  },
+  "construction": {
+    "src": "assets/atlas/atlas-yongchang.jpg",
+    "caption": "Yongchang Lancang River Bridge under construction",
+    "credit": "Glabb",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Yongchang_Lancang_River_Bridge.jpg",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "image_role": "example",
+    "changes": "Reduced-size Wikimedia Commons preview"
+  }
+}

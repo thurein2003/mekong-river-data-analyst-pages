@@ -1,6 +1,7 @@
-import {byId, count, downloadCSV, element, fetchFile, label, link, tablePanel} from './common.js';
+import {byId, count, downloadCSV, element, fetchFile, label, link, parseCSV, tablePanel} from './common.js';
 import {locale, t} from './language.js';
 import {locationName} from './atlas-visual.js';
+import {waterLink} from './atlas-data.js';
 
 const details = byId('map-detail');
 const body = byId('map-detail-content');
@@ -31,7 +32,8 @@ function photoGallery(photos) {
     image.hidden = false;
     image.src = photo.asset;
     image.alt = photo.alt || photo.credit;
-    caption.replaceChildren(link(photo.url, photo.credit), ' · ', photo.date || '', ' · ', link(photo.license_url, photo.license));
+    caption.replaceChildren(...(photo.note ? [t(photo.note), ' · '] : []), link(photo.url, photo.credit),
+      ...(photo.date ? [' · ', photo.date] : []), ' · ', link(photo.license_url, photo.license));
     for (const button of navigation.children) button.setAttribute('aria-pressed', String(Number(button.dataset.index) === index));
   }
   image.addEventListener('error', () => {
@@ -54,71 +56,43 @@ function photoGallery(photos) {
   return figure;
 }
 
-function chartCanvas(rows, unit, parameter) {
-  const canvas = element('canvas');
-  canvas.width = 660;
-  canvas.height = 320;
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `${t('atlas-readings')} · ${unit}`);
-  const ctx = canvas.getContext('2d');
-  const dates = rows.map(row => Date.parse(row.start_date));
-  const values = rows.map(row => Number(row.plot_value));
-  const dataMin = Math.min(...values), dataMax = Math.max(...values);
-  const padding = Math.max((dataMax - dataMin) * .09, .0001);
-  const lo = parameter === 'reservoir_water_level' ? dataMin - padding : Math.min(0, dataMin);
-  const hi = dataMax + padding;
-  const x0 = 112, x1 = 631, y0 = 256, y1 = 38;
-  const first = Math.min(...dates), last = Math.max(...dates);
-  const x = date => last === first ? (x0 + x1) / 2 : x0 + (x1 - x0) * (date - first) / (last - first);
-  const y = value => y0 - (y0 - y1) * (value - lo) / (hi - lo);
-  ctx.font = '24px Inter, system-ui';
-  ctx.fillStyle = '#475569';
-  ctx.textAlign = 'right';
-  for (let i = 0; i < 4; i++) {
-    const value = lo + (hi - lo) * i / 3;
-    ctx.strokeStyle = '#e2e8f0';
-    ctx.beginPath();
-    ctx.moveTo(x0, y(value));
-    ctx.lineTo(x1, y(value));
-    ctx.stroke();
-    const precision = parameter === 'reservoir_water_level' ? {maximumFractionDigits: 1} : {maximumSignificantDigits: 3};
-    const tick = new Intl.NumberFormat(locale(), precision).format(value);
-    ctx.fillText(tick, x0 - 11, y(value) + 8);
-  }
-  const time = new Intl.DateTimeFormat(locale(), {year: 'numeric', month: 'short', calendar: 'gregory', timeZone: 'UTC'});
-  ctx.textAlign = 'left';
-  ctx.fillText(time.format(first), x0, 299);
-  if (first !== last) {
-    ctx.textAlign = 'right';
-    ctx.fillText(time.format(last), x1, 299);
-  }
-  for (const [index, value] of values.entries()) {
-    const px = x(dates[index]), py = y(value);
-    ctx.beginPath();
-    if (rows[index].qualifier === '<') {
-      ctx.moveTo(px - 8, py - 5);
-      ctx.lineTo(px + 8, py - 5);
-      ctx.lineTo(px, py + 8);
-      ctx.closePath();
-      ctx.strokeStyle = '#a62121';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-    } else {
-      ctx.arc(px, py, 5.7, 0, Math.PI * 2);
-      ctx.fillStyle = '#176480';
-      ctx.fill();
-    }
-  }
-  return canvas;
-}
+let additional;
 
-async function loadCharts(site, container) {
-  try {
-    const source = await (series ??= fetchFile('data/atlas-series.json').then(response => response.json()).catch(error => {
+async function siteGroups(site) {
+  const [source, rows] = await Promise.all([
+    series ??= fetchFile('data/atlas-series.json').then(response => response.json()).catch(error => {
       series = undefined;
       throw error;
-    }));
-    const groups = source.sites[site] || [];
+    }),
+    additional ??= fetchFile('data/water-measurements.csv').then(response => response.text()).then(parseCSV).catch(error => {
+      console.error(error);
+      additional = undefined;
+      return [];
+    }),
+  ]);
+  const groups = new Map((source.sites[site] || []).map(group => [
+    [group.parameter, group.matrix, group.unit].join('|'), {...group, records: [...group.records]},
+  ]));
+  for (const row of rows.filter(record => record.site_id === site)) {
+    const [parameter, matrix, unit] = [row.analyte_normalized, row.matrix, row.unit_normalized];
+    const key = [parameter, matrix, unit].join('|');
+    if (!groups.has(key)) groups.set(key, {parameter, matrix, unit, records: []});
+    const group = groups.get(key);
+    if (group.records.some(record => record.record_id === row.release_record_id)) continue;
+    group.records.push({
+      record_id: row.release_record_id, site_id: site, start_date: row.sample_date || row.sampling_start_date,
+      end_date: row.sample_date || row.sampling_end_date, qualifier: row.qualifier,
+      original_result: row.result_as_reported, original_unit: row.unit_as_reported, source_url: row.source_url, source_locator: row.source_locator,
+      dataset_version: row.dataset_version, evidence_status: row.evidence_status, plot_value: row.value_numeric || row.reporting_limit,
+    });
+  }
+  for (const group of groups.values()) group.records.sort((a, b) => a.end_date.localeCompare(b.end_date) || a.start_date.localeCompare(b.start_date));
+  return [...groups.values()];
+}
+
+async function showReadings(site, container) {
+  try {
+    const groups = await siteGroups(site);
     if (!groups.length) {
       container.replaceChildren(element('p', t('atlas-no-series'), 'subline'));
       return;
@@ -131,14 +105,18 @@ async function loadCharts(site, container) {
     const preferred = groups.findIndex(group => group.parameter === 'arsenic' && group.matrix === 'surface_water');
     if (preferred >= 0) choices.selectedIndex = preferred;
     const content = element('div');
-    function plot() {
+    function renderReadings() {
       const {parameter, unit, records, vertical_datum, method} = groups[Number(choices.value)];
       const date = row => row.start_date + (row.end_date !== row.start_date ? ` – ${row.end_date}` : '');
-      const span = `${records[0].start_date} – ${records.map(row => row.end_date).sort().at(-1)}`;
-      const figure = chartCanvas(records, unit, parameter);
-      const caption = element('p', `${count(records.length)} ${t('Records')} · ${unit} · ${span} · ${records[0].dataset_version}`, 'subline');
+      const span = `${records.map(row => row.start_date).sort()[0]} – ${records.at(-1).end_date}`;
+      const versions = [...new Set(records.map(row => row.dataset_version))].join(' / ');
+      const caption = element('p', `${count(records.length)} ${t('Records')} · ${unit} · ${span} · ${versions}`, 'subline');
+      const latest = records.at(-1);
+      const current = element('p', `${t('atlas-latest-result')} · ${date(latest)} · ${latest.original_result} ${latest.original_unit} · `);
+      current.append(link(latest.source_url, latest.source_locator || t('Original source')));
+      const analytics = element('a', t('wq-view-analytics'));
+      analytics.href = waterLink(site, parameter === 'reservoir_water_level' ? 'hydrology' : '', parameter + '|' + unit, groups[Number(choices.value)].matrix);
       const methodNote = [vertical_datum, method].filter(Boolean).join(' · ');
-      const note = records.some(row => row.qualifier === '<') ? element('p', t('atlas-censored'), 'subline') : null;
       const sourceRows = element('details', null, 'atlas-detail-section');
       const table = element('div', null, 'table-scroll'), pager = element('div', null, 'pager');
       const save = element('button', t('Download CSV'), 'button');
@@ -149,18 +127,18 @@ async function loadCharts(site, container) {
         ['path-chart-window', date], ['Reported result', row => `${row.original_result} ${row.original_unit}`],
         ['Original source', row => link(row.source_url, row.source_locator || t('Original source'))],
       ], 6)(records);
-      content.replaceChildren(caption, figure, ...(methodNote ? [element('p', methodNote, 'subline')] : []), ...(note ? [note] : []), sourceRows);
+      content.replaceChildren(current, caption, ...(methodNote ? [element('p', methodNote, 'subline')] : []), sourceRows, analytics);
     }
-    choices.addEventListener('change', plot);
+    choices.addEventListener('change', renderReadings);
     container.replaceChildren(choices, content);
-    plot();
+    renderReadings();
   } catch (error) {
     console.error(error);
     container.replaceChildren(element('p', t('atlas-no-series'), 'subline'));
   }
 }
 
-export function showAtlasDetails(row, {category, photos, routes, choose}) {
+export function showAtlasDetails(row, {category, photos, routes, choose, nearby}) {
   details.hidden = false;
   byId('map-detail-title').textContent = locationName(row);
   const p = row.properties || {};
@@ -175,6 +153,22 @@ export function showAtlasDetails(row, {category, photos, routes, choose}) {
   const countries = row.countries || [row.country];
   detailField(dl, 'Country', countries.filter(Boolean).map(choose.country).join(' / '));
   detailField(dl, 'atlas-admin', [row.province, p.district, p.city, p.township, p.commune, p.village].filter(Boolean).join(' · '));
+  detailField(dl, 'Scientific name', p.scientific_name ? element('i', p.scientific_name) : '');
+  detailField(dl, 'Common name', p.species_common);
+  detailField(dl, 'atlas-origin', p.species_origin ? t(p.species_origin === 'non-native' ? 'atlas-origin-introduced' : p.species_origin) : '');
+  if (p.species_scope) detailField(dl, 'atlas-record-scope', t(p.species_scope === 'mekong' ? 'atlas-in-basin' : 'atlas-other-basin'));
+  if (p.source_identification && p.source_identification !== p.scientific_name) detailField(dl, 'atlas-original-id', p.source_identification);
+  if (p.species_invasion) detailField(dl, 'atlas-invasion-status', link(p.species_invasion.source_url, t(p.species_invasion.value)));
+  if (p.species_id) {
+    const profile = element('a', t('Species profile'));
+    profile.href = 'species.html?id=' + encodeURIComponent(p.species_id);
+    detailField(dl, 'Fish', profile);
+  }
+  if (row.kind === 'pleco' && !p.species_id) {
+    const archive = element('a', t('pleco-view-occ'));
+    archive.href = 'fish.html#pleco-occurrence';
+    detailField(dl, 'Fish', archive);
+  }
   detailField(dl, 'wq-community', p.nearby_communities);
   detailField(dl, 'wq-materials', p.materials || p.commodity);
   detailField(dl, 'wq-updated', p.source_last_updated || p.last_updated);
@@ -210,7 +204,13 @@ export function showAtlasDetails(row, {category, photos, routes, choose}) {
   const locationReference = row.locationSourceUrl || p.location_reference_url;
   if (locationReference && locationReference !== row.sourceUrl) detailField(dl, 'Location reference', link(locationReference, p.location_reference_locator || t('Location reference')));
   if (p.original_image_url) detailField(dl, 'wq-source-image', link(p.original_image_url, t('wq-source-image')));
-  body.replaceChildren(photoGallery(photos[row.id] || []), dl);
+  const sitePhotos = photos[row.id] || [];
+  const reference = p.species_photo;
+  const gallery = sitePhotos.length ? sitePhotos : reference ? [{
+    asset: reference.src, alt: reference.alt, credit: reference.credit, url: reference.source,
+    license: reference.license, license_url: reference.licenseUrl, note: 'atlas-species-photo',
+  }] : [];
+  body.replaceChildren(...(gallery.length ? [photoGallery(gallery)] : []), dl);
   if (row.recordCount > 1) detailField(dl, 'Records', count(row.recordCount));
   if (row.summary) body.append(section(row.kind === 'station' ? 'Example station record' : 'atlas-description-label', row.summary));
   if (p.environmental_findings) body.append(section('atlas-findings', p.environmental_findings));
@@ -240,17 +240,44 @@ export function showAtlasDetails(row, {category, photos, routes, choose}) {
     } else network.append(element('p', t('atlas-no-route'), 'subline'));
     body.append(network);
   }
-  if (['station', 'fish', 'reservoir', 'dam'].includes(row.kind)) {
+  if (['station', 'reservoir', 'dam'].includes(row.kind)) {
     const chart = element('details', null, 'atlas-detail-section');
     const slot = element('div', null, 'atlas-chart');
     chart.append(element('summary', t('atlas-readings')), slot);
     chart.addEventListener('toggle', () => {
-      if (chart.open && !slot.hasChildNodes()) {
-        slot.append(element('p', t('path-loading'), 'subline'));
-        loadCharts(p.linked_reservoir_id || row.id, slot);
-      }
+      if (!chart.open || slot.hasChildNodes()) return;
+      slot.append(element('p', t('path-loading'), 'subline'));
+      showReadings(p.linked_reservoir_id || p.site_id || row.siteId || row.id, slot);
     });
     body.append(chart);
+  }
+  const nearbyRows = nearby(row);
+  if (nearbyRows.length) {
+    const block = element('details', null, 'atlas-detail-section');
+    block.append(element('summary', t('atlas-nearby')),
+      element('p', t('atlas-nearby-method'), 'subline'));
+    const groups = [
+      ['atlas-layer-water', ['station']],
+      ['atlas-layer-fish', ['fish', 'specimen', 'species', 'pleco']],
+      ['atlas-layer-human', ['mine', 'dam', 'industry', 'infrastructure']],
+    ];
+    for (const [title, allowed] of groups) {
+      const matching = nearbyRows.filter(item => allowed.includes(item.row.kind)).slice(0, 4);
+      if (!matching.length) continue;
+      block.append(element('h4', t(title)));
+      const list = element('ul', null, 'atlas-nearby-list');
+      for (const {row: target, km} of matching) {
+        const item = element('li');
+        const distance = new Intl.NumberFormat(locale(), {maximumFractionDigits: 1}).format(km);
+        const button = element('button', `${locationName(target)} · ${distance} km`, 'button');
+        button.type = 'button';
+        button.addEventListener('click', () => choose.open(target, button));
+        item.append(button);
+        list.append(item);
+      }
+      block.append(list);
+    }
+    body.append(block);
   }
   document.querySelector('.map-sidebar').scrollTop = 0;
 }

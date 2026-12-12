@@ -1,0 +1,367 @@
+[
+  {
+    "id": "gold",
+    "title": {
+      "en": "Gold mining",
+      "my": "ရွှေတူးဖော်ခြင်း",
+      "th": "การทำเหมืองทอง"
+    },
+    "pathway": {
+      "en": "Disturbed ground and tailings can contribute fine sediment. Drainage through exposed sulfide minerals can mobilize metals.",
+      "my": "မြေသားနှင့် သတ္တုအကြွင်းအကျန်များမှ အနည်များ ရေထဲဝင်နိုင်သည်။ ဆာလ်ဖိုက်သတ္တုများနှင့် ထိတွေ့သည့်ရေတွင် သတ္တုများ ပျော်ဝင်နိုင်သည်။",
+      "th": "หน้าดินที่ถูกรบกวนและกากแร่อาจเพิ่มตะกอนละเอียด น้ำที่สัมผัสแร่ซัลไฟด์อาจชะโลหะออกมาได้"
+    },
+    "example": {
+      "en": "Stimson mapped a gold-mining footprint in the Mekong mainstream drainage.",
+      "my": "Stimson က မဲခေါင်မြစ်မကြီး၏ ရေဝေရေလဲဒေသတွင် ရွှေတူးဖော်ရာဧရိယာကို မြေပုံတင်ထားသည်။",
+      "th": "Stimson ทำแผนที่พื้นที่เหมืองทองแห่งหนึ่งในเขตรับน้ำของแม่น้ำโขงสายหลัก"
+    },
+    "feature_id": "stimson-mine-04597cd422ba",
+    "sources": [
+      {
+        "title": "Stimson Center · Mining in mainland Southeast Asia",
+        "url": "https://www.stimson.org/2025/mining-in-mainland-southeast-asia-river-basins-dashboard/"
+      },
+      {
+        "title": "US EPA · Mine drainage and metal transport",
+        "url": "https://www.epa.gov/nps/abandoned-mine-drainage"
+      }
+    ]
+  },
+  {
+    "id": "rare",
+    "title": {
+      "en": "Rare earth mining",
+      "my": "ရှားပါးမြေဒြပ်စင် တူးဖော်ခြင်း",
+      "th": "การทำเหมืองแร่หายาก"
+    },
+    "pathway": {
+      "en": "Leaching operations can alter water chemistry where process fluids escape to streams or groundwater.",
+      "my": "သတ္တုပျော်ထုတ်ရာတွင် သုံးသည့်အရည်များ ချောင်း သို့မဟုတ် မြေအောက်ရေထဲ စိမ့်ဝင်လျှင် ရေဓာတုဖွဲ့စည်းမှု ပြောင်းလဲနိုင်သည်။",
+      "th": "น้ำยาชะละลายที่รั่วสู่ลำธารหรือน้ำใต้ดินอาจเปลี่ยนองค์ประกอบทางเคมีของน้ำ"
+    },
+    "example": {
+      "en": "Stimson mapped a rare earth extraction site in Myanmar’s Lwe catchment and classified it as in-situ leaching.",
+      "my": "မြန်မာနိုင်ငံ လွယ်မြစ်ရေဝေရေလဲဒေသရှိ ရှားပါးမြေဒြပ်စင်တူးဖော်ရာကို Stimson က မြေအတွင်း ပျော်ထုတ်နည်းအဖြစ် မှတ်တမ်းတင်ထားသည်။",
+      "th": "Stimson ทำแผนที่แหล่งสกัดแร่หายากในลุ่มน้ำลเวของเมียนมาและจัดเป็นการชะละลายในชั้นแร่"
+    },
+    "feature_id": "stimson-mine-00f8fd4fc9c7",
+    "sources": [
+      {
+        "title": "Stimson Center · Mining in mainland Southeast Asia",
+        "url": "https://www.stimson.org/2025/mining-in-mainland-southeast-asia-river-basins-dashboard/"
+      }
+    ]
+  },
+  {
+    "id": "minerals",
+    "title": {
+      "en": "Other mineral extraction",
+      "my": "အခြားသတ္တု တူးဖော်ခြင်း",
+      "th": "การทำเหมืองแร่อื่น ๆ"
+    },
+    "pathway": {
+      "en": "Mine drainage and eroded waste rock can carry dissolved or particle-bound metals. Ore composition and water chemistry affect which metals move.",
+      "my": "သတ္တုတွင်းမှ စီးဆင်းရေနှင့် တိုက်စားခံရသော စွန့်ပစ်ကျောက်များတွင် ပျော်ဝင်သတ္တု သို့မဟုတ် အမှုန်နှင့်ကပ်နေသော သတ္တုများ ပါဝင်နိုင်သည်။",
+      "th": "น้ำระบายจากเหมืองและหินทิ้งที่ถูกกัดเซาะอาจพาโลหะละลายหรือโลหะที่เกาะกับอนุภาค ชนิดแร่และเคมีของน้ำมีผลต่อการเคลื่อนที่"
+    },
+    "example": {
+      "en": "USGS lists the Lanping Jinding lead and zinc mine in Yunnan. A separate incident report describes an emergency-pool spill to the Bijiang.",
+      "my": "USGS က ယူနန်ပြည်နယ် လန်ဖင်းကျင်းတင်း ခဲနှင့်သွပ်တွင်းကို စာရင်းပြုထားသည်။ သီးခြားဖြစ်ရပ်မှတ်တမ်းတွင် အရေးပေါ်ကန်မှ ဘီကျန်းမြစ်ထဲ ယိုဖိတ်မှုကို ဖော်ပြထားသည်။",
+      "th": "USGS ระบุเหมืองตะกั่วและสังกะสีหลานผิงจินติ่งในยูนนาน รายงานเหตุการณ์อีกฉบับระบุการรั่วไหลจากบ่อฉุกเฉินลงสู่แม่น้ำปี้เจียง"
+    },
+    "feature_id": "usgs-mine-cn-lanping-jinding",
+    "sources": [
+      {
+        "title": "USGS · Mineral industries of China",
+        "url": "https://pubs.usgs.gov/publication/ofr20261018/full"
+      },
+      {
+        "title": "China environmental report · Bijiang incident",
+        "url": "https://eco.gov.cn/news_info/56348.html"
+      },
+      {
+        "title": "US EPA · Mine drainage and metal transport",
+        "url": "https://www.epa.gov/nps/abandoned-mine-drainage"
+      }
+    ]
+  },
+  {
+    "id": "industry",
+    "title": {
+      "en": "Factories and industrial wastewater",
+      "my": "စက်ရုံများနှင့် စက်မှုစွန့်ပစ်ရေ",
+      "th": "โรงงานและน้ำเสียอุตสาหกรรม"
+    },
+    "pathway": {
+      "en": "Effluent composition depends on industrial process and treatment. Discharge sampling can establish its composition at a particular outlet and time.",
+      "my": "စွန့်ပစ်ရေတွင် ပါဝင်သောအရာများသည် ထုတ်လုပ်မှုနှင့် သန့်စင်နည်းပေါ် မူတည်သည်။ ထုတ်ပေါက်မှ နမူနာယူ၍ ထိုအချိန်ရှိ ပါဝင်ပစ္စည်းများကို စစ်ဆေးနိုင်သည်။",
+      "th": "องค์ประกอบน้ำทิ้งขึ้นอยู่กับกระบวนการผลิตและการบำบัด การเก็บตัวอย่างที่จุดระบายใช้ตรวจองค์ประกอบ ณ จุดและเวลานั้นได้"
+    },
+    "example": {
+      "en": "Open Development Cambodia lists MDS Thmorda as a special economic zone. The inventory documents the zone location. Site discharge data remain unavailable in this collection.",
+      "my": "Open Development Cambodia က MDS Thmorda အထူးစီးပွားရေးဇုန်၏ တည်နေရာကို မှတ်တမ်းပြုထားသည်။ ဤဒေတာတွင် ဇုန်၏ စွန့်ပစ်ရေတိုင်းတာချက် မပါဝင်သေးပါ။",
+      "th": "Open Development Cambodia ระบุตำแหน่งเขตเศรษฐกิจพิเศษ MDS Thmorda ชุดข้อมูลนี้ยังไม่มีค่าตรวจน้ำทิ้งของพื้นที่"
+    },
+    "feature_id": "odc-sez-21",
+    "sources": [
+      {
+        "title": "Open Development Cambodia · Special economic zones",
+        "url": "https://data.opendevelopmentmekong.net/en/dataset/specialeconomiczoneincambodia20062014"
+      },
+      {
+        "title": "Mekong River Commission · State of the Basin Report 2023",
+        "url": "https://www.mrcmekong.org/publications/mekong-river-basin-2023-state-of-the-basin-report-2/"
+      }
+    ]
+  },
+  {
+    "id": "agriculture",
+    "title": {
+      "en": "Agriculture",
+      "my": "စိုက်ပျိုးရေး",
+      "th": "เกษตรกรรม"
+    },
+    "pathway": {
+      "en": "Rainfall can transport sediment and dissolved nutrients from fields to streams. Transport varies with ground cover, slope and water management.",
+      "my": "မိုးရေစီးဆင်းမှုက စိုက်ခင်းမှ အနည်နှင့် အာဟာရဓာတ်များကို ချောင်းထဲ သယ်ဆောင်နိုင်သည်။ မြေဖုံးလွှမ်းမှု၊ တောင်စောင်းနှင့် ရေစီမံမှုတို့ပေါ် မူတည်သည်။",
+      "th": "ฝนอาจพาตะกอนและธาตุอาหารละลายจากแปลงเพาะปลูกลงลำธาร ปริมาณขึ้นอยู่กับสิ่งปกคลุมดิน ความลาดชัน และการจัดการน้ำ"
+    },
+    "example": {
+      "en": "ESA WorldCover maps cropland in the Lao Mekong basin. The atlas cell summarizes classified samples.",
+      "my": "ESA WorldCover က လာအို မဲခေါင်မြစ်ဝှမ်းရှိ စိုက်ပျိုးမြေကို ပြထားပြီး မြေပုံကွက်သည် အမျိုးအစားခွဲထားသော နမူနာများကို အနှစ်ချုပ်ထားသည်။",
+      "th": "ESA WorldCover ทำแผนที่พื้นที่เพาะปลูกในลุ่มน้ำโขงของลาว ช่องแผนที่สรุปตัวอย่างที่จำแนกประเภทแล้ว"
+    },
+    "feature_id": "worldcover-2021-la-102-19",
+    "sources": [
+      {
+        "title": "ESA · WorldCover 2021",
+        "url": "https://doi.org/10.5281/zenodo.7254221"
+      },
+      {
+        "title": "Ribolzi et al. · Houay Pano runoff and sediment study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5479865/"
+      }
+    ]
+  },
+  {
+    "id": "aquaculture",
+    "title": {
+      "en": "Aquaculture",
+      "my": "ရေသတ္တဝါ မွေးမြူရေး",
+      "th": "การเพาะเลี้ยงสัตว์น้ำ"
+    },
+    "pathway": {
+      "en": "Uneaten feed and fish waste can add organic matter and nutrients to receiving water. Decomposition can increase oxygen demand.",
+      "my": "အစာကျန်နှင့် ငါးစွန့်ပစ်ပစ္စည်းများသည် လက်ခံရေထဲ အော်ဂဲနစ်ပစ္စည်းနှင့် အာဟာရဓာတ်များ တိုးစေနိုင်သည်။ ဆွေးမြည့်မှုက အောက်ဆီဂျင်အသုံးပြုမှု တိုးစေနိုင်သည်။",
+      "th": "อาหารเหลือและของเสียจากปลาอาจเพิ่มสารอินทรีย์และธาตุอาหารในแหล่งรับน้ำ การย่อยสลายอาจเพิ่มความต้องการออกซิเจน"
+    },
+    "example": {
+      "en": "Cambodia’s 2011 inventory provides provincial aquaculture production totals. The mapped features are reporting areas.",
+      "my": "ကမ္ဘောဒီးယား၏ ၂၀၁၁ စာရင်းတွင် ပြည်နယ်အလိုက် မွေးမြူထုတ်လုပ်မှုပမာဏ ဖော်ပြထားသည်။ မြေပုံတွင် အစီရင်ခံဧရိယာ နယ်နိမိတ်များကို သုံးထားသည်။",
+      "th": "บัญชีข้อมูลกัมพูชาปี 2011 แสดงผลผลิตเพาะเลี้ยงรวมรายจังหวัด พื้นที่บนแผนที่คือขอบเขตที่ใช้รายงาน"
+    },
+    "feature_id": "odc-aqua-2011-1",
+    "sources": [
+      {
+        "title": "Open Development Cambodia · Fish production",
+        "url": "https://data.opendevelopmentmekong.net/dataset/map-fish-production"
+      },
+      {
+        "title": "FAO · Aquaculture and wastewater",
+        "url": "https://www.fao.org/4/t0551e/t0551e09.htm"
+      }
+    ]
+  },
+  {
+    "id": "wastewater",
+    "title": {
+      "en": "Domestic wastewater",
+      "my": "အိမ်သုံး စွန့်ပစ်ရေ",
+      "th": "น้ำเสียชุมชน"
+    },
+    "pathway": {
+      "en": "Sewage can carry fecal bacteria, organic matter and nutrients. Treatment changes the amount and type of material discharged.",
+      "my": "မိလ္လာရေတွင် မစင်ဆိုင်ရာ ဘက်တီးရီးယား၊ အော်ဂဲနစ်ပစ္စည်းနှင့် အာဟာရဓာတ်များ ပါနိုင်သည်။ သန့်စင်မှုက စွန့်ထုတ်သည့်ပမာဏနှင့် အမျိုးအစားကို ပြောင်းလဲစေသည်။",
+      "th": "น้ำเสียชุมชนอาจมีแบคทีเรียจากอุจจาระ สารอินทรีย์ และธาตุอาหาร การบำบัดเปลี่ยนปริมาณและชนิดของสารที่ระบายออก"
+    },
+    "example": {
+      "en": "Thailand’s regional pollution office documents the Chiang Rai municipal treatment plant and its treated discharge to the Kok River.",
+      "my": "ထိုင်းဒေသဆိုင်ရာ ညစ်ညမ်းမှုထိန်းချုပ်ရေးရုံးက ချင်းရိုင် မိလ္လာသန့်စင်စက်ရုံနှင့် ကိုက်မြစ်သို့ သန့်စင်ရေထုတ်လွှတ်မှုကို မှတ်တမ်းတင်ထားသည်။",
+      "th": "สำนักงานควบคุมมลพิษภูมิภาคของไทยระบุระบบบำบัดน้ำเสียเทศบาลเชียงรายและการระบายน้ำที่ผ่านการบำบัดลงแม่น้ำกก"
+    },
+    "feature_id": "pcd-industry-th-chiang-rai-wastewater",
+    "sources": [
+      {
+        "title": "HydroWASTE · Facility data and methods",
+        "url": "https://www.hydrosheds.org/products/hydrowaste"
+      },
+      {
+        "title": "Mekong River Commission · State of the Basin Report 2023",
+        "url": "https://www.mrcmekong.org/publications/mekong-river-basin-2023-state-of-the-basin-report-2/"
+      }
+    ]
+  },
+  {
+    "id": "waste",
+    "title": {
+      "en": "Plastic and solid waste",
+      "my": "ပလတ်စတစ်နှင့် အစိုင်အခဲအမှိုက်",
+      "th": "พลาสติกและขยะมูลฝอย"
+    },
+    "pathway": {
+      "en": "Floating and suspended plastics can travel through connected channels. Seasonal flow and channel geometry influence where debris concentrates.",
+      "my": "ရေပေါ်မျောနေသောနှင့် ရေထဲပါသော ပလတ်စတစ်များသည် ဆက်သွယ်နေသည့် ရေကြောင်းများအတိုင်း ရွေ့နိုင်သည်။ ရာသီအလိုက် ရေစီးနှုန်းနှင့် မြစ်ကြောင်းပုံသဏ္ဌာန်က စုပုံရာနေရာကို သက်ရောက်စေသည်။",
+      "th": "พลาสติกที่ลอยหรือแขวนลอยเคลื่อนผ่านลำน้ำที่เชื่อมต่อกันได้ การไหลตามฤดูกาลและรูปทรงลำน้ำมีผลต่อบริเวณที่ขยะสะสม"
+    },
+    "example": {
+      "en": "Haberstroh et al. sampled plastic transport where the Mekong, Tonle Sap and Bassac meet in Phnom Penh.",
+      "my": "Haberstroh နှင့်အဖွဲ့က ဖနွမ်းပင်ရှိ မဲခေါင်၊ တွန်လေဆပ်နှင့် ဘာဆတ် ဆုံရာတွင် ပလတ်စတစ်ရွေ့လျားမှုကို နမူနာယူလေ့လာခဲ့သည်။",
+      "th": "Haberstroh และคณะเก็บตัวอย่างการเคลื่อนที่ของพลาสติกที่จุดบรรจบของแม่น้ำโขง โตนเลสาบ และบาสักในพนมเปญ"
+    },
+    "feature_id": "kh-haberstroh-plastics-2019",
+    "sources": [
+      {
+        "title": "Haberstroh et al. · Plastic transport at the Phnom Penh confluence",
+        "url": "https://doi.org/10.1088/1748-9326/ac2198"
+      }
+    ]
+  },
+  {
+    "id": "dams",
+    "title": {
+      "en": "Dams and reservoirs",
+      "my": "ဆည်များနှင့် ရေလှောင်ကန်များ",
+      "th": "เขื่อนและอ่างเก็บน้ำ"
+    },
+    "pathway": {
+      "en": "Storage and releases can change seasonal water levels and the timing and quantity of sediment transported downstream.",
+      "my": "ရေသိုလှောင်ခြင်းနှင့် ထုတ်လွှတ်ခြင်းက ရာသီအလိုက် ရေမျက်နှာပြင်၊ အောက်ပိုင်းသို့ အနည်ရောက်ရှိချိန်နှင့် ပမာဏတို့ကို ပြောင်းလဲစေနိုင်သည်။",
+      "th": "การกักและปล่อยน้ำอาจเปลี่ยนระดับน้ำตามฤดูกาล ตลอดจนช่วงเวลาและปริมาณตะกอนที่เคลื่อนสู่ท้ายน้ำ"
+    },
+    "example": {
+      "en": "Global Dam Watch locates Jinghong Dam on the Lancang. The atlas also links a satellite-derived reservoir elevation series.",
+      "my": "Global Dam Watch က လန်ချန်းမြစ်ပေါ်ရှိ ကျင်းဟုန်ဆည်ကို မှတ်တမ်းတင်ထားသည်။ မြေပုံတွင် ဂြိုဟ်တုမှရသော ရေလှောင်ကန်ရေအမြင့်အချိန်စဉ်ပါ ချိတ်ထားသည်။",
+      "th": "Global Dam Watch ระบุตำแหน่งเขื่อนจิ่งหงบนแม่น้ำล้านช้าง แผนที่เชื่อมข้อมูลระดับน้ำอ่างเก็บน้ำตามเวลาที่ได้จากดาวเทียม"
+    },
+    "feature_id": "gdw-dam-7111",
+    "sources": [
+      {
+        "title": "Global Dam Watch · Dam records",
+        "url": "https://doi.org/10.6084/m9.figshare.25988293.v1"
+      },
+      {
+        "title": "Mekong River Commission · State of the Basin Report 2023",
+        "url": "https://www.mrcmekong.org/publications/mekong-river-basin-2023-state-of-the-basin-report-2/"
+      }
+    ]
+  },
+  {
+    "id": "sand",
+    "title": {
+      "en": "Sand mining",
+      "my": "သဲထုတ်ယူခြင်း",
+      "th": "การทำเหมืองทราย"
+    },
+    "pathway": {
+      "en": "Sand extraction can reshape the channel bed and alter sediment transport and bank stability.",
+      "my": "သဲထုတ်ယူမှုက မြစ်ကြမ်းပြင်ပုံသဏ္ဌာန်၊ အနည်ရွေ့လျားပုံနှင့် ကမ်းပါးတည်ငြိမ်မှုကို ပြောင်းလဲစေနိုင်သည်။",
+      "th": "การขุดทรายอาจเปลี่ยนรูปท้องน้ำ การเคลื่อนที่ของตะกอน และความมั่นคงของตลิ่ง"
+    },
+    "example": {
+      "en": "Repeated bathymetric surveys near Rokar Korng in Cambodia documented extraction pits and changes to the Mekong bed.",
+      "my": "ကမ္ဘောဒီးယား Rokar Korng အနီး ရေအောက်မြေမျက်နှာသွင်ပြင်ကို အကြိမ်ကြိမ် တိုင်းတာရာ သဲထုတ်ကျင်းများနှင့် မဲခေါင်မြစ်ကြမ်းပြင် ပြောင်းလဲမှုများ တွေ့ရှိခဲ့သည်။",
+      "th": "การสำรวจความลึกซ้ำใกล้ Rokar Korng ในกัมพูชาพบหลุมขุดทรายและการเปลี่ยนแปลงของท้องแม่น้ำโขง"
+    },
+    "feature_id": "kh-hackney-rokar-kong-sand",
+    "sources": [
+      {
+        "title": "Hackney et al. · Sand extraction and riverbed change",
+        "url": "https://esurf.copernicus.org/articles/9/1323/2021/"
+      }
+    ]
+  },
+  {
+    "id": "forest",
+    "title": {
+      "en": "Deforestation",
+      "my": "သစ်တောပြုန်းတီးမှု",
+      "th": "การสูญเสียป่าไม้"
+    },
+    "pathway": {
+      "en": "Loss of ground cover can increase overland flow, soil erosion and sediment transport during heavy rain.",
+      "my": "မြေဖုံးလွှမ်းမှု လျော့နည်းလျှင် မိုးသည်းထန်ချိန် မြေပြင်ရေစီးဆင်းမှု၊ မြေဆီလွှာတိုက်စားမှုနှင့် အနည်သယ်ဆောင်မှု တိုးနိုင်သည်။",
+      "th": "เมื่อสิ่งปกคลุมดินลดลง ฝนหนักอาจเพิ่มการไหลบ่าหน้าดิน การชะล้างดิน และการเคลื่อนที่ของตะกอน"
+    },
+    "example": {
+      "en": "A Houay Pano study in Laos measured runoff and sediment as land use shifted toward teak plantations. The mechanism depends in part on understory and soil cover.",
+      "my": "လာအို Houay Pano တွင် ကျွန်းစိုက်ခင်းများ တိုးလာစဉ် မြေပြင်ရေစီးနှင့် အနည်ကို တိုင်းတာခဲ့သည်။ မြေဖုံးပင်များနှင့် မြေဆီအပေါ်ယံ လွှမ်းခြုံမှုကလည်း သက်ရောက်သည်။",
+      "th": "งานวิจัยที่ห้วยปาโนในลาววัดน้ำไหลบ่าและตะกอนระหว่างการเปลี่ยนไปปลูกสัก พืชชั้นล่างและสิ่งปกคลุมดินมีส่วนต่อกระบวนการนี้"
+    },
+    "feature_id": "la-ird-s4",
+    "sources": [
+      {
+        "title": "Ribolzi et al. · Houay Pano runoff and sediment study",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5479865/"
+      }
+    ]
+  },
+  {
+    "id": "construction",
+    "title": {
+      "en": "Construction",
+      "my": "ဆောက်လုပ်ရေး",
+      "th": "การก่อสร้าง"
+    },
+    "pathway": {
+      "en": "Rain can wash sediment off exposed construction surfaces. Site-specific runoff sampling is needed to quantify a contribution.",
+      "my": "မိုးရေက ဆောက်လုပ်ရေးနေရာရှိ ဖုံးအုပ်မထားသော မြေသားမှ အနည်ကို သယ်သွားနိုင်သည်။ ပမာဏကို သိရန် နေရာအလိုက် ရေစီးနမူနာ လိုအပ်သည်။",
+      "th": "ฝนอาจชะตะกอนจากพื้นที่ก่อสร้างที่เปิดหน้าดิน การประเมินปริมาณต้องเก็บตัวอย่างน้ำไหลบ่าของพื้นที่นั้น"
+    },
+    "example": {
+      "en": "Yunnan’s transport department documented construction of the Yongchang bridge across the Lancang.",
+      "my": "ယူနန် ပို့ဆောင်ရေးဌာနက လန်ချန်းမြစ်ကို ဖြတ်သည့် ယုံချန်းတံတား ဆောက်လုပ်မှုကို မှတ်တမ်းတင်ထားသည်။",
+      "th": "หน่วยงานคมนาคมยูนนานเผยแพร่ข้อมูลการก่อสร้างสะพานหย่งชางข้ามแม่น้ำล้านช้าง"
+    },
+    "feature_id": "cn-yongchang-lancang-bridge",
+    "sources": [
+      {
+        "title": "Yunnan Department of Transport · Yongchang bridge",
+        "url": "https://jtyst.yn.gov.cn/xyxw/202609/t20260907_4190572.html"
+      },
+      {
+        "title": "US EPA · Construction stormwater",
+        "url": "https://www.epa.gov/npdes/stormwater-discharges-construction-activities"
+      }
+    ]
+  },
+  {
+    "id": "climate",
+    "title": {
+      "en": "Climate and natural conditions",
+      "my": "ရာသီဥတုနှင့် သဘာဝအခြေအနေ",
+      "th": "ภูมิอากาศและสภาพธรรมชาติ"
+    },
+    "pathway": {
+      "en": "Seasonal flow controls dilution and sediment movement. Temperature influences oxygen solubility, and local geology can contribute naturally occurring minerals.",
+      "my": "ရာသီအလိုက် ရေစီးနှုန်းက ပျော့သွားမှုနှင့် အနည်ရွေ့လျားမှုကို သက်ရောက်စေသည်။ အပူချိန်သည် ရေတွင် အောက်ဆီဂျင်ပျော်ဝင်မှုနှင့် ဆက်စပ်၍ ဒေသခံကျောက်များမှ သတ္တုဓာတ်များ ပါလာနိုင်သည်။",
+      "th": "การไหลตามฤดูกาลมีผลต่อการเจือจางและการเคลื่อนที่ของตะกอน อุณหภูมิมีผลต่อการละลายของออกซิเจน และธรณีวิทยาท้องถิ่นอาจเป็นแหล่งแร่ตามธรรมชาติ"
+    },
+    "example": {
+      "en": "The Mekong River Commission documented low-flow and drought conditions during 2019–2021.",
+      "my": "မဲခေါင်မြစ်ကော်မရှင်က ၂၀၁၉–၂၀၂၁ ခုနှစ်အတွင်း ရေစီးနည်းခြင်းနှင့် မိုးခေါင်ခြင်းကို မှတ်တမ်းပြုခဲ့သည်။",
+      "th": "คณะกรรมาธิการแม่น้ำโขงบันทึกสภาพน้ำไหลน้อยและภัยแล้งระหว่างปี 2019–2021"
+    },
+    "feature_id": "",
+    "sources": [
+      {
+        "title": "MRC · Low flow and drought conditions 2019–2021",
+        "url": "https://www.mrcmekong.org/publications/mekong-low-flow-and-drought-conditions-in-2019-2021/"
+      },
+      {
+        "title": "Mekong River Commission · State of the Basin Report 2023",
+        "url": "https://www.mrcmekong.org/publications/mekong-river-basin-2023-state-of-the-basin-report-2/"
+      }
+    ]
+  }
+]

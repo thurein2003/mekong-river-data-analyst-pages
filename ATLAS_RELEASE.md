@@ -1,14 +1,47 @@
-# Environmental Atlas v1.0.0
+# Mekong Environmental and Biodiversity Atlas
 
-December 11, 2026. The atlas is a geographic release derived from public monitoring v1.2.0 and separate, source-licensed inventories. The monitoring and species releases retain their existing versions and checksums. [Live atlas](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) · [Country coverage](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [Data sources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis)
+## v1.1.0 · December 12, 2026
 
-The current Water Quality website also reads the [Water Quality supplement](WATER_QUALITY_RELEASE.md). Its location and measurement additions have separate files, checksums and attribution.
+The [atlas](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) and [Water Quality dashboard](https://thurein2003.github.io/mekong-river-data-analyst-pages/water-quality.html) share station, species and facility identities. The integration builds on atlas v1.0.0, monitoring v1.2.0, water supplement v1.0.0, species v1.0.0 and Loricariidae v1.0.0. The [v1.1.0 manifest](docs/data/atlas-integration-release.json) records the component versions, counts and new file checksums.
+
+| Addition | Grain and coverage |
+| --- | --- |
+| [Populated places](docs/data/atlas-places.geojson) | One GeoNames point per location inside the generalized basin. 966 points include Thailand 397, Cambodia 276, Vietnam 120, Laos 96, China 71 and Myanmar 6. |
+| [Pressure examples](docs/data/pressure-examples.json) | One topic with a documented example, potential pathway and sources. Thirteen topics have English, Burmese and Thai text. |
+| [Pressure photographs](docs/data/pressure-photos.json) | One licensed or public-domain reference per topic. Captions identify the location and credit. `image_role` marks a documented site photograph or a contextual image of a comparable process. Eleven images are resized WebP derivatives. |
+| [Integration source catalog](docs/data/atlas-integration-sources.csv) | One public publisher or photograph reference per URL added to the GIS catalog. Twenty-six entries supplement the existing sources. |
+
+### Identifiers and precision
+
+- Stations retain `site_id` or the authoritative feature `id`. Extended geography shares those keys with the existing atlas. Map links use `map.html?feature=ID` and chart links use `water-quality.html?feature=ID#water-analytics`. `view`, `matrix` and `measure` can select chart type, sample material and parameter with unit.
+- GeoNames fields `id`, `name`, `local_name` and `aliases` support direct links and multilingual search. `country`, `admin1_code`, `admin2_code` and publisher feature code `subtype` retain the gazetteer context. `province` and `district` join published administrative names by code. `source_last_updated` is the GeoNames record date, and `source_locator` carries the source ID. Coordinates are published WGS84 place points. GeoNames place coverage is incomplete, particularly for villages. The place layer includes all retained countries and is independent of water or fish coverage.
+- A fish locality link encodes species ID, locality country, published waterbody, source URL and source locator. A same-taxon voucher with matching provenance and coordinates within 0.00001° on each axis resolves to its existing voucher ID. A modeled region link joins the species and named ecoregion IDs. Modeled ranges and publisher locality points carry distinct labels. The 115 locality records include 13 with coordinates.
+- Introduced suckermouth catfish are loaded from the existing occurrence GeoJSON. The layer contains 153 recorded points in the six focus countries, including 22 in the Mekong basin and 131 in other basin context. The country and scope filters preserve the distinction. A published invasion status needs separate matched evidence. Local sightings and record frequency give no abundance estimate.
+- The details panel lists the closest four published points per evidence group within 25 km. These are straight-line distances. Directed upstream and downstream links use the published SWORD network where a verified linkage exists.
+- Records without verified coordinates remain accessible by source table, search or species link. Existing source limitations include gaps in fish mortality, farm and fishing boundaries, industrial discharges, nutrient, organic pollution and fish-tissue series, forest disturbance footprints and downloadable paired discharge. Water Results retain original values and qualifiers. The dedicated charts apply thresholds only when the reference matches the record jurisdiction, material, basis and unit.
+
+### Refresh and validate
+
+Download the public [GeoNames cities500 archive](https://download.geonames.org/export/dump/cities500.zip) and its [level 1](https://download.geonames.org/export/dump/admin1CodesASCII.txt) and [level 2](https://download.geonames.org/export/dump/admin2Codes.txt) administrative names into the local source cache. GeoNames updates these files. The exported GeoJSON records the snapshot hashes and retrieval date.
+
+```sh
+python tools/export_atlas_places.py /path/to/cache/cities500.zip --admin1 /path/to/cache/admin1CodesASCII.txt --admin2 /path/to/cache/admin2Codes.txt --retrieved YYYY-MM-DD
+python tools/build_atlas_integration_release.py --date YYYY-MM-DD
+python tools/build_atlas_integration_release.py --date YYYY-MM-DD --check
+python tools/validate_environmental_atlas.py
+python tools/validate_water_quality_release.py
+python tools/validate_loricariid_release.py
+```
+
+Keep the publisher archives outside the website checkout. Review new image credits and license terms in `pressure-photos.json`. When previewing, verify source-oriented country results, the four layer groups, station and species link round-trips and published downloads at the repository subpath. [Coverage and methods](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [GIS source catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis)
+
+## Base atlas v1.0.0 · December 11, 2026
 
 ## Inventory
 
 | Record type | Rows | Coverage and grain |
 | --- | ---: | --- |
-| Monitoring stations | 43 | One public station record, including 16 stations without a source-supported point. The atlas carries an example reading and presents separate dated metal series where available. |
+| Monitoring stations | 43 | One public station record, including 16 stations without a source-supported point. The atlas carries an example reading and provides historical source rows where available. |
 | Fish events | 14 | One public event index entry. Two points represent reported localities. Twelve entries retain unknown exact coordinates. |
 | Specimens | 4 | One published species specimen location. |
 | Dams and other barriers | 405 | One Global Dam Watch barrier. Twenty-eight include a corroborated May 2024 operating status. |
@@ -70,4 +103,5 @@ The online browser geometry was retrieved from the CUAHSI mirror and cross-check
 
 ## Changelog
 
+- **v1.1.0** adds a unified location atlas, separate water analytics, populated places, documented fish distribution and cited pressure examples.
 - **v1.0.0** adds source-backed facility, reservoir, mine, protected habitat, incident and infrastructure layers, the directed river network, a classified land-cover overlay, and site readings with downloadable rows. Existing water and fish records retain their project IDs.

@@ -5,8 +5,9 @@ import {
 } from './charts.js';
 import {t} from './language.js';
 import {atlasKinds, locationName} from './atlas-visual.js';
+import {mapLink, stationID} from './atlas-data.js';
 
-const views = ['trends', 'updown', 'by-river', 'by-country', 'paired', 'rain', 'discharge', 'hydrology', 'events', 'coverage'];
+const views = ['trends', 'by-station', 'by-river', 'by-country', 'exceedances', 'updown', 'paired', 'rain', 'discharge', 'hydrology', 'events', 'coverage'];
 const activityViews = ['mine-country', 'mine-type', 'industry-type', 'barriers', 'incidents', 'aquaculture'];
 const focus = new Set(['station', 'mine', 'industry', 'dam', 'reservoir', 'incident', 'dredging', 'waste', 'evidence', 'aquaculture', 'infrastructure']);
 const display = code => t(countries[code] || code);
@@ -22,7 +23,6 @@ const reported = row => [row.result_as_reported, row.unit_as_reported].filter(Bo
 const rowsWithDates = rows => rows.filter(row => iso.test(waterWindow(row)[0] || ''));
 const publicCSV = async name => parseCSV(await (await fetchFile('data/' + name + '.csv')).text());
 const bins = rows => rows.reduce((values, key) => values.set(key, (values.get(key) || 0) + 1), new Map());
-const stationID = row => row?.properties?.site_id || row?.siteId || row?.id;
 const isStation = row => row?.kind === 'station';
 
 function bar(entries, axis) {
@@ -101,13 +101,18 @@ function plotPairs(matches) {
   }] : [];
 }
 
-function reference(rows, parameter, matrix, unit) {
-  const note = byId('wq-reference');
+function applicableReference(rows, parameter, matrix, unit) {
   let ref = referenceFor(rows, parameter, matrix, unit);
   if (!ref && rows.length && rows.every(row => row.location_country_code === 'TH' && ['office9-nov-2026', 'zenodo-pcd'].includes(row.source_id)) &&
       parameter === 'arsenic' && matrix === 'surface_water' && unit === 'mg/L') {
     ref = {value: 0.010, text: 'Thai PCD surface water classes 2–4 reference', url: 'https://epo09.pcd.go.th/th/news/detail/194560'};
   }
+  return ref;
+}
+
+function reference(rows, parameter, matrix, unit) {
+  const note = byId('wq-reference');
+  const ref = applicableReference(rows, parameter, matrix, unit);
   note.replaceChildren();
   note.hidden = !ref;
   if (!ref) return [];
@@ -148,9 +153,11 @@ function toggleFullscreen() {
   return active;
 }
 
-function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope, onScope, clear, riverKey, extensionVersion}) {
+function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope, onScope, clear, riverKey, extensionVersion, initial}) {
   const control = Object.fromEntries(['view', 'matrix', 'measure', 'x', 'from', 'to'].map(key => [key, byId('wq-' + key)]));
   const activityView = byId('activity-view'), sites = new Map(atlasRows.map(row => [row.id, row]));
+  const stations = new Map(atlasRows.filter(isStation).map(row => [stationID(row), row]));
+  let preferred = initial;
   const dated = bounds => row => dateMatches(waterWindow(row), bounds.from, bounds.to);
   const versionText = () => 'v' + release.version + (extensionVersion ? ' · ' + t('wq-extension') + ' v' + extensionVersion : '');
   const atlasText = () => [atlasVersion && 'Atlas v' + atlasVersion, extensionVersion && t('wq-extension') + ' v' + extensionVersion]
@@ -158,10 +165,19 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
   const fullscreen = toggleFullscreen();
   let damSeries, loadingDam = false;
   const sourceGrid = records('wq', [
-    ['Station', row => row.site_name],
+    ['Station', row => {
+      const station = stations.get(row.site_id) || sites.get(row.site_id);
+      if (!station) return row.site_name;
+      const cell = element('div', row.site_name);
+      const map = element('a', t('view-on-map'), 'subline');
+      map.href = mapLink(station.id);
+      cell.append(map);
+      return cell;
+    }],
     ['Sampling date or window', dateText],
     ['Reported result', reported],
     ['Reporting limit', row => row.reporting_limit],
+    ['wq-threshold', row => row.reference_value == null ? '' : link(row.reference_url, row.reference_value + ' ' + row.unit_normalized)],
     ['Evidence status', row => [row.evidence_status, row.route_direction && t('atlas-' + row.route_direction)].filter(Boolean).join(' · ')],
     ['wq-horizontal', row => {
       if (!row.x_source_url) return '';
@@ -220,7 +236,7 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
     }, selected, riverKey));
     if (hydrology && (!selected.selected || ['dam', 'reservoir'].includes(selected.selected.kind))) ensureDamSeries();
     const waterMatrices = values(siteScoped, 'matrix', value => materials[value] || value);
-    options(control.matrix, waterMatrices, {all: null, preferred: 'surface_water'});
+    options(control.matrix, waterMatrices, {all: null, preferred: preferred?.matrix || 'surface_water'});
     const pairedParameter = view === 'rain' ? 'rainfall' : view === 'discharge' ? 'river_discharge' : '';
     const companionSites = pairedParameter ? new Set(hydro.filter(row => row.analyte_normalized === pairedParameter)
       .map(row => row.paired_site_id || row.site_id)) : null;
@@ -228,7 +244,8 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
       row.matrix === control.matrix.value && (!companionSites || companionSites.has(row.site_id)));
     const choices = [...new Set(pool.map(measureKey))].map(key => [key, measureLabel(key)]).sort((a, b) => a[1].localeCompare(b[1]));
     if (!choices.some(([key]) => key === control.measure.value)) control.measure.value = '';
-    options(control.measure, choices, {all: null, preferred: hydrology ? 'reservoir_water_level|m' : view === 'rain' ? 'turbidity|NTU' : 'arsenic|mg/L'});
+    options(control.measure, choices, {all: null, preferred: preferred?.measure ||
+      (hydrology ? 'reservoir_water_level|m' : view === 'rain' ? 'turbidity|NTU' : 'arsenic|mg/L')});
     options(control.x, choices.filter(([key]) => key !== control.measure.value), {all: null,
       preferred: 'turbidity|NTU'});
     byId('wq-matrix-control').hidden = hydrology;
@@ -282,21 +299,34 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
         note.hidden = false;
         note.textContent = [...new Set(sourceRows.map(row => row.vertical_datum).filter(Boolean))].join(' · ');
       }
-    } else if (['by-river', 'by-country'].includes(view)) {
+    } else if (['by-station', 'by-river', 'by-country'].includes(view)) {
       method = 'wq-distribution-method';
       const groups = new Map();
       for (const row of sourceRows.filter(isQuantified)) {
-        const name = view === 'by-river' ? row.river_name || t('River unspecified') : display(row.location_country_code);
-        if (!groups.has(name)) groups.set(name, []);
-        groups.get(name).push(row);
+        const key = view === 'by-station' ? row.site_id : view === 'by-river' ? row.river_name || t('River unspecified') : row.location_country_code;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(row);
       }
       traces = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([name, rows]) => ({
-        type: 'box', name: safe(name), y: rows.map(row => Number(row.value_numeric)), boxpoints: rows.length < 5 ? 'all' : false,
+        type: 'box', name: safe(view === 'by-station' ? locationName(stations.get(name) || {name: rows[0].site_name}) :
+          view === 'by-country' ? display(name) : name),
+        y: rows.map(row => Number(row.value_numeric)), boxpoints: rows.length < 5 ? 'all' : false,
         marker: {color: '#236780'}, quartilemethod: 'linear',
       }));
       pointCount = traces.reduce((sum, trace) => sum + trace.y.length, 0);
-      layout.xaxis = {type: 'category', tickformat: '', title: {text: t(view === 'by-river' ? 'River or catchment' : 'Country')}};
+      layout.xaxis = {type: 'category', tickformat: '', title: {text: t(view === 'by-station' ? 'Station' : view === 'by-river' ? 'River or catchment' : 'Country')}};
       layout.shapes = reference(sourceRows, param, control.matrix.value, unit);
+    } else if (view === 'exceedances') {
+      method = 'wq-exceedances-method';
+      const evaluated = sourceRows.filter(isQuantified).flatMap(row => {
+        const ref = applicableReference([row], param, control.matrix.value, unit);
+        return ref ? [{...row, reference_value: ref.value, reference_url: ref.url}] : [];
+      });
+      sourceRows = evaluated.filter(row => Number(row.value_numeric) > row.reference_value);
+      traces = stationSeries(sourceRows).filter(trace => trace.mode === 'markers');
+      pointCount = traces.reduce((sum, trace) => sum + trace.x.length, 0);
+      layout.shapes = reference(sourceRows, param, control.matrix.value, unit);
+      message = evaluated.length ? 'wq-no-exceedances' : 'wq-no-applicable-threshold';
     } else if (['paired', 'rain', 'discharge'].includes(view)) {
       let pairs;
       let horizontal;
@@ -460,18 +490,28 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
     drawImpacts();
   }
   byId('wq-filters').addEventListener('submit', event => event.preventDefault());
-  byId('wq-filters').addEventListener('change', drawWater);
+  byId('wq-filters').addEventListener('change', event => {
+    if (['wq-country', 'wq-river', 'wq-site'].includes(event.target.id)) return;
+    preferred = null;
+    drawWater();
+  });
   activityView.addEventListener('change', drawActivity);
   byId('wq-reset').addEventListener('click', clear);
   document.addEventListener('mekong-language', localize);
-  onScope(changedScope);
+  onScope(() => {preferred = null; changedScope();});
   localize();
   changedScope();
+  if (views.includes(initial?.view)) {
+    control.view.value = initial.view;
+    control.matrix.value = '';
+    control.measure.value = '';
+    drawWater();
+  }
 }
 
 export function startWaterDashboard({
   release, records: atlasRows = [], atlasVersion = '', scope = () => ({}), onScope = () => {}, clear = () => {},
-  riverKey = value => (value || '').toLowerCase(), extensionVersion = '',
+  riverKey = value => (value || '').toLowerCase(), extensionVersion = '', initial = {}, onData = () => {},
 } = {}) {
   let initialized = false;
   async function init() {
@@ -482,20 +522,17 @@ export function startWaterDashboard({
       const [measurements, addition, hydro] = await Promise.allSettled([
         recordsFor(manifest, 'water'), publicCSV('water-measurements'), publicCSV('water-hydrology'), loadPlotly(),
       ]);
+      const byID = new Map([...(measurements.value || []), ...(addition.value || [])].map(row => [row.release_record_id, row]));
+      const water = [...byID.values()];
+      onData(water);
       installDashboard({
-        release: manifest, water: [...(measurements.value || []), ...(addition.value || [])],
-        hydro: hydro.value || [], atlasRows, atlasVersion, scope, onScope, clear, riverKey, extensionVersion,
+        release: manifest, water,
+        hydro: hydro.value || [], atlasRows, atlasVersion, scope, onScope, clear, riverKey, extensionVersion, initial,
       });
     } catch (error) {
       console.error(error);
       for (const id of ['wq-context', 'activity-context']) byId(id).textContent = t('wq-load-error');
     }
   }
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    init();
-  }, {rootMargin: '300px'});
-  observer.observe(byId('water-analytics'));
-  if (location.hash === '#water-analytics') init();
+  init();
 }

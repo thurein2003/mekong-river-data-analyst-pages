@@ -1,6 +1,6 @@
 # Water Quality supplement v1.0.0
 
-Source review date **December 12, 2026**. The [public Water Quality page](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) loads this edition alongside monitoring v1.2.0 and Environmental Atlas v1.0.0. Source records and methods are available in the [source catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis). The [release manifest](docs/data/water-release.json) records country counts, versions and SHA-256 digests.
+Source review date **December 12, 2026**. The [public Water Quality page](https://thurein2003.github.io/mekong-river-data-analyst-pages/water-quality.html) loads this edition alongside monitoring v1.2.0 and Environmental Atlas v1.1.0. Source records and methods are available in the [source catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis). The [release manifest](docs/data/water-release.json) records country counts, versions and SHA-256 digests.
 
 ## Release inventory
 
@@ -26,7 +26,7 @@ Source review date **December 12, 2026**. The [public Water Quality page](https:
 
 ## Chart and map methods
 
-- The default map shows monitoring, mines, dams, industry and incidents. The menu adds optional context layers. Source-provided points and outlines are distinct from unpositioned reports. Selecting a location opens its evidence panel. A search result or the evidence list can open records without precise positions.
+- The dedicated atlas starts with monitoring, fish observations, dams and incidents. Its layer menu adds other records. Source-provided points and outlines are distinct from unpositioned reports. Selecting a location opens its evidence panel. A search result or the evidence list can open records without precise positions.
 - Atlas directional paths provide the source-supported upstream and downstream scope. The comparison includes connected station results by analyte, material and unit. Facility proximity, operational inventory presence and verified chemistry results have separate roles. A covered network path alone supplies no pollution attribution.
 - Time-series triangles mark numeric reporting limits and source rows retain the original qualifier. Lines join successive verified Office 1 sampling rounds where both results are quantified. Box plots summarize quantified values. Paired water variables match source, sample, site and material. Rainfall matches the same calendar day at the documented catchment. The before-and-after view requires a dated event, a source-supported station relationship and measurements on both sides. Coverage counts released rows by sampling-start year and source station. A zero in the heatmap describes public-data coverage.
 - Thai surface-water arsenic references apply to qualifying Thai records with mg/L units. Other Office 1 threshold rules retain their original jurisdiction, material and basis checks. Reservoir levels preserve their vertical datum. The aquaculture chart presents whole-province tonnes with no basin-wide reallocation.
@@ -61,7 +61,7 @@ python tools/validate_loricariid_release.py
 python3 -m http.server 8000 --directory docs
 ```
 
-Open `map.html` and verify the map, chart controls, downloads and source records. GitHub Pages publishes the repository’s `main:/docs` directory.
+Open `water-quality.html` and `map.html` and verify the cross-page links, charts, maps, downloads and source records. GitHub Pages publishes the repository’s `main:/docs` directory.
 
 ## Changelog
 

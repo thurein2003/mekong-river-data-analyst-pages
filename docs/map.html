@@ -4,31 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore environmental activity and verified water-quality measurements across the Mekong–Lancang basin.">
-  <title>Water Quality | Mekong River Research</title>
+  <title>Mekong Environmental and Biodiversity Atlas</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/vendor/leaflet.css">
   <link rel="stylesheet" href="assets/vendor/MarkerCluster.css">
   <link rel="stylesheet" href="assets/map.css">
-  <link rel="stylesheet" href="assets/water-dashboard.css">
   <script defer src="assets/vendor/leaflet.js"></script>
   <script defer src="assets/vendor/leaflet.markercluster.js"></script>
   <script type="module" src="assets/map.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="map.html" aria-current="page">Water Quality</a><a href="fish.html">Fish</a><a href="map.html#environmental-map">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
-  <main id="main" class="container sources-main water-page">
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html" aria-current="page">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <main id="main" class="container sources-main atlas-page">
     <header class="atlas-header">
-      <h1 data-i18n="Water Quality">Water Quality</h1>
-      <p data-i18n="wq-intro">Explore environmental activity and compare published measurements across the Mekong–Lancang basin.</p>
-      <p class="release-label" id="atlas-release" aria-live="polite"></p>
+      <h1 data-i18n="atlas-page-title">Mekong Environmental and Biodiversity Atlas</h1>
+      <p data-i18n="atlas-page-intro">Search the basin and explore monitoring sites, fish records, and human activities.</p>
+      <div class="atlas-meta"><p class="release-label" id="atlas-release" aria-live="polite"></p><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
     </header>
-    <section id="environmental-map" class="water-map" aria-labelledby="water-map-title">
-      <div class="water-section-heading"><h2 id="water-map-title" data-i18n="wq-map">Interactive Environmental Map</h2><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
+    <section id="environmental-map" class="water-map" aria-label="Mekong atlas">
     <div id="map-workspace" class="map-workspace">
       <div class="map-toolbar">
         <form id="location-search" role="search">
-          <input type="search" id="location-query" placeholder="Search a place, station, facility or river" data-placeholder="atlas-search" aria-label="Search a place, station, facility or river">
+          <input type="search" id="location-query" placeholder="Search locations" data-placeholder="atlas-search-short" aria-label="Search a place, station, facility or river">
           <button class="button primary" type="submit">Search</button>
         </form>
         <div class="atlas-filters">
@@ -44,28 +42,49 @@
                 <label><input type="radio" name="basemap" value="satellite"><span class="style-option" data-i18n="atlas-satellite">Satellite · 2016</span></label>
                 <label><input type="radio" name="basemap" value="terrain"><span class="style-option">Terrain</span></label>
               </fieldset>
-              <fieldset><legend data-i18n="atlas-monitoring">Monitoring and biodiversity</legend>
+              <fieldset><legend data-i18n="atlas-layer-water">Water</legend>
                 <label><input type="checkbox" value="station" checked><span class="style-option">Monitoring stations</span></label>
-                <label><input type="checkbox" value="fish"><span class="style-option">Documented fish observations</span></label>
+                <label><input type="checkbox" value="sediment" checked><span class="style-option" data-i18n="atlas-sediment-stations">Sediment sampling stations</span></label>
+                <label><input type="checkbox" value="incident" checked><span class="style-option" data-i18n="atlas-incident">Pollution incidents</span></label>
+              </fieldset>
+              <fieldset><legend data-i18n="atlas-layer-fish">Fish</legend>
+                <label><input type="checkbox" value="fish" checked><span class="style-option">Documented fish observations</span></label>
                 <label><input type="checkbox" value="specimen"><span class="style-option">Specimen locations</span></label>
                 <label><input type="checkbox" value="species"><span class="style-option">Species distribution</span></label>
+                <div id="map-species-control" class="map-species-control" hidden>
+                  <label><span class="filter-label" data-i18n="Species">Species</span><select id="map-species"></select></label>
+                  <label><span class="filter-label" data-i18n="atlas-origin">Reported origin</span><select id="map-species-origin">
+                    <option value="" data-i18n="All">All</option>
+                    <option value="native" data-i18n="atlas-origin-native">Native</option>
+                    <option value="non-native" data-i18n="atlas-origin-introduced">Introduced</option>
+                  </select></label>
+                </div>
+                <label><input type="checkbox" value="pleco"><span class="style-option" data-i18n="atlas-pleco-layer">Introduced suckermouth catfish</span></label>
+                <label id="map-pleco-control" class="map-species-control" hidden><span class="filter-label" data-i18n="atlas-record-scope">Basin coverage</span>
+                  <select id="map-pleco-scope">
+                    <option value="" data-i18n="All">All</option>
+                    <option value="mekong" data-i18n="atlas-in-basin">Mekong–Lancang basin</option>
+                    <option value="context" data-i18n="atlas-other-basin">Other basin context</option>
+                  </select>
+                </label>
+                <label><input type="checkbox" value="aquaculture"><span class="style-option" data-i18n="wq-aquaculture">Aquaculture reporting areas</span></label>
                 <label><input type="checkbox" value="protected"><span class="style-option" data-i18n="atlas-protected">Protected areas and habitats</span></label>
               </fieldset>
-              <label class="map-species-control" id="map-species-control" hidden><span class="filter-label">Species</span><select id="map-species"></select></label>
-              <p id="map-species-status" class="subline" role="status" hidden></p>
-              <fieldset><legend data-i18n="atlas-activity">Environmental activity</legend>
+              <fieldset><legend data-i18n="atlas-layer-human">Human Activities</legend>
+                <label><input type="checkbox" value="gold"><span class="style-option" data-i18n="pressure-gold">Gold mining</span></label>
+                <label><input type="checkbox" value="rareEarth"><span class="style-option" data-i18n="pressure-rare">Rare earth mining</span></label>
+                <label><input type="checkbox" value="mine"><span class="style-option" data-i18n="atlas-other-mines">Other and unclassified mines</span></label>
+                <label><input type="checkbox" value="industry"><span class="style-option" data-i18n="atlas-industry">Industrial facilities</span></label>
+                <label><input type="checkbox" value="wastewater"><span class="style-option" data-i18n="atlas-wastewater">Wastewater facilities</span></label>
                 <label><input type="checkbox" value="dam" checked><span class="style-option" data-i18n="atlas-dam">Dams and barriers</span></label>
                 <label><input type="checkbox" value="reservoir"><span class="style-option" data-i18n="atlas-reservoir">Reservoirs</span></label>
-                <label><input type="checkbox" value="mine" checked><span class="style-option" data-i18n="atlas-mine">Mining sites</span></label>
-                <label><input type="checkbox" value="industry" checked><span class="style-option" data-i18n="atlas-industry">Industrial and wastewater facilities</span></label>
-                <label><input type="checkbox" value="incident" checked><span class="style-option" data-i18n="atlas-incident">Pollution incidents</span></label>
                 <label><input type="checkbox" value="infrastructure"><span class="style-option" data-i18n="atlas-infrastructure">River infrastructure</span></label>
                 <label><input type="checkbox" value="dredging"><span class="style-option" data-i18n="wq-dredging">Sand mining and dredging</span></label>
                 <label><input type="checkbox" value="waste"><span class="style-option" data-i18n="wq-waste">Plastic and solid waste</span></label>
-                <label><input type="checkbox" value="aquaculture"><span class="style-option" data-i18n="wq-aquaculture">Aquaculture reporting areas</span></label>
                 <label><input type="checkbox" value="agriculture"><span class="style-option" data-i18n="atlas-agriculture">Land cover and cropland · 2021</span></label>
               </fieldset>
-              <fieldset><legend data-i18n="atlas-context">Geographic context</legend>
+              <fieldset><legend data-i18n="atlas-layer-geography">Geography</legend>
+                <label><input type="checkbox" value="place"><span class="style-option" data-i18n="atlas-places">Populated places</span></label>
                 <label><input type="checkbox" value="country" checked><span class="style-option">Countries</span></label>
                 <label><input type="checkbox" value="province" checked><span class="style-option">Provinces and states</span></label>
                 <label><input type="checkbox" value="basin" checked><span class="style-option">Mekong basin boundary</span></label>
@@ -91,75 +110,26 @@
           <div class="map-side-title"><h2 id="results-heading">Location records</h2><p id="map-report" aria-live="polite">Loading map records…</p></div>
           <div id="map-detail" class="map-detail" hidden>
             <div class="map-detail-top"><h3 id="map-detail-title" tabindex="-1"></h3><button id="map-detail-close" class="button" type="button">Close</button></div>
-            <p class="map-view-analytics"><a id="map-view-analytics" href="#water-analytics" data-i18n="wq-view-analytics">View related measurements</a></p>
+            <p class="map-view-analytics" hidden><a id="map-view-analytics" href="water-quality.html#water-analytics" data-i18n="wq-view-analytics">View related measurements</a></p>
             <div id="map-detail-content"></div>
           </div>
           <div id="map-results" class="map-results"></div>
         </section>
       </div>
-      <p id="map-species-caption" class="map-credits" hidden></p>
+      <p id="map-species-status" class="map-credits" role="status" hidden></p>
       <div id="map-credits" class="map-credits"></div>
     </div>
     </section>
 
-    <section id="water-analytics" class="research-section water-section reveal" aria-labelledby="water-analytics-title">
-      <div class="water-section-heading"><h2 id="water-analytics-title" data-i18n="wq-analytics">Water Quality Analytics</h2></div>
-      <div class="wq-selection"><p id="wq-location" aria-live="polite" data-i18n="wq-basin">Mekong–Lancang Basin</p><button id="wq-reset" class="button" type="button" data-i18n="wq-reset">Clear location filters</button></div>
-      <section class="chart-panel wq-panel" id="wq-chart-panel" aria-labelledby="wq-chart-title">
-        <h3 id="wq-chart-title" class="wq-chart-title" data-i18n="wq-trends">Water-quality trends</h3>
-        <form class="filters wq-filters" id="wq-filters">
-          <label><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="wq-view"></select></label>
-          <label id="wq-matrix-control"><span class="filter-label" data-i18n="Material">Material</span><select id="wq-matrix"></select></label>
-          <label id="wq-measure-control"><span class="filter-label" data-i18n="Parameter">Parameter</span><select id="wq-measure"></select></label>
-          <label id="wq-x-control" hidden><span class="filter-label" data-i18n="wq-horizontal">Horizontal parameter</span><select id="wq-x"></select></label>
-          <details class="extra-filters"><summary data-i18n="wq-dates">Date range</summary><div class="extra-grid">
-            <label><span class="filter-label" data-i18n="From">From</span><input id="wq-from" type="date"></label>
-            <label><span class="filter-label" data-i18n="To">To</span><input id="wq-to" type="date"></label>
-          </div></details>
-        </form>
-        <p id="wq-context" class="chart-context" aria-live="polite" data-i18n="wq-loading">Loading source records…</p>
-        <p id="wq-reference" class="chart-reference" hidden></p>
-        <div id="wq-plot" class="plot" role="img" hidden></div><div id="wq-empty" class="empty" role="status" hidden></div>
-        <details class="records"><summary data-i18n="Chart actions and records">Chart actions and records</summary><div class="records-inner">
-          <div class="records-actions"><p id="wq-rows"></p><button class="button" id="wq-download" type="button" data-i18n="Download filtered CSV" disabled>Download filtered CSV</button><button class="button" id="wq-image" type="button" data-i18n="Export chart PNG" disabled>Export chart PNG</button><button class="button" id="wq-fullscreen" type="button" data-i18n="Fullscreen">Fullscreen</button></div>
-          <p id="wq-method" class="chart-method"></p><div id="wq-table" class="table-scroll"></div><div id="wq-pagination" class="pager"></div>
-        </div></details>
-      </section>
-    </section>
-
-    <section id="environmental-activity" class="research-section water-section reveal" aria-labelledby="activity-title">
-      <div class="water-section-heading"><h2 id="activity-title" data-i18n="wq-activity">Environmental Activity Analysis</h2></div>
-      <div class="chart-panel wq-panel">
-        <label class="wq-activity-control"><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="activity-view"></select></label>
-        <p id="activity-context" class="chart-context" aria-live="polite" data-i18n="wq-loading">Loading source records…</p>
-        <div id="activity-plot" class="plot" role="img" hidden></div><div id="activity-empty" class="empty" role="status" hidden></div>
-        <details class="records"><summary data-i18n="Chart actions and records">Chart actions and records</summary><div class="records-inner">
-          <div class="records-actions"><p id="activity-rows"></p><button class="button" id="activity-download" type="button" data-i18n="Download filtered CSV" disabled>Download filtered CSV</button><button class="button" id="activity-image" type="button" data-i18n="Export chart PNG" disabled>Export chart PNG</button></div>
-          <p class="chart-method" id="activity-method">Counts represent published inventory records. Coverage and reporting dates vary by source.</p><div id="activity-table" class="table-scroll"></div><div id="activity-pagination" class="pager"></div>
-        </div></details>
-      </div>
-    </section>
-
-    <section id="environmental-impact" class="research-section water-section reveal" aria-labelledby="water-impact-title">
-      <div class="water-section-heading"><h2 id="water-impact-title" data-i18n="wq-impact">Environmental Impact Documentation</h2></div>
-      <p class="subline" data-i18n="wq-evidence-types">Incident reports, measured results and documented river connections have distinct evidence labels.</p>
-      <div id="wq-impacts"></div>
-    </section>
-
-    <section id="water-sources" class="research-section water-section reveal" aria-labelledby="water-source-title">
-      <div class="water-section-heading"><h2 id="water-source-title" data-i18n="wq-sources">Scientific Evidence and Data Sources</h2></div>
-      <p class="subline" data-i18n="wq-source-method">Explore record provenance, reuse terms, coverage gaps and the methods used to check river connections.</p>
-      <p class="atlas-downloads">
-        <a href="sources.html?collection=gis" data-i18n="atlas-sources">Map source catalog</a><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a>
-        <a href="data/environmental.csv" download data-i18n="wq-monitoring-csv">Monitoring CSV</a>
-        <a href="data/water-measurements.csv" download data-i18n="wq-extended-csv">Additional measurements CSV</a><a href="data/water-hydrology.csv" download data-i18n="wq-hydrology-csv">Rainfall and hydrology CSV</a>
-        <a href="data/water-features.geojson" download data-i18n="wq-extension-geometry">Additional geographic records</a><a href="data/water-features.csv" download data-i18n="wq-extension-records">Additional locations CSV</a>
-        <a href="data/water-release.json" data-i18n="wq-manifest">Water release manifest</a><a href="data/atlas-records.csv" download data-i18n="atlas-csv">Atlas records CSV</a>
-        <a href="data/atlas-features.geojson" download data-i18n="atlas-geojson">Atlas GeoJSON</a><a href="data/atlas-network.geojson" download data-i18n="atlas-network-download">River network GeoJSON</a>
-      </p>
-      <p class="subline"><span data-i18n="Generalized river and administrative layers are for geographic context.">Generalized river and administrative layers are for geographic context.</span> <a href="data/map-boundaries.json" download>GeoJSON</a>.</p>
-    </section>
-    <noscript><p>Enable JavaScript for the map, or download the records and geographic layers above.</p></noscript>
+    <details class="atlas-download-panel"><summary data-i18n="atlas-download">Geographic data and sources</summary><p class="atlas-downloads">
+      <a href="sources.html?collection=gis" data-i18n="atlas-sources">Map source catalog</a>
+      <a href="data/atlas-records.csv" download data-i18n="atlas-csv">Atlas records CSV</a>
+      <a href="data/atlas-features.geojson" download data-i18n="atlas-geojson">Atlas GeoJSON</a>
+      <a href="data/atlas-places.geojson" download data-i18n="atlas-places-download">Populated places GeoJSON</a>
+      <a href="data/water-features.geojson" download data-i18n="wq-extension-geometry">Additional geographic records</a>
+      <a href="data/atlas-network.geojson" download data-i18n="atlas-network-download">River network GeoJSON</a>
+    </p></details>
+    <noscript><p>Enable JavaScript for the interactive atlas, or download the geographic data above.</p></noscript>
   </main>
   <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a></div></footer>
 </body>

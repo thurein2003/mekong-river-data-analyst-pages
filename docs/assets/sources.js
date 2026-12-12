@@ -13,11 +13,12 @@ try {
       return [];
     }
   }
-  const [releaseRows, references, spatial, species, loricariid] = await Promise.all([
-    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'), supplemental('loricariid-sources'),
+  const [releaseRows, references, spatial, species, loricariid, integration] = await Promise.all([
+    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'),
+    supplemental('loricariid-sources'), supplemental('atlas-integration-sources'),
   ]);
-  const rows = [...releaseRows, ...references, ...spatial, ...species, ...loricariid];
-  const atlasVersion = spatial.find(row => row.release_source_id.startsWith('gis:atlas-'))?.dataset_version;
+  const rows = [...releaseRows, ...references, ...spatial, ...integration, ...species, ...loricariid];
+  const atlasVersion = integration[0]?.dataset_version || spatial.find(row => row.release_source_id.startsWith('gis:atlas-'))?.dataset_version;
   const loricariidVersion = loricariid[0]?.dataset_version;
   const waterVersion = spatial.find(row => row.release_source_id.startsWith('gis:water-'))?.dataset_version;
   const collection = byId('source-collection');

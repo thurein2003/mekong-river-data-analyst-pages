@@ -23,7 +23,11 @@ const glyphs = {
   infrastructure: 'M3 7h18M5 17V7m14 10V7M5 15l7-5 7 5M3 19h18',
   protected: 'M12 3 5 6v5c0 4 2 7 7 10 5-3 7-6 7-10V6l-7-3Zm-3 9 2 2 4-5',
   direction: 'M5 12h14m-6-6 6 6-6 6',
+  place: 'M4 20h16m-14 0v-8l6-5 6 5v8m-8 0v-5h4v5',
 };
+glyphs.wastewater = glyphs.sediment;
+glyphs.pleco = glyphs.fish;
+glyphs.species = glyphs.specimen;
 
 export function symbol(kind) {
   const path = glyphs[kind];
