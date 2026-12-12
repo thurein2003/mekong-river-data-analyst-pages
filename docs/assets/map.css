@@ -177,8 +177,21 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .gnw-opacity { margin-inline-start: auto; }
 .gnw-opacity input { width: clamp(5rem, 10vw, 9rem); accent-color: var(--red); }
 .gnw-opacity output { min-width: 3ch; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+.gnw-period-label { align-self: center; color: var(--muted); font-size: .82rem; font-weight: 650; }
+.gnw-tool-bar { border-top: 1px solid var(--line); font-size: .83rem; }
+.gnw-tool-bar input[type="checkbox"] { accent-color: var(--red); }
+.gnw-tool-status { color: var(--muted); }
+#gnw-share-url { flex: 1 1 14rem; min-width: 0; padding: .4rem .55rem; border: 1px solid var(--line); border-radius: 5px; font: inherit; }
+.gnw-map-stage { position: relative; }
 #gnw-map { width: 100%; height: clamp(395px, 66dvh, 690px); background: var(--pale); font-family: inherit; }
+.gnw-comparison { position: absolute; inset: 0; z-index: 450; pointer-events: none; }
+.gnw-split-line { position: absolute; inset: 0 auto 0 var(--gnw-split, 50%); width: 2px; background: white; box-shadow: 0 0 0 1px #26384980; }
+.gnw-period { position: absolute; top: .55rem; padding: .18rem .38rem; border: 1px solid #c2ccda; border-radius: 4px; background: #fffffff2; color: var(--ink); font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.gnw-period-left { left: 3rem; }
+.gnw-period-right { right: .55rem; }
 .gnw-river-label.leaflet-tooltip { padding: .12rem .32rem; color: #07516f; font-size: .73rem; font-weight: 650; line-height: 1.35; }
+.gnw-station-popup p { margin-block: .38rem; }
+.gnw-station-links { display: flex; flex-wrap: wrap; gap: .25rem .68rem; }
 .gnw-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: .5rem .8rem; border-top: 1px solid var(--line); list-style: none; color: var(--muted); font-size: .82rem; }
 .gnw-legend li { display: flex; align-items: center; gap: .36rem; }
 .gnw-key { display: inline-block; width: 1.05rem; height: .45rem; flex: none; }
@@ -187,6 +200,7 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .gnw-key-corridor { height: 0; border-top: 2px solid #546e7a; }
 .gnw-key-loss { background: #e42b8e; }
 .gnw-key-canopy { background: #318d3c; }
+.gnw-key-station { width: .63rem; height: .63rem; border-radius: 50%; background: #125f7b; }
 .gnw-note { margin: 0; padding: .45rem .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .map-workspace { box-shadow: none; }
 .map-toolbar { background: var(--pale); border-radius: 9px 9px 0 0; }

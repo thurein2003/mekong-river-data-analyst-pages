@@ -160,6 +160,7 @@
       </div>
       <div class="gnw-controls gnw-layer-controls">
         <div id="gnw-years" class="gnw-years">
+          <span class="gnw-period-label" id="gnw-left-label" data-i18n="atlas-forest-left" hidden>Left period</span>
           <label><span class="filter-label" data-i18n="atlas-forest-from">Start year</span><select id="gnw-start"></select></label>
           <label><span class="filter-label" data-i18n="atlas-forest-through">End year</span><select id="gnw-end"></select></label>
         </div>
@@ -168,14 +169,40 @@
           <output for="gnw-opacity" id="gnw-opacity-value" aria-hidden="true">85%</output>
         </label>
       </div>
-      <div id="gnw-map" aria-label="Mekong–Lancang forest monitoring map" tabindex="0"></div>
+      <div id="gnw-compare-controls" class="gnw-controls gnw-layer-controls" hidden>
+        <div class="gnw-years">
+          <span class="gnw-period-label" data-i18n="atlas-forest-right">Right period</span>
+          <label><span class="filter-label" data-i18n="atlas-forest-from">Start year</span><select id="gnw-compare-start"></select></label>
+          <label><span class="filter-label" data-i18n="atlas-forest-through">End year</span><select id="gnw-compare-end"></select></label>
+        </div>
+        <label class="gnw-opacity"><span class="filter-label" data-i18n="atlas-forest-divider">Comparison divider</span>
+          <input type="range" id="gnw-split" min="10" max="90" value="50">
+        </label>
+      </div>
+      <div class="gnw-controls gnw-tool-bar">
+        <label id="gnw-compare-toggle"><input id="gnw-compare" type="checkbox" aria-controls="gnw-compare-controls gnw-map"><span data-i18n="atlas-forest-compare">Compare loss periods</span></label>
+        <label><input id="gnw-stations" type="checkbox" aria-controls="gnw-map"><span data-i18n="Monitoring stations">Monitoring stations</span></label>
+        <button type="button" class="button" id="gnw-share" data-i18n="atlas-forest-share">Copy view link</button>
+        <span id="gnw-share-status" class="gnw-tool-status" role="status" hidden></span>
+        <input id="gnw-share-url" type="url" readonly aria-labelledby="gnw-share-status" hidden>
+      </div>
+      <div class="gnw-map-stage">
+        <div id="gnw-map" aria-label="Mekong–Lancang forest monitoring map" tabindex="0"></div>
+        <div id="gnw-comparison" class="gnw-comparison" aria-hidden="true" hidden>
+          <div class="gnw-split-line"></div>
+          <span id="gnw-left-period" class="gnw-period gnw-period-left"></span>
+          <span id="gnw-right-period" class="gnw-period gnw-period-right"></span>
+        </div>
+      </div>
       <ul class="gnw-legend">
         <li><span class="gnw-key gnw-key-river" aria-hidden="true"></span><span data-i18n="atlas-forest-river">Mekong–Lancang main channel</span></li>
         <li><span class="gnw-key gnw-key-basin" aria-hidden="true"></span><span data-i18n="atlas-forest-basin-line">Drainage basin boundary</span></li>
         <li id="gnw-corridor-key"><span class="gnw-key gnw-key-corridor" aria-hidden="true"></span><span data-i18n="atlas-forest-corridor-line">500-mile corridor boundary</span></li>
         <li><span id="gnw-tile-key" class="gnw-key gnw-key-loss" aria-hidden="true"></span><span id="gnw-tile-label" data-i18n="atlas-forest-loss">Tree-cover loss</span></li>
+        <li id="gnw-station-key" hidden><span class="gnw-key gnw-key-station" aria-hidden="true"></span><span data-i18n="Monitoring stations">Monitoring stations</span></li>
       </ul>
       <p id="gnw-status" class="gnw-note" role="status" data-i18n="atlas-forest-loading">Loading the Mekong basin boundary…</p>
+      <p id="gnw-stations-status" class="gnw-note" role="status" hidden></p>
       <p class="gnw-note"><span id="gnw-extent-note" data-i18n="atlas-forest-corridor-method">The corridor extends about 500 mi (805 km) from the mapped main channel, including land outside the drainage basin.</span> <span id="gnw-method" data-i18n="atlas-forest-loss-method">Tree-cover loss includes temporary disturbance. The canopy density threshold is 30%.</span></p>
     </section>
 

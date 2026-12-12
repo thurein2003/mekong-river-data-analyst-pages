@@ -65,6 +65,8 @@ The [Global Nature Watch view](https://thurein2003.github.io/mekong-river-data-a
 
 Run `python3 tools/export_forest_corridor.py` with Shapely 2 and pyproj after refreshing the map boundaries. The script unions WGS84 geodesic circles around the public river line, sampling at intervals up to 20 km, then simplifies the result for display. The [corridor GeoJSON](https://thurein2003.github.io/mekong-river-data-analyst-pages/data/forest-corridor.geojson) includes the source and buffer distance.
 
+**Compare loss periods** displays two selectable year ranges over the same map. Adjust the divider with the slider or arrow keys. **Monitoring stations** loads published coordinates from `docs/data/map-records.json` and links each marker to the project's measurements and the original source. **Copy view link** preserves the map center, zoom, extent, forest settings and station layer.
+
 ## Resources catalog
 
 [Resources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html) groups publications, datasets, figures, news, and technical references by topic. Collection filters preserve the original catalogs and their source IDs, access status and reuse fields. Additional citations from the public site and release notes retain their citation locations. The consolidated CSV adds `resource_topic`, `catalog_collection` and `cited_in`.
