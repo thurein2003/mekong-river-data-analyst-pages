@@ -1,0 +1,105 @@
+name: Integrate collaborator changes
+
+on:
+  push:
+    branches-ignore:
+      - main
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to merge. Leave blank to rebuild Pages from main.
+        type: string
+        required: false
+
+permissions: {}
+
+jobs:
+  merge:
+    name: Merge branch into main
+    if: >-
+      (github.event_name == 'push' && github.event.sender.login == 'ZinLin74' && !github.event.deleted) ||
+      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner &&
+      github.ref == 'refs/heads/main' && inputs.branch != '')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: collaborator-merge-${{ inputs.branch || github.ref_name }}
+      cancel-in-progress: false
+    outputs:
+      merged: ${{ steps.integration.outputs.merged }}
+    steps:
+      - name: Open or reuse a pull request and merge the exact revision
+        id: integration
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch || github.ref_name }}
+          PUSH_SHA: ${{ github.event.after }}
+        run: |
+          if [[ "$BRANCH" == main ]] || ! git check-ref-format "refs/heads/$BRANCH"; then
+            echo '::error::Choose a valid working branch other than main.'
+            exit 1
+          fi
+
+          repo="repos/$GITHUB_REPOSITORY"
+          ref_path=$(jq -nr --arg branch "$BRANCH" '$branch | split("/") | map(@uri) | join("/")')
+          head_sha=$(gh api "$repo/git/ref/heads/$ref_path" --jq '.object.sha')
+          if [[ -n "$PUSH_SHA" && "$head_sha" != "$PUSH_SHA" ]]; then
+            echo 'Skipped because the branch has received a newer push.'
+            exit 0
+          fi
+
+          ahead=$(gh api "$repo/compare/main...$head_sha" --jq '.ahead_by')
+          if [[ "$ahead" == 0 ]]; then
+            echo 'The branch is already included in main.'
+            exit 0
+          fi
+
+          find_pull_request() {
+            gh api --method GET "$repo/pulls" -f state=open -f base=main \
+              -f "head=$GITHUB_REPOSITORY_OWNER:$BRANCH" --jq '.[0].number // empty'
+          }
+
+          number=$(find_pull_request)
+          if [[ -z "$number" ]]; then
+            if ! number=$(gh api --method POST "$repo/pulls" \
+              -f "head=$BRANCH" -f base=main -f "title=Merge $BRANCH into main" \
+              -f 'body=GitHub Actions opened this pull request to integrate a working branch. Resolve any conflicts on the working branch and push again.' \
+              --jq '.number'); then
+              # A person can open the same pull request while this job is running.
+              number=$(find_pull_request)
+            fi
+            if [[ -z "$number" ]]; then
+              echo '::error::Could not open a pull request.'
+              exit 1
+            fi
+          fi
+
+          pr_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$number"
+          printf 'Pull request: %s\n' "$pr_url" >> "$GITHUB_STEP_SUMMARY"
+          if merged=$(gh api --method PUT "$repo/pulls/$number/merge" \
+            -f "sha=$head_sha" -f merge_method=merge --jq '.merged') && [[ "$merged" == true ]]; then
+            echo 'merged=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::GitHub could not merge the selected revision. Check $pr_url for conflicts, pending requirements, or a newer push."
+            exit 1
+          fi
+
+  rebuild-pages:
+    name: Request GitHub Pages build
+    needs: merge
+    if: >-
+      !cancelled() &&
+      (needs.merge.outputs.merged == 'true' ||
+      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner &&
+      github.ref == 'refs/heads/main' && inputs.branch == ''))
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - name: Queue a build from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'
