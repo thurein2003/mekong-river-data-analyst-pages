@@ -1,5 +1,5 @@
 import {byId, count, countries, element, fetchFile, link, options, parseCSV, recordsFor, releaseInfo, tablePanel} from './common.js';
-import {plot, showFailure, startFish, startWater} from './charts.js';
+import {plot, showFailure, startFish} from './charts.js';
 
 async function startMap() {
   const [rows, borders] = await Promise.all([
@@ -46,7 +46,6 @@ async function startMap() {
 async function startReleaseCharts() {
   const release = await releaseInfo();
   const sections = {
-    water: rows => startWater(rows.filter(row => row.analyte_normalized === 'arsenic'), release),
     fish: rows => startFish(rows.filter(row => row.event_type === 'visible_abnormality'), release),
   };
   await Promise.allSettled(Object.entries(sections).map(async ([section, start]) => {
@@ -69,6 +68,6 @@ await Promise.allSettled([
   }),
   startReleaseCharts().catch(error => {
     console.error(error);
-    for (const section of ['fish', 'water']) showFailure(section);
+    showFailure('fish');
   }),
 ]);

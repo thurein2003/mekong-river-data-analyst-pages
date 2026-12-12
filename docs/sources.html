@@ -16,7 +16,7 @@
     <section class="chart-panel catalog" aria-label="Search source catalog">
       <form class="filters source-filters" id="source-filters" aria-label="Filter source catalog">
         <label><span class="filter-label">Search sources</span><input type="search" id="source-search" placeholder="Publisher, title, place, or source ID" data-placeholder="Publisher, title, place, or source ID"></label>
-        <label><span class="filter-label">Collection</span><select id="source-collection"><option value="">All sources</option><option value="release">Dataset release</option><option value="documentary">Fish documentary</option><option value="species">Species catalog</option></select></label>
+        <label><span class="filter-label">Collection</span><select id="source-collection"><option value="">All sources</option><option value="release">Dataset release</option><option value="documentary">Fish documentary</option><option value="species">Species catalog</option><option value="loricariid">Suckermouth catfish sources</option></select></label>
         <label><span class="filter-label">Country covered</span><select id="source-country"></select></label>
         <label><span class="filter-label">Source status</span><select id="source-status"></select></label>
         <button class="button reset" id="source-reset" type="button">Reset filters</button>
@@ -26,7 +26,7 @@
       <div id="source-table" class="table-scroll"></div><div id="source-pagination" class="pager"></div>
       <noscript><p class="empty">Enable JavaScript to search the catalog. <a href="data/sources.csv" download>Download the full source catalog</a>.</p></noscript>
     </section>
-    <section class="reuse reveal" aria-labelledby="reuse-title"><h2 id="reuse-title">Reuse and attribution</h2><p>The public measurement tables contain normalized publisher data. The fish and news indexes contain dates, locations, evidence labels, and publisher links.</p><ul id="license-list"></ul><p><a href="data/sources.csv" download>Download the release source catalog</a> · <a href="data/documentary-sources.csv" download>Download documentary references</a> · <a href="data/map-sources.csv" download>Map and standards references</a> · <a href="data/release.json">Monitoring release and checksums</a></p></section>
+    <section class="reuse reveal" aria-labelledby="reuse-title"><h2 id="reuse-title">Reuse and attribution</h2><p>The public measurement tables contain normalized publisher data. The fish and news indexes contain dates, locations, evidence labels, and publisher links.</p><ul id="license-list"></ul><p><a href="data/sources.csv" download>Download the release source catalog</a> · <a href="data/documentary-sources.csv" download>Download documentary references</a> · <a href="data/map-sources.csv" download>Map and standards references</a> · <a href="data/release.json">Monitoring release and checksums</a> · <a href="data/loricariid-sources.csv" download data-i18n="pleco-data-sources">Suckermouth catfish sources</a> · <a href="data/loricariid-release.json">Loricariidae release and checksums</a></p></section>
     <section class="reuse reveal" aria-labelledby="species-data-release">
       <h2 id="species-data-release">Species catalog release</h2>
       <p>Includes checklist names, documented localities and names, reviewed traits, photograph licenses and modeled ecoregion links.</p>

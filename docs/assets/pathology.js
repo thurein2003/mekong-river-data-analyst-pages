@@ -69,7 +69,8 @@ showSign(selected);
 
 const exactResult = row => `${row.result_as_reported} ${row.unit_as_reported}`;
 const windowText = row => `${row.sampling_start_date} – ${row.sampling_end_date}`;
-const showRows = tablePanel(byId('path-water-rows'), element('div'), [
+const waterRows = byId('path-water-rows');
+const showRows = waterRows && tablePanel(waterRows, element('div'), [
   ['path-chart-window', windowText],
   ['Reported result', exactResult],
   ['path-chart-source', row => link(row.primary_source_url, row.primary_source_locator)],
@@ -139,7 +140,7 @@ function drawWater(rows) {
   showRows(rows);
 }
 
-fetchFile('data/pathology-water.csv').then(response => response.text()).then(parseCSV).then(rows => {
+if (waterRows) fetchFile('data/pathology-water.csv').then(response => response.text()).then(parseCSV).then(rows => {
   drawWater(rows);
   document.addEventListener('mekong-language', () => drawWater(rows));
 }).catch(error => {

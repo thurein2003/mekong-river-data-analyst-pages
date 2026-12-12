@@ -1,5 +1,5 @@
 import {byId, count, countries, element, fetchFile, link, options, parseCSV, recordsFor, releaseInfo} from './common.js';
-import {dateMatches, evidenceLink, isLimit, isQuantified, materials, parameterLabel, plot, records, referenceFor, safe, showFailure, values, waterWindow, windowLabel} from './charts.js';
+import {dateMatches, evidenceLink, isLimit, isQuantified, materials, parameterLabel, plot, records, referenceFor, safe, showFailure, startFish, values, waterWindow, windowLabel} from './charts.js';
 import {t} from './language.js';
 
 const rowFields = [
@@ -199,10 +199,18 @@ try {
       console.error(error);
       for (const id of ['relationship', 'distribution', 'heatmap']) showFailure(id);
     }),
-    Promise.all([recordsFor(release, 'fish'), fetchFile('data/fish-categories.csv').then(async response => parseCSV(await response.text()))])
-      .then(([fish, notes]) => startCategories(fish, notes, release)).catch(error => {console.error(error); showFailure('categories');}),
+    recordsFor(release, 'fish').then(async fish => {
+      startFish(fish, release);
+      try {
+        const response = await fetchFile('data/fish-categories.csv');
+        startCategories(fish, parseCSV(await response.text()), release);
+      } catch (error) {
+        console.error(error);
+        showFailure('categories');
+      }
+    }).catch(error => {console.error(error); showFailure('fish'); showFailure('categories');}),
   ]);
 } catch (error) {
   console.error(error);
-  for (const id of ['relationship', 'distribution', 'heatmap', 'categories']) showFailure(id);
+  for (const id of ['relationship', 'distribution', 'heatmap', 'fish', 'categories']) showFailure(id);
 }

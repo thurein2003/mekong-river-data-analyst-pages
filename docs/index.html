@@ -56,6 +56,7 @@
             <details class="extra-filters"><summary>More filters</summary><div class="extra-grid"><label><span class="filter-label">Material</span><select id="water-matrix"></select></label><label><span class="filter-label">Unit</span><select id="water-unit"></select></label><div class="filter-actions"><button class="button" type="button" id="water-reset">Reset filters</button></div></div></details>
           </form>
           <p id="water-reference" class="chart-reference"></p><p class="chart-context" id="water-count" aria-live="polite">Loading measurements…</p>
+          <p class="subline"><a href="data/pathology-water.csv" download data-i18n="pleco-nk02-download">Download the NK02 arsenic series</a></p>
           <div class="plot" id="water-plot" role="img" aria-label="Timeline of station measurements" hidden></div>
           <div class="empty" id="water-empty" role="status" hidden></div>
           <details class="records" id="water-records">
@@ -66,24 +67,10 @@
       </section>
       <section id="fish-health" class="research-section reveal" aria-labelledby="fish-title">
         <div class="section-header">
-          <div><h2 id="fish-title">Fish observations</h2><p>“Zombie fish” is a media nickname for fish reported with visible signs such as sores, blisters or unusual growths. The timeline distinguishes documented observations, reported laboratory findings, sightings and unresolved reports. Open diamonds mark single date bounds. <a href="fish.html">Fish species catalog</a> · <a href="research.html#fish-categories">Reported signs and fish names</a>.</p></div>
-          <a class="text-link" href="data/fish-events.csv" download>Download the event index</a>
+          <div><h2 id="fish-title" data-i18n="pleco-name">Suckermouth Catfish</h2><p data-i18n="pleco-home">The 2026 fish feature tracks invasive armored catfishes, their identification, and source-backed occurrence records.</p></div>
+          <a href="fish.html" data-i18n="pleco-view-feature">Explore the fish feature</a>
         </div>
-        <div class="chart-panel">
-          <form id="fish-filters" class="filters" aria-label="Fish filters">
-            <label><span class="filter-label">Country</span><select id="fish-country"></select></label>
-            <label><span class="filter-label">From</span><input id="fish-from" type="date"></label>
-            <label><span class="filter-label">To</span><input id="fish-to" type="date"></label>
-            <details class="extra-filters"><summary>More filters</summary><div class="extra-grid"><label><span class="filter-label">Evidence status</span><select id="fish-status"></select></label><div class="filter-actions"><button class="button" type="button" id="fish-reset">Reset filters</button></div></div></details>
-          </form>
-          <p class="chart-context" id="fish-count" aria-live="polite">Loading fish events…</p>
-          <div class="plot" id="fish-plot" role="img" aria-label="Timeline of distinct fish observation records" hidden></div>
-          <div class="empty" id="fish-empty" role="status" hidden></div>
-          <details class="records" id="fish-records">
-            <summary>Chart actions and records</summary>
-            <div class="records-inner"><div class="records-actions"><p id="fish-rows"></p><button class="button" type="button" id="fish-download" disabled>Download filtered CSV</button><button class="button" type="button" id="fish-image" disabled>Export chart PNG</button></div><div class="table-scroll" id="fish-table"></div><div id="fish-pagination" class="pager"></div></div>
-          </details>
-        </div>
+        <p><a href="research.html#fish-observation-archive" data-i18n="pleco-fish-events-archive">Fish observation archive</a></p>
       </section>
       <section id="news" class="research-section reveal" aria-labelledby="news-title">
         <div class="section-header">

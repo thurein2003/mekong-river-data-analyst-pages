@@ -1,0 +1,61 @@
+{
+  "version": "1.0.0",
+  "checked_date": "2026-12-12",
+  "files": {
+    "loricariid-occurrences.csv": {
+      "rows": 383,
+      "sha256": "c0565dc5195c64480a33607f6d899bdbc69216bc1a4b45fb01e4cbd65abf0baa"
+    },
+    "loricariid-taxa.csv": {
+      "rows": 6,
+      "sha256": "ef2790a0a9deb16d531b579bfc628007838dcea99c7bfe1a03a6e5c1a48731e9"
+    },
+    "loricariid-evidence.csv": {
+      "rows": 17,
+      "sha256": "43f42794421f388db17e0b0c474284f5cad6e1f5865d1121036618c8eec46385"
+    },
+    "loricariid-media.csv": {
+      "rows": 11,
+      "sha256": "e7cfe45be89ce8839434e9c061d8c8813af1d16dbb4a866d36b7f18683a96efb"
+    },
+    "loricariid-catalog-evidence.csv": {
+      "rows": 14,
+      "sha256": "be89cc13c3cbea500a554beb3836f3b909b431fcbc9387fb0fc5ddd6102ce29c"
+    },
+    "loricariid-sources.csv": {
+      "rows": 42,
+      "sha256": "236c94efa9b5a48e0dafdde3c29c363ac9707234a2b402c0008b1d179c5f2bf6"
+    },
+    "loricariid-occurrences.geojson": {
+      "rows": 375,
+      "sha256": "758df379f42eb178ed1c49f2e017ab5ce7e5ccce636b99b7dec54fdee56a46c6"
+    }
+  },
+  "occurrences_by_country": {
+    "BO": 12,
+    "BR": 33,
+    "CN": 1,
+    "GF": 16,
+    "GY": 14,
+    "ID": 5,
+    "KH": 1,
+    "MM": 1,
+    "PE": 46,
+    "PH": 61,
+    "SR": 35,
+    "TH": 4,
+    "VN": 154
+  },
+  "occurrences_by_scope": {
+    "native_range": 156,
+    "context": 199,
+    "mekong": 28
+  },
+  "georeferenced": 375,
+  "gbif_screen": {
+    "reviewed_gbif_rows": 526,
+    "excluded_reuse": 101,
+    "excluded_range_scope": 47,
+    "excluded_accession_without_voucher_context": 3
+  }
+}

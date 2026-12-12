@@ -25,9 +25,9 @@ The release manifest records the counts and SHA-256 for each public CSV. The [Da
 - [Nong Khai photograph](https://commons.wikimedia.org/wiki/File:Mekong_in_Nong_Khai_4.jpg), Christophe95. CC BY-SA 4.0. The browser presents a CSS crop of the unmodified source image.
 - Plotly.js Cartesian 3.4.0. [MIT license](docs/assets/plotly-LICENSE.txt).
 
-## Fish documentary
+## Fish documentary archive
 
-[Understanding the Mekong Zombie Fish](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish-documentary.html) presents specimen identification, individual cases, and environmental context. Its arsenic and fish-event charts read the public release tables at runtime. The fish chart selects events indexed as visible abnormalities. For future releases, keep the existing schema and evidence labels or update the selection logic in `docs/assets/documentary.js`.
+[Understanding the Mekong Zombie Fish](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish-documentary.html) presents specimen identification, individual cases, and environmental context. Its fish-event chart selects events indexed as visible abnormalities. The Water Quality view provides the arsenic charts. For future releases, keep the existing schema and evidence labels or update the selection logic in `docs/assets/documentary.js`.
 
 The [documentary catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=documentary) reads `docs/data/documentary-sources.csv`. Its references and the historical voucher records in `docs/data/documentary-localities.csv` sit alongside the versioned environmental and event tables. Update the references and their evidence or access descriptions as sources change.
 
@@ -44,7 +44,7 @@ The atlas preserves the public monitoring v1.2.0 and species v1.0.0 releases. Re
 
 ## GIS, scientific charts and language controls
 
-Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) or [research charts](https://thurein2003.github.io/mekong-river-data-analyst-pages/research.html). The site runs on GitHub Pages without a build or API key. The language selector remembers English, Burmese, Thai or Simplified Chinese locally. Translations cover navigation, dashboard controls and the Fish page pathology section. Publisher data, source citations and the English documentary body retain their original wording.
+Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) or [research charts](https://thurein2003.github.io/mekong-river-data-analyst-pages/research.html). The site runs on GitHub Pages without a build or API key. The language selector remembers English, Burmese, Thai or Simplified Chinese locally. Translations cover navigation, dashboard controls, the 2026 Fish feature and the archived pathology interface. Publisher data, source citations and the English documentary body retain their original wording.
 
 - The map search covers the public location index and published geographic layers. Only source-cited station and voucher coordinates are pinned precisely. Red fish markers represent the named Hat Kham and Jinghong localities. The cited reports lack exact fish-event coordinates. The other unpositioned records remain searchable. Each station detail displays one identified example result and links to the original measurement and location references.
 - Use `python3 tools/export_map_records.py /path/to/reviewed/mekong-data-VERSION.zip` after running the public release exporter. The command takes the reviewed redistribution archive and matches its site metadata to the public environmental and fish rows. It writes `docs/data/map-records.json`.
@@ -62,15 +62,17 @@ Open the [interactive map](https://thurein2003.github.io/mekong-river-data-analy
 
 ## Fish pathology presentation
 
-The [interactive anatomy plate](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish.html#pathology) uses an original lateral illustration traced from figure 2, panel 35 of Huy, Pham and Tran (2022). Its contour, fin positions and barbels follow the reference specimen. The illustration and photograph are credited under CC BY 4.0. The cases retain the reported Pla Khae name and unresolved species. The drawing source is `tools/pathology-plate.mjs`; call `drawPlate(canvas)` in a browser and export the 1920 × 625 canvas as WebP to regenerate the asset. [Original figure](https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121) · [License](https://creativecommons.org/licenses/by/4.0/)
+The [interactive anatomy plate](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish-pathology.html#pathology) uses an original lateral illustration traced from figure 2, panel 35 of Huy, Pham and Tran (2022). Its contour, fin positions and barbels follow the reference specimen. The illustration and photograph are credited under CC BY 4.0. The cases retain the reported Pla Khae name and unresolved species. The drawing source is `tools/pathology-plate.mjs`; call `drawPlate(canvas)` in a browser and export the 1920 × 625 canvas as WebP to regenerate the asset. [Original figure](https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121) · [License](https://creativecommons.org/licenses/by/4.0/)
 
 Thai PBS C-Site credits Channarong Wongla (ชาญณรงค์ วงษ์ลา) for the Don Khai case photographs. The site links to the original publisher. Permission for standalone republication of those images and the provenance and permission for the submitted photo remain unverified. [Case photographs](https://csite.thaipbs.or.th/newsdetail/54495) · [C-Site terms](https://csite.thaipbs.or.th/learning)
 
-The NK02 chart reads `docs/data/pathology-water.csv`, an exact-row extract from the public environmental release. Release v1.2.0 has 21 published arsenic rounds at this station, including eight below the reporting limit. The sample-window start positions each point. Triangles show the reporting limit and the table preserves the full window, published result, unit and original table locator. The station data provide environmental context for the specimen reports. [Office 1 data](https://zenodo.org/records/23330747)
+The Water Quality section links `docs/data/pathology-water.csv`, an exact-row NK02 extract from the public environmental release. Release v1.2.0 has 21 published arsenic rounds at this station, including eight below the reporting limit. The table preserves the full sampling window, qualifier, published result, unit and original table locator. The station data provide environmental context for the specimen reports. [Office 1 data](https://zenodo.org/records/23330747)
 
-## Fish catalog
+## 2026 Fish feature and catalog
 
-The [Fish page](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish.html) opens with four anatomical regions and three Pla Khae case reports, including dates, specimen-specific findings and original photo links. The catalog supports common, scientific, local and historical names. The country selector uses documented basin localities. Individual profiles link to the [interactive map](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) and identify source gaps.
+[Challenging of the Year](https://thurein2003.github.io/mekong-river-data-analyst-pages/fish.html) features armored suckermouth catfishes. The page combines a scientific anatomy plate, licensed photographs, a distribution map, fish-specific charts and the Myanmar media register. The [Loricariidae v1.0.0 release](LORICARIID_RELEASE.md) describes coverage, the data dictionary, methods and refresh commands. [Search the source catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=loricariid).
+
+Catalog filters combine geographic coverage, origin, invasion, ecological and livelihood evidence, consumption and adult total length. The search supports common, scientific, original-language and historical names. Provenance and archive links are available on the individual species profiles.
 
 The [species component v1.0.0](https://thurein2003.github.io/mekong-river-data-analyst-pages/data/mekong-species-v1.0.0.zip) is linked to monitoring v1.2.0. [Data dictionary](SPECIES_DATA_DICTIONARY.md) · [Species source catalog](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=species)
 

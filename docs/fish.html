@@ -3,144 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Review the evidence behind reports of Mekong zombie fish and search the Mekong–Lancang basin species catalog.">
+  <meta name="description" content="Research invasive armored suckermouth catfishes, explore documented occurrences, and filter the Mekong–Lancang fish catalog.">
   <title>Fish | Mekong River Research</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/species.css">
-  <link rel="stylesheet" href="assets/pathology.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/MarkerCluster.css">
+  <link rel="stylesheet" href="assets/loricariid.css">
+  <script defer src="assets/vendor/leaflet.js"></script>
+  <script defer src="assets/vendor/leaflet.markercluster.js"></script>
+  <script defer src="assets/plotly-cartesian-3.4.0.min.js"></script>
+  <script type="module" src="assets/loricariid.js"></script>
   <script type="module" src="assets/fish-page.js"></script>
-  <script type="module" src="assets/pathology.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="./#water-quality">Water Quality</a><a href="fish.html" aria-current="page">Fish</a><a href="map.html">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main">
-    <section class="container pathology-intro" aria-labelledby="fish-feature-title">
-      <p class="eyebrow" data-i18n="path-intro-kicker">Fish health case review</p>
-      <h1 id="fish-feature-title" data-i18n="path-intro-title">Mekong “Zombie Fish”</h1>
-      <p data-i18n="path-intro-lead">Thai case reports describe raised nodules and damaged fins on fish known locally as Pla Khae (ปลาแค้). The exact species remains unresolved.</p>
-      <div class="path-intro-links"><a href="#species-catalog" data-i18n="Browse fish species">Browse fish species</a><a href="fish-documentary.html" data-i18n="Read the case review">Read the case review</a></div>
-    </section>
-
-    <section class="container pathology" id="pathology" aria-labelledby="visible-title">
-      <div class="path-section-heading">
-        <h2 id="visible-title" data-i18n="path-plate-title">Anatomy of the reported signs</h2>
-        <p data-i18n="path-plate-lead">Select a marked region to read the observation and open its original report.</p>
-      </div>
-      <div class="path-anatomy">
-        <figure class="path-plate">
-          <div class="path-stage">
-            <img src="assets/bagarius-anatomy.webp" width="1920" height="625" alt="Lateral scientific illustration of a Bagarius catfish with barbels, a flattened head, a high dorsal fin and a forked tail." data-alt="path-plate-alt" fetchpriority="high">
-            <span class="path-highlight" aria-hidden="true"><span class="path-region" id="path-region"></span></span>
-            <button class="path-point" type="button" style="--x:12%;--y:64%" data-sign="head" aria-controls="sign-description" aria-pressed="false" aria-label="Mouth and barbels">1</button>
-            <button class="path-point" type="button" style="--x:46%;--y:53%" data-sign="body" aria-controls="sign-description" aria-pressed="true" aria-label="Body and skin">2</button>
-            <button class="path-point" type="button" style="--x:59%;--y:75%" data-sign="fin" aria-controls="sign-description" aria-pressed="false" aria-label="Fins">3</button>
-            <button class="path-point" type="button" style="--x:80%;--y:58%" data-sign="tail" aria-controls="sign-description" aria-pressed="false" aria-label="Tail">4</button>
-          </div>
-          <figcaption class="path-plate-caption"><span data-i18n="path-plate-caption">Lateral illustration based on a published reference specimen. Markers indicate regions described in separate reports.</span> <a href="https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121">Huy et al. (2022)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
-        </figure>
-        <div class="path-case" id="sign-description" aria-live="polite" aria-atomic="true">
-          <p class="path-evidence-label" id="sign-status">Reported sighting or event</p>
-          <h3 id="sign-title">Raised bumps on the body</h3>
-          <dl>
-            <div><dt id="sign-date-label">Catch date</dt><dd><time id="sign-date" datetime="2026-04-21">21 Apr 2026</time></dd></div>
-            <div><dt data-i18n="Location">Location</dt><dd id="sign-location">Don Khai, Chiang Khan, Loei, Thailand</dd></div>
-          </dl>
-          <p id="sign-text">A fisher caught a Pla Khae with raised bumps across its body.</p>
-          <div class="path-case-links"><a id="sign-source" href="https://www.khaosodenglish.com/news/2026/04/22/abnormal-fish-found-in-mekong-near-loei-sent-for-tests/amp/">Khaosod English</a><a id="sign-photo" href="https://csite.thaipbs.or.th/newsdetail/54495" data-i18n="path-view-photos">View original photos</a></div>
-          <p class="path-small" id="sign-credit">Photos by ชาญณรงค์ วงษ์ลา (Channarong Wongla), Thai PBS C-Site.</p>
+    <section class="container pleco-hero" aria-labelledby="fish-feature-title">
+      <div class="pleco-heading"><h1 id="fish-feature-title">Challenging of the Year</h1><span class="pleco-year">2026</span></div>
+      <div class="pleco-hero-grid">
+        <div class="pleco-hero-copy">
+          <h2 data-i18n="pleco-name">Suckermouth Catfish</h2>
+          <ul class="pleco-names"><li lang="my">စုပ်ခွက်ငါး</li><li lang="th">ปลาซัคเกอร์</li><li lang="zh-Hans">清道夫鱼</li></ul>
+          <p data-i18n="pleco-intro">Armored South American freshwater catfishes entered Asian waterways through the aquarium trade. This feature follows introduced populations, their identification, and documented effects on fish and fisheries.</p>
+          <div class="pleco-links"><a href="#pleco-occurrence" data-i18n="pleco-view-occ">View occurrences</a><a href="#species-catalog" data-i18n="Browse fish species">Browse fish species</a></div>
         </div>
-      </div>
-    </section>
-
-    <section class="container pathology path-section" aria-labelledby="photo-title">
-      <div class="path-section-heading"><h2 id="photo-title" data-i18n="path-photo-title">Reference and case photographs</h2></div>
-      <div class="path-photo-grid">
-        <figure class="path-photo-card">
-          <div class="path-photo-image"><img src="assets/bagarius-vegrandis-reference.webp" alt="Lateral photograph of the reference Bagarius vegrandis specimen in figure 2, panel 35" data-alt="path-photo-alt" width="1089" height="329" loading="lazy" decoding="async"></div>
-          <figcaption><h3><span data-i18n="path-normal">Normal-form reference</span> · <i>Bagarius vegrandis</i></h3><p data-i18n="path-normal-scope">Cropped reference photograph from a Mekong tributary survey in Vietnam. The case fish are identified by their local name.</p><p class="path-small"><a href="https://arns.vnuhcmjournal.com.vn/index.php/arns/article/view/1121">Hoang Duc Huy, Hung Manh Pham &amp; Ngan Trong Tran (2022), Fig. 2 (35)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></figcaption>
+        <figure class="pleco-hero-photo">
+          <img src="assets/loricariid/lateral.webp" width="1500" height="470" alt="Side view of an armored suckermouth catfish, showing a flattened head and patterned body armor" data-alt="pleco-hero-alt" fetchpriority="high">
+          <figcaption><i>Pterygoplichthys disjunctivus</i> · <span data-i18n="pleco-reference">Reference photograph</span><br><a href="https://doi.org/10.1371/journal.pone.0333933.g001">Sharma et al. (2025), Fig. 1a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
         </figure>
-        <article class="path-photo-card path-photo-source">
-          <p class="eyebrow" data-i18n="path-external-photos">Original case photographs</p>
-          <h3 data-i18n="path-abnormal">Abnormal Pla Khae at Don Khai</h3>
-          <p data-i18n="path-abnormal-copy">Thai PBS C-Site published photographs showing raised bumps on the fish from Don Khai, Loei.</p>
-          <p class="path-small"><span data-i18n="path-photo-by">Photographs by</span> <span lang="th">ชาญณรงค์ วงษ์ลา</span> (Channarong Wongla)</p>
-          <a href="https://csite.thaipbs.or.th/newsdetail/54495" data-i18n="path-photo-open">Open Thai PBS C-Site photographs</a>
-          <p class="path-small" data-i18n="path-photo-rights">Permission to republish the case photographs and the submitted project image remains unverified.</p>
-        </article>
       </div>
     </section>
 
-    <section class="container pathology path-section" id="scientific-evidence" aria-labelledby="path-evidence-title">
-      <div class="path-section-heading">
-        <h2 id="path-evidence-title" data-i18n="path-evidence">Scientific evidence</h2>
-        <p data-i18n="path-evidence-lead">The findings below apply to the individual fish or monitoring station identified in each record.</p>
-      </div>
-      <div class="path-evidence-grid">
-        <article class="path-record">
-          <h3 data-i18n="path-observations">Physical observations</h3>
-          <p data-i18n="path-observations-copy">Reports from Loei and Chiang Rai describe raised bumps. Fisheries staff at Hat Kham described fin erosion and a hole on one side of a juvenile fish.</p>
-          <details><summary data-i18n="path-observations-more">Observation dates and sources</summary>
-            <ul>
-              <li><time datetime="2025-05-20">2025-05-20</time> · <span data-i18n="path-obs-sob">Sob Kham, Chiang Rai. Fisheries briefing described red nodules at the fins, tail, barbels and mouth.</span> <a href="https://theactive.thaipbs.or.th/news/pollution-20250521-2">Thai PBS The Active</a></li>
-              <li><time datetime="2026-04-21">2026-04-21</time> · <span data-i18n="path-obs-don">Don Khai, Loei. Catch with raised body bumps.</span> <a href="https://www.khaosodenglish.com/news/2026/04/22/abnormal-fish-found-in-mekong-near-loei-sent-for-tests/amp/">Khaosod English</a></li>
-              <li><time datetime="2026-11-24">2026-11-24</time> · <span data-i18n="path-obs-hat">Hat Kham, Nong Khai. External inspection reported fin erosion and a hole. The specific fin remains unknown.</span> <a href="https://www.tnews.co.th/social/social-news/664416">Tnews</a></li>
-            </ul>
-          </details>
-        </article>
-        <article class="path-record">
-          <h3 data-i18n="path-laboratory">Laboratory findings</h3>
-          <p class="path-record-meta"><time datetime="2025-05-20">2025-05-20</time> · <span data-i18n="path-lab-meta">Sob Kham fisheries briefing · One fish, 20 cm, 85 g</span></p>
-          <p><i>Digenea</i> <span data-i18n="path-lab-digenea">were reported in the red nodules, and</span> <i>Aeromonas hydrophila</i> <span data-i18n="path-lab-bacteria">was reported at some sites on the same fish.</span></p>
-          <details><summary data-i18n="path-lab-more">Specimen details and other reports</summary>
-            <p data-i18n="path-lab-extra">The Chiang Rai Inland Aquaculture Research and Development Center also reported changes in the liver, kidneys, spleen and gills. The published account gives the briefing date. The capture and examination dates are unavailable.</p>
-            <p><a href="https://theactive.thaipbs.or.th/news/pollution-20250521-2">Thai PBS The Active</a></p>
-            <p data-i18n="path-lab-loei">A follow-up report cites Digenea in submitted material from the Loei fish. The Hat Kham article reports plans for metals testing. Results tied to that juvenile remain unavailable.</p>
-            <p><a href="https://en.thairath.co.th/news/local/2928555">Thairath</a> · <a href="https://www.tnews.co.th/social/social-news/664416">Tnews</a></p>
-          </details>
-        </article>
-        <article class="path-record path-water" aria-labelledby="path-water-title">
-          <h3 id="path-water-title" data-i18n="path-water">Water-quality measurements</h3>
-          <p data-i18n="path-water-copy">Surface-water arsenic at station NK02, Wiang, Chiang Saen, Thailand. The monitoring samples have no specimen-level link to the fish cases.</p>
-          <div id="path-water-chart">
-            <p class="path-small" id="path-water-loading" data-i18n="path-loading">Loading station records…</p>
+    <section class="container research-section pleco-section reveal" id="pleco-identification" aria-labelledby="pleco-id-title">
+      <header class="section-header"><div><h2 id="pleco-id-title" data-i18n="pleco-id">Which fish is it?</h2><p data-i18n="pleco-id-copy">“Pleco” and local common names can refer to several Loricariidae. Where a report has no diagnostic view, voucher or genetic evidence, the atlas retains the identification at the reported rank.</p></div></header>
+      <dl class="pleco-identities">
+        <div><dt><i>Hypostomus plecostomus</i></dt><dd data-i18n="pleco-id-hyp">A distinct species native to Guianan coastal drainages. Some regional reports apply this name without showing diagnostic characters.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=761">USGS NAS</a></dd></div>
+        <div><dt><i>Pterygoplichthys pardalis</i></dt><dd data-i18n="pleco-id-par">Amazon sailfin catfish, native to the Amazon basin. Discrete spots on the underside are a diagnostic clue.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=769">USGS NAS</a></dd></div>
+        <div><dt><i>Pterygoplichthys disjunctivus</i></dt><dd data-i18n="pleco-id-dis">Vermiculated sailfin catfish, native to the Madeira drainage. Belly markings typically join into wavy lines. Intermediate patterns occur in introduced populations.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=767">USGS NAS</a></dd></div>
+      </dl>
+      <p class="subline" data-i18n="pleco-id-note">The broad dorsal fin helps separate the sailfin genus from Hypostomus. Geography, pattern, fin-ray counts and voucher material together support identification.</p>
+    </section>
+
+    <section class="container research-section pleco-section reveal" id="pleco-anatomy" aria-labelledby="pleco-anatomy-title">
+      <header class="section-header"><div><h2 id="pleco-anatomy-title" data-i18n="pleco-anatomy">Anatomy of an armored catfish</h2><p data-i18n="pleco-hotspot-prompt">Select a region to see how it functions and compare it with a published photograph.</p></div></header>
+      <div class="pleco-anatomy-grid">
+        <figure class="pleco-plate">
+          <div class="pleco-stage">
+            <img src="assets/loricariid-plate.webp" width="1560" height="650" alt="Scientific plate of a sailfin armored catfish with a separate underside drawing of the oral disc" data-alt="pleco-plate-alt" loading="lazy">
+            <button class="pleco-point" type="button" data-region="mouth" style="--x:15.7%;--y:78.2%" aria-controls="pleco-region-detail" aria-pressed="true" aria-label="Ventral sucker mouth">1</button>
+            <button class="pleco-point" type="button" data-region="armor" style="--x:52%;--y:51%" aria-controls="pleco-region-detail" aria-pressed="false" aria-label="Bony body armor">2</button>
+            <button class="pleco-point" type="button" data-region="dorsal" style="--x:52.5%;--y:17%" aria-controls="pleco-region-detail" aria-pressed="false" aria-label="Dorsal fin">3</button>
+            <button class="pleco-point" type="button" data-region="pectoral" style="--x:38.4%;--y:65.7%" aria-controls="pleco-region-detail" aria-pressed="false" aria-label="Pectoral fins">4</button>
+            <button class="pleco-point" type="button" data-region="pattern" style="--x:73.6%;--y:55.5%" aria-controls="pleco-region-detail" aria-pressed="false" aria-label="Body patterns">5</button>
+            <button class="pleco-point" type="button" data-region="air" style="--x:58.7%;--y:74%" aria-controls="pleco-region-detail" aria-pressed="false" aria-label="Air breathing">6</button>
           </div>
-          <p class="path-small"><a href="https://zenodo.org/records/23330747">Office 1 / Zenodo</a> · <a href="data/pathology-water.csv" download data-i18n="Download CSV">Download CSV</a></p>
-          <details><summary data-i18n="path-water-more">Sampling windows and source rows</summary><div class="table-scroll" id="path-water-rows"></div></details>
-          <details><summary data-i18n="path-office-nine-title">November 2026 monitoring summary</summary>
-            <p data-i18n="path-office-nine">For 9–12 November 2026, Office 9 reported surface-water arsenic at or below 0.010 mg/L at all 12 stations across Loei, Nong Khai, Bueng Kan and Nakhon Phanom.</p>
-            <p><a href="https://epo09.pcd.go.th/th/news/detail/194560" data-i18n="path-office-nine-link">Office 9 monitoring report</a></p>
-          </details>
-        </article>
-        <article class="path-record">
-          <h3 data-i18n="path-factors">Possible contributing factors</h3>
-          <p data-i18n="path-factors-copy">Parasites and bacteria were reported in an examined fish. Injury and contaminant exposure remain hypotheses for investigation.</p>
-          <details><summary data-i18n="path-factors-more">Evidence needed to evaluate exposure</summary>
-            <p data-i18n="path-factors-extra">Comparing environmental exposure with fish health requires linked fish tissue and environmental samples, consistent pathology methods and comparison fish. Visible signs alone give limited information about cause.</p>
-            <p><a href="https://doi.org/10.1017/S0031182022001172" data-i18n="path-factors-link">Review of parasites and contaminants</a></p>
-          </details>
-        </article>
-        <article class="path-record">
-          <h3 data-i18n="path-status">Current research status</h3>
-          <p data-i18n="path-status-copy">Species identification, the prevalence of visible abnormalities and any relationship with contaminants remain unresolved.</p>
-          <details><summary data-i18n="path-status-more">Unresolved specimen evidence</summary>
-            <p data-i18n="path-status-extra">The case sources lack voucher specimens or genetic identifications, survey denominators and paired environmental chemistry. Published lab summaries concern individual fish.</p>
-            <p><a href="fish-documentary.html#explanations" data-i18n="path-research-link">Case review and scientific references</a></p>
-          </details>
+          <figcaption><span data-i18n="pleco-plate-caption">Lateral drawing of a representative Pterygoplichthys and an underside detail of the oral disc.</span> <a href="https://doi.org/10.1371/journal.pone.0333933.g001">Sharma et al. (2025), Fig. 1</a></figcaption>
+        </figure>
+        <article class="pleco-region-detail" id="pleco-region-detail" aria-live="polite" aria-atomic="true">
+          <h3 id="pleco-region-title"></h3><p id="pleco-region-text"></p><div id="pleco-region-media"></div><p id="pleco-region-source"></p>
         </article>
       </div>
     </section>
 
-    <section class="container research-section reveal" id="species-catalog" aria-labelledby="species-catalog-title">
-      <div class="section-header"><div><h2 id="species-catalog-title">Mekong–Lancang fish species</h2><p>Search scientific names, documented local names, and historical names. Country filters use records with country-level evidence.</p></div><a href="sources.html?collection=species">Catalog sources</a></div>
-      <form class="filters species-filters" id="species-filters">
+    <section class="container research-section pleco-section reveal" id="pleco-occurrence" aria-labelledby="pleco-occ-title">
+      <header class="section-header"><div><h2 id="pleco-occ-title" data-i18n="pleco-occ">Native range and introduced occurrences</h2><p data-i18n="pleco-map-note">Points show source-published localities. The occurrence table also includes records without exact coordinates.</p></div><a href="sources.html?collection=loricariid" data-i18n="pleco-data-sources">Suckermouth catfish sources</a></header>
+      <p class="subline" data-i18n="pleco-coverage">Myanmar’s Ayeyarwady record and China’s Guangdong surveys provide context. No accessible focal occurrence was found for Myanmar’s Mekong reach or the Lancang in China.</p>
+      <div class="pleco-map-shell">
+        <div class="pleco-map-toolbar">
+          <div class="pleco-map-tabs" role="group" aria-label="Map region">
+            <button type="button" class="button" data-pleco-map="asia" aria-pressed="true" data-i18n="pleco-introduced">Introduced · Asia</button>
+            <button type="button" class="button" data-pleco-map="native" aria-pressed="false" data-i18n="pleco-native">Native-range localities</button>
+          </div>
+          <p id="pleco-map-status" class="subline" aria-live="polite"></p>
+          <div id="pleco-map-legend" class="pleco-map-legend"></div>
+        </div>
+        <div id="pleco-map" aria-label="Map of georeferenced armored catfish occurrences" tabindex="0"></div>
+        <p id="pleco-map-selection" class="pleco-map-note" aria-live="polite" data-i18n="pleco-map-select">Select a point to open its specimen or survey reference.</p>
+      </div>
+      <div class="chart-panel pleco-chart">
+        <div class="pleco-chart-tools">
+          <label><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="pleco-view"></select></label>
+          <label><span class="filter-label" data-i18n="Country">Country</span><select id="pleco-country"></select></label>
+          <label><span class="filter-label" data-i18n="pleco-scope">Geographic scope</span><select id="pleco-scope"></select></label>
+        </div>
+        <p class="chart-context" id="pleco-count" aria-live="polite" data-i18n="pleco-loading">Loading occurrence records…</p>
+        <p class="chart-method" id="pleco-method"></p>
+        <div class="plot" id="pleco-plot" role="img" aria-label="Suckermouth catfish chart" hidden></div>
+        <div class="empty" id="pleco-empty" role="status" hidden></div>
+        <details class="records" id="pleco-records"><summary data-i18n="Chart actions and records">Chart actions and records</summary>
+          <div class="records-inner"><div class="records-actions"><p id="pleco-rows"></p><button type="button" class="button" id="pleco-download" disabled data-i18n="Download filtered CSV">Download filtered CSV</button></div><div class="table-scroll" id="pleco-table"></div><div class="pager" id="pleco-pagination"></div></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="container research-section pleco-section reveal" id="pleco-science" aria-labelledby="pleco-science-title">
+      <header class="section-header"><div><h2 id="pleco-science-title" data-i18n="pleco-science">Evidence from studies and field records</h2><p data-i18n="pleco-science-lead">Read aquarium experiments, field samples and community reports in their own context.</p></div></header>
+      <div id="pleco-evidence" class="pleco-evidence"></div>
+      <noscript><p><a href="data/loricariid-evidence.csv" download>Download the study evidence CSV</a>.</p></noscript>
+    </section>
+
+    <section class="container research-section pleco-section reveal" id="pleco-myanmar" aria-labelledby="pleco-myanmar-title">
+      <header class="section-header"><div><h2 id="pleco-myanmar-title" data-i18n="pleco-myanmar">Myanmar reports and article review</h2><p data-i18n="pleco-myanmar-copy">Myanmar reports are indexed separately from biological records. A place name alone cannot establish a Mekong Basin occurrence.</p></div></header>
+      <details class="records pleco-reports"><summary data-i18n="pleco-read-register">Read the Myanmar source register</summary><div class="records-inner">
+        <div class="pleco-links"><a href="data/loricariid-media.csv" download data-i18n="Download CSV">Download CSV</a><a href="sources.html?collection=loricariid" data-i18n="pleco-data-sources">Suckermouth catfish sources</a></div>
+        <div id="pleco-media" class="table-scroll"></div><div id="pleco-media-pagination" class="pager"></div>
+      </div></details>
+      <p class="pleco-note" data-i18n="pleco-article-pending">The original Burmese article is needed to publish its complete English and Thai translations, including its fish amino-acid section.</p>
+    </section>
+
+    <section class="container research-section pleco-section reveal" id="species-catalog" aria-labelledby="species-catalog-title">
+      <header class="section-header"><div><h2 id="species-catalog-title">Mekong–Lancang fish species</h2><p data-i18n="pleco-catalog-method">Search original and scientific names. Filters use cited evidence. Size uses published maximum total length (TL). Records measured only as standard or fork length are unclassified.</p></div><a href="sources.html?collection=species">Catalog sources</a></header>
+      <form class="filters pleco-catalog-filters" id="species-filters">
         <label><span class="filter-label">Search species</span><input id="species-query" type="search" placeholder="Common, scientific, or local name" data-placeholder="Common, scientific, or local name"></label>
         <label><span class="filter-label">Country</span><select id="species-country"></select></label>
+        <label><span class="filter-label" data-i18n="pleco-sort">Sort by</span><select id="species-sort"></select></label>
+        <button class="button" type="reset" data-i18n="Reset filters">Reset filters</button>
+        <details class="extra-filters"><summary data-i18n="More filters">More filters</summary><div class="pleco-more-filters">
+          <label><span class="filter-label" data-i18n="pleco-origin">Origin</span><select id="species-origin"></select></label>
+          <label><span class="filter-label" data-i18n="pleco-invasion">Invasion status</span><select id="species-invasion"></select></label>
+          <label><span class="filter-label" data-i18n="pleco-ecology">Ecological impact</span><select id="species-ecology"></select></label>
+          <label><span class="filter-label" data-i18n="pleco-livelihood">Effects on local people</span><select id="species-livelihood"></select></label>
+          <label><span class="filter-label" data-i18n="pleco-consumption">Consumption</span><select id="species-consumption"></select></label>
+          <label><span class="filter-label" data-i18n="pleco-size">Adult size class (maximum TL)</span><select id="species-size"></select></label>
+        </div></details>
       </form>
       <p class="catalog-tally" id="species-count" aria-live="polite">Loading the species catalog…</p>
-      <div id="species-list" class="species-list"></div>
-      <div id="species-pagination" class="pager"></div>
-      <noscript><p>Enable JavaScript to search the profiles. <a href="data/species-inventory.csv" download>Download the inventory CSV</a>.</p></noscript>
+      <div id="species-list" class="species-list"></div><div id="species-pagination" class="pager"></div>
+    </section>
+
+    <section class="container research-section pleco-section reveal" aria-labelledby="pleco-archive">
+      <h2 id="pleco-archive" data-i18n="pleco-archive-title">Pla Khae case archive</h2>
+      <p data-i18n="pleco-archive-description">The earlier lesion and laboratory reviews concern Pla Khae and candidate Bagarius specimens.</p>
+      <p class="pleco-links"><a href="fish-pathology.html#pathology" data-i18n="path-plate-title">Anatomy of the reported signs</a><a href="fish-documentary.html" data-i18n="Understanding the Mekong Zombie Fish">Understanding the Mekong Zombie Fish</a></p>
     </section>
   </main>
   <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="./">Mekong River Research Dashboard</a><a href="sources.html?collection=species">Catalog sources</a></div></footer>

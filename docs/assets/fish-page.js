@@ -1,4 +1,4 @@
-import {byId, count, countries, element, link, options} from './common.js';
+import {byId, count, countries, element, fetchFile, link, options, parseCSV} from './common.js';
 import {t} from './language.js';
 import {loadSpecies, normalizeSpecies, photoPath, speciesHref} from './species-data.js';
 
@@ -30,30 +30,128 @@ function speciesCard(row) {
   const qualifier = /^[OH]/.test(row.nameStatus) ? t(row.nameStatus) : '';
   main.append(element('p', [where, qualifier, conservation ? `${t(row.profile?.conservation ? 'Assessment' : 'Checklist assessment')}: ${conservation}` : ''].filter(Boolean).join(' · '), 'species-meta'));
   const profile = element('a', t('Open profile'));
-  profile.href = speciesHref(row.id);
+  profile.href = row.featureHref || speciesHref(row.id);
   profile.setAttribute('aria-label', `${t('Open profile')} · ${row.scientific}`);
   item.append(main, profile);
   return item;
 }
 
+const filterOptions = {
+  origin: [['native', 'pleco-native-origin'], ['non-native', 'pleco-non-native'], ['unknown', 'Unknown']],
+  invasion: [['invasive', 'pleco-invasive'], ['introduced', 'pleco-introduced-status'], ['unknown', 'Unknown']],
+  ecology: [['beneficial', 'pleco-beneficial'], ['harmful', 'pleco-harmful'], ['mixed', 'pleco-mixed'], ['unknown', 'pleco-insufficient']],
+  livelihood: [['supports', 'pleco-supports'], ['negative', 'pleco-negative'], ['mixed', 'pleco-mixed'], ['unknown', 'Unknown']],
+  consumption: [['common', 'pleco-common-use'], ['uncommon', 'pleco-uncommon-use'], ['restricted', 'pleco-restricted'], ['unknown', 'Unknown']],
+  size: [['small', 'pleco-small'], ['medium', 'pleco-medium'], ['large', 'pleco-large'], ['unknown', 'Unknown']],
+};
+const sortOptions = [['reviewed', 'pleco-sorted-review'], ['name', 'pleco-sorted-name'], ['length', 'pleco-sorted-length']];
+const localAliasIds = new Set(['pterygoplichthys-disjunctivus', 'pterygoplichthys-pardalis', 'hypostomus-plecostomus']);
+const plecoNames = 'suckermouth catfish pleco စုပ်ခွက်ငါး မြွေပွေးငါးခူ မှန်ကပ်ငါး သန့်ရှင်းရေးငါး ချီးစားငါး လေယာဉ်ပျံငါး ปลาซัคเกอร์ 清道夫鱼';
+
+async function supplemental(file) {
+  try {
+    return parseCSV(await (await fetchFile(`data/${file}.csv`)).text());
+  } catch (error) {
+    console.error(error);
+    return [];
+  }
+}
+
+function length(row) {
+  const fb = row.fishbase || {};
+  const sizes = [
+    [fb.max_length_cm, fb.max_length_type], [fb.max_female_length_cm, fb.max_female_length_type],
+    [row.curatedTL, 'TL'],
+  ];
+  return Math.max(0, ...sizes.filter(([value, basis]) => basis === 'TL' && Number(value) > 0).map(([value]) => Number(value)));
+}
+
+function facet(row, key, country) {
+  if (key === 'size') return row.tl > 50 ? 'large' : row.tl >= 20 ? 'medium' : row.tl > 0 ? 'small' : 'unknown';
+  const review = row.context.filter(r => r.field === key && (!country || r.country_code === country));
+  const values = new Set(review.map(r => r.value));
+  if (key === 'origin') {
+    for (const source of row.locations || []) {
+      if (country && source.country_code !== country) continue;
+      const value = normalizeSpecies(source.origin);
+      if (value === 'native') values.add('native');
+      if (['introduced', 'non-native', 'nonnative'].includes(value)) values.add('non-native');
+    }
+    return values.size ? [...values] : ['unknown'];
+  }
+  if (['ecology', 'livelihood'].includes(key) && values.size > 1) return 'mixed';
+  if (values.size === 1) return [...values][0];
+  return 'unknown';
+}
+
 async function catalog() {
-  const {release, index} = await loadSpecies();
+  const [{release, index}, review, additions, aliases, names] = await Promise.all([
+    loadSpecies(), supplemental('loricariid-catalog-evidence'), supplemental('loricariid-taxa'),
+    supplemental('species-historical-names'), supplemental('species-local-names'),
+  ]);
+  const additionalSearch = new Map();
+  for (const row of [...aliases, ...names]) {
+    const id = row.species_id;
+    const name = row.name || row.historical_name || row.name_as_reported || row.synonym;
+    if (!id || !name) continue;
+    additionalSearch.set(id, `${additionalSearch.get(id) || ''} ${name}`);
+  }
+  const context = new Map();
+  for (const row of review) {
+    if (!context.has(row.species_id)) context.set(row.species_id, []);
+    context.get(row.species_id).push(row);
+  }
+  for (const row of additions) {
+    if (index.has(row.taxon_id) || row.catalog_eligible !== 'yes') continue;
+    index.set(row.taxon_id, {
+      id: row.taxon_id, scientific: row.scientific_name, common: row.common_name,
+      inventory: [], locations: [], names: [], countries: [], nameStatus: 'Published taxon profile',
+      region: 'Mekong–Lancang basin', featureHref: '#pleco-identification', curatedTL: row.max_total_length_cm,
+      search: normalizeSpecies([row.scientific_name, row.common_name, row.synonyms].join(' ')),
+    });
+  }
   const list = [...index.values()];
-  list.sort((a, b) => Number(Boolean(photoPath(b.photo))) - Number(Boolean(photoPath(a.photo))) ||
-    Number(Boolean(b.profile)) - Number(Boolean(a.profile)) || a.scientific.localeCompare(b.scientific));
-  const query = byId('species-query'), country = byId('species-country');
+  for (const row of list) {
+    row.context = context.get(row.id) || [];
+    row.tl = length(row);
+    row.countries = [...new Set([...row.countries, ...row.context.map(item => item.country_code).filter(Boolean)])];
+    row.search = normalizeSpecies([row.search, additionalSearch.get(row.id), localAliasIds.has(row.id) ? plecoNames : ''].join(' '));
+  }
+  const query = byId('species-query'), country = byId('species-country'), sort = byId('species-sort');
+  const filters = Object.fromEntries(Object.keys(filterOptions).map(key => [key, byId(`species-${key}`)]));
+  const form = byId('species-filters');
   const pageSize = 20;
   let page = 0;
   function labels() {
-    options(country, Object.entries(countries).filter(([key]) => list.some(row => row.countries.includes(key))), {all: 'All countries'});
+    options(country, Object.entries(countries), {all: 'All countries'});
+    options(sort, sortOptions, {all: null});
+    for (const [key, control] of Object.entries(filters)) options(control, filterOptions[key], {all: 'All'});
   }
   labels();
   const state = new URLSearchParams(location.search);
   if (state.get('q')) query.value = state.get('q');
-  if ([...country.options].some(option => option.value === state.get('country'))) country.value = state.get('country');
+  const controls = {country, sort, ...filters};
+  for (const [key, control] of Object.entries(controls)) {
+    if ([...control.options].some(option => option.value === state.get(key))) control.value = state.get(key);
+  }
+  function matches(row, key, filter) {
+    if (!filter) return true;
+    const seen = facet(row, key, country.value);
+    return Array.isArray(seen) ? seen.includes(filter) : seen === filter;
+  }
   function draw() {
     const words = normalizeSpecies(query.value).trim().split(/\s+/).filter(Boolean);
-    const selected = list.filter(row => (!country.value || row.countries.includes(country.value)) && words.every(word => row.search.includes(word)));
+    const selected = list.filter(row => (!country.value || row.countries.includes(country.value)) &&
+      words.every(word => row.search.includes(word)) && Object.entries(filters).every(([key, control]) => matches(row, key, control.value)));
+    selected.sort((a, b) => {
+      if (sort.value === 'length' && b.tl !== a.tl) return b.tl - a.tl;
+      if (sort.value === 'reviewed') {
+        const reviewed = Number(Boolean(photoPath(b.photo))) - Number(Boolean(photoPath(a.photo))) ||
+          Number(Boolean(b.profile)) - Number(Boolean(a.profile));
+        if (reviewed) return reviewed;
+      }
+      return a.scientific.localeCompare(b.scientific);
+    });
     const pages = Math.ceil(selected.length / pageSize);
     page = Math.max(0, Math.min(page, pages - 1));
     byId('species-count').textContent = `${count(selected.length)} ${t('of')} ${count(list.length)} ${t('taxon entries')} · ${t('Catalog')} v${release.version}`;
@@ -79,16 +177,21 @@ async function catalog() {
   function filter() {
     page = 0;
     const url = new URL(location.href);
-    url.searchParams.delete('q');
-    url.searchParams.delete('country');
+    for (const key of ['q', ...Object.keys(controls)]) url.searchParams.delete(key);
     if (query.value.trim()) url.searchParams.set('q', query.value.trim());
-    if (country.value) url.searchParams.set('country', country.value);
+    for (const [key, control] of Object.entries(controls)) if (control.value && control.value !== 'reviewed') url.searchParams.set(key, control.value);
     history.replaceState(null, '', url);
     draw();
   }
-  query.addEventListener('input', filter);
-  country.addEventListener('change', filter);
-  byId('species-filters').addEventListener('submit', event => {event.preventDefault(); filter();});
+  form.addEventListener('input', filter);
+  form.addEventListener('submit', event => {event.preventDefault(); filter();});
+  form.addEventListener('reset', event => {
+    event.preventDefault();
+    query.value = '';
+    for (const control of Object.values(controls)) control.selectedIndex = 0;
+    filter();
+    query.focus();
+  });
   document.addEventListener('mekong-language', () => {labels(); draw();});
   draw();
 }

@@ -1,5 +1,5 @@
 import {byId, count, countries, countryLabel, element, link, options, recordsFor, releaseInfo, tablePanel} from './common.js';
-import {dateMatches, iso, plot, records, showFailure, startFish, startWater, windowLabel} from './charts.js';
+import {dateMatches, iso, plot, records, showFailure, startWater, windowLabel} from './charts.js';
 import {t} from './language.js';
 
 function showCoverage(release) {
@@ -73,7 +73,7 @@ try {
   const release = await releaseInfo();
   showCoverage(release);
   document.addEventListener('mekong-language', () => showCoverage(release));
-  const starters = {water: startWater, fish: startFish, news: startNews};
+  const starters = {water: startWater, news: startNews};
   await Promise.all(Object.entries(starters).map(async ([section, start]) => {
     try { start(await recordsFor(release, section), release); }
     catch (error) { console.error(error); showFailure(section); }

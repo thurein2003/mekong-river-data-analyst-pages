@@ -1,5 +1,5 @@
 import {t} from './language.js';
-import {byId, count, countries, countryLabel, downloadCSV, element, fetchFile, label, link, options, parseCSV, recordsFor, releaseInfo, tablePanel} from './common.js';
+import {byId, count, countries, downloadCSV, element, fetchFile, label, link, options, parseCSV, recordsFor, releaseInfo, tablePanel} from './common.js';
 
 const normalize = string => string.normalize('NFKD').toLocaleLowerCase();
 try {
@@ -13,22 +13,26 @@ try {
       return [];
     }
   }
-  const [releaseRows, references, spatial, species] = await Promise.all([
-    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'),
+  const [releaseRows, references, spatial, species, loricariid] = await Promise.all([
+    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'), supplemental('loricariid-sources'),
   ]);
-  const rows = [...releaseRows, ...references, ...spatial, ...species];
+  const rows = [...releaseRows, ...references, ...spatial, ...species, ...loricariid];
   const atlasVersion = spatial.find(row => row.release_source_id.startsWith('gis:atlas-'))?.dataset_version;
+  const loricariidVersion = loricariid[0]?.dataset_version;
   const collection = byId('source-collection');
   const wanted = new URLSearchParams(location.search).get('collection');
-  const catalogue = row => row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : row.release_source_id.startsWith('species:') ? 'species' : 'release';
+  const catalogue = row => row.release_source_id.startsWith('loricariid:') ? 'loricariid' : row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : row.release_source_id.startsWith('species:') ? 'species' : 'release';
   const search = byId('source-search'), country = byId('source-country'), status = byId('source-status');
+  const allCountries = {...countries, BO: 'Bolivia', BR: 'Brazil', PE: 'Peru', GF: 'French Guiana', GY: 'Guyana',
+    SR: 'Suriname', PH: 'Philippines', ID: 'Indonesia', MY: 'Malaysia', IN: 'India'};
+  function nameList(codes) {return codes.split('|').filter(Boolean).map(code => t(allCountries[code] || code)).join(', ');}
   function labels() {
-    options(collection, [['release', 'Dataset release'], ['documentary', 'Fish documentary'], ['gis', 'Map and standards'], ['species', 'Species catalog']], {all: 'All sources'});
-    options(country, Object.entries(countries), {all: 'All countries'});
+    options(collection, [['release', 'Dataset release'], ['documentary', 'Fish documentary'], ['gis', 'Map and standards'], ['species', 'Species catalog'], ['loricariid', 'pleco-data-sources']], {all: 'All sources'});
+    options(country, Object.entries(allCountries), {all: 'All countries'});
     options(status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
   }
   labels();
-  if (['release', 'documentary', 'gis', 'species'].includes(wanted)) collection.value = wanted;
+  if (['release', 'documentary', 'gis', 'species', 'loricariid'].includes(wanted)) collection.value = wanted;
   const show = tablePanel(byId('source-table'), byId('source-pagination'), [
     ['Title and publisher', row => {
       const cell = element('div');
@@ -36,7 +40,7 @@ try {
       return cell;
     }],
     ['Coverage', row => {
-      const cell = element('div', countryLabel(row.country_codes) || 'Location unspecified');
+      const cell = element('div', nameList(row.country_codes) || 'Location unspecified');
       cell.append(element('span', row.coverage || 'Date coverage unavailable', 'subline'));
       return cell;
     }],
@@ -49,7 +53,7 @@ try {
     ['Reuse', row => row.license ? link(row.license_url, row.license) : 'Source reference'],
     ['Last checked', row => row.last_checked],
   ], 18);
-  const index = rows.map(row => [row, normalize(`${row.release_source_id} ${row.title} ${row.publisher} ${row.coverage} ${countryLabel(row.country_codes)} ${row.source_language} ${row.status}`)]);
+  const index = rows.map(row => [row, normalize(`${row.release_source_id} ${row.title} ${row.publisher} ${row.coverage} ${nameList(row.country_codes)} ${row.source_language} ${row.status}`)]);
   let filtered = [];
   function draw() {
     const inScope = row => !collection.value || collection.value === catalogue(row);
@@ -61,6 +65,7 @@ try {
       (!status.value || status.value === row.status)).map(([row]) => row);
     show(filtered);
     const version = collection.value === 'gis' && atlasVersion ? `Atlas v${atlasVersion}`
+      : collection.value === 'loricariid' ? 'Loricariidae v' + loricariidVersion
       : collection.value === 'species' ? '' : `v${release.version}`;
     byId('source-count').textContent = `${count(filtered.length)} ${t('of')} ${count(scopeCount)} ${t('sources')}${version ? ` · ${version}` : ''}`;
     byId('source-download').disabled = !filtered.length;
@@ -73,6 +78,7 @@ try {
   byId('source-reset').addEventListener('click', () => { search.value = country.value = status.value = collection.value = ''; draw(); search.focus(); });
   byId('source-download').addEventListener('click', () => {
     const filename = collection.value === 'gis' && atlasVersion ? `atlas-source-catalog-v${atlasVersion}.csv`
+      : collection.value === 'loricariid' ? 'loricariid-sources-v' + loricariidVersion + '.csv'
       : `source-catalog-v${release.version}.csv`;
     downloadCSV(filtered, filename);
   });
