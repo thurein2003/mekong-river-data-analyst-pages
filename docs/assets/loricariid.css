@@ -49,16 +49,15 @@ html:is([lang=my], [lang=th], [lang=zh-Hans]) .pleco-hero-copy h2 { font-family:
 .pleco-explorer .filter-label { font-size: .76rem; margin-bottom: .2rem; }
 .pleco-explorer select, .pleco-catalog-filters select { min-width: 0; width: 100%; }
 .pleco-explorer select { background: #fff; border: 1px solid var(--line); border-radius: 5px; padding: .32rem .45rem; min-height: 36px; font: inherit; font-size: .88rem; color: var(--ink); }
-.pleco-views { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.pleco-views > div { min-width: 0; }
-.pleco-chart-pane { border-left: 1px solid var(--line); padding-bottom: .35rem; }
+.pleco-chart-pane { padding-bottom: .35rem; }
+.pleco-views[data-active-view=map] .pleco-chart-pane,
+.pleco-views[data-active-view=chart] .pleco-map-pane { display: none; }
 .pleco-pane-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .6rem; padding: .55rem .8rem; min-height: 3.65rem; }
 .pleco-pane-tools label { display: flex; align-items: center; gap: .5rem; width: 100%; }
 .pleco-pane-tools label > span { flex: none; margin: 0; }
 .pleco-pane-tools label > select { max-width: 24rem; }
 .pleco-pane-tools p { margin: 0; }
 .pleco-map-tabs, .pleco-view-switch { display: inline-flex; flex-wrap: wrap; gap: .2rem; background: var(--pale); border: 1px solid var(--line); border-radius: 6px; padding: .15rem; }
-.pleco-view-switch { display: none; }
 .pleco-map-tabs button, .pleco-view-switch button { min-height: 30px; padding: .28rem .55rem; border-radius: 4px; border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; font-size: .81rem; line-height: 1.35; font-weight: 650; }
 .pleco-map-tabs button[aria-pressed=true], .pleco-view-switch button[aria-pressed=true] { color: var(--dark-red); background: #fff; border-color: var(--line); }
 #pleco-map { height: clamp(250px, 24vw, 305px); width: 100%; background: #edf4f7; }
@@ -83,11 +82,6 @@ html:is([lang=my], [lang=th], [lang=zh-Hans]) .pleco-hero-copy h2 { font-family:
 @media (max-width: 740px) {
   .pleco-hero-grid, .pleco-anatomy-grid, .pleco-identities, .pleco-evidence { grid-template-columns: minmax(0, 1fr); }
   .pleco-catalog-filters, .pleco-more-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pleco-views { grid-template-columns: minmax(0, 1fr); }
-  .pleco-view-switch { display: inline-flex; }
-  .pleco-chart-pane { border-left: 0; }
-  .pleco-views[data-active-view=map] .pleco-chart-pane,
-  .pleco-views[data-active-view=chart] .pleco-map-pane { display: none; }
 }
 @media (max-width: 385px) {
   .pleco-point { width: 39px; height: 39px; }
