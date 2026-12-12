@@ -36,18 +36,8 @@
       </div>
     </section>
 
-    <section class="container research-section pleco-section reveal" id="pleco-identification" aria-labelledby="pleco-id-title">
-      <header class="section-header"><div><h2 id="pleco-id-title" data-i18n="pleco-id">Which fish is it?</h2><p data-i18n="pleco-id-copy">“Pleco” and local common names can refer to several Loricariidae. Where a report has no diagnostic view, voucher or genetic evidence, the atlas retains the identification at the reported rank.</p></div></header>
-      <dl class="pleco-identities">
-        <div><dt><i>Hypostomus plecostomus</i></dt><dd data-i18n="pleco-id-hyp">A distinct species native to Guianan coastal drainages. Some regional reports apply this name without showing diagnostic characters.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=761">USGS NAS</a></dd></div>
-        <div><dt><i>Pterygoplichthys pardalis</i></dt><dd data-i18n="pleco-id-par">Amazon sailfin catfish, native to the Amazon basin. Discrete spots on the underside are a diagnostic clue.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=769">USGS NAS</a></dd></div>
-        <div><dt><i>Pterygoplichthys disjunctivus</i></dt><dd data-i18n="pleco-id-dis">Vermiculated sailfin catfish, native to the Madeira drainage. Belly markings typically join into wavy lines. Intermediate patterns occur in introduced populations.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=767">USGS NAS</a></dd></div>
-      </dl>
-      <p class="subline" data-i18n="pleco-id-note">The broad dorsal fin helps separate the sailfin genus from Hypostomus. Geography, pattern, fin-ray counts and voucher material together support identification.</p>
-    </section>
-
     <section class="container research-section pleco-section reveal" id="pleco-anatomy" aria-labelledby="pleco-anatomy-title">
-      <header class="section-header"><div><h2 id="pleco-anatomy-title" data-i18n="pleco-anatomy">Anatomy of an armored catfish</h2><p data-i18n="pleco-hotspot-prompt">Select a region to see how it functions and compare it with a published photograph.</p></div></header>
+      <header class="section-header"><div><h2 id="pleco-anatomy-title" data-i18n="pleco-identification-anatomy">Identification and anatomy</h2><p data-i18n="pleco-hotspot-prompt">Select a region to see how it functions and compare it with a published photograph.</p></div></header>
       <div class="pleco-anatomy-grid">
         <figure class="pleco-plate">
           <div class="pleco-stage">
@@ -65,35 +55,78 @@
           <h3 id="pleco-region-title"></h3><p id="pleco-region-text"></p><div id="pleco-region-media"></div><p id="pleco-region-source"></p>
         </article>
       </div>
+      <details id="pleco-identification" class="records pleco-identification">
+        <summary data-i18n="pleco-id">Which fish is it?</summary>
+        <div class="records-inner">
+          <p class="subline" data-i18n="pleco-id-copy">“Pleco” and local common names can refer to several Loricariidae.</p>
+          <dl class="pleco-identities">
+            <div><dt><i>Hypostomus plecostomus</i></dt><dd data-i18n="pleco-id-hyp">A distinct species native to Guianan coastal drainages. Some regional reports apply this name without showing diagnostic characters.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=761">USGS NAS</a></dd></div>
+            <div><dt><i>Pterygoplichthys pardalis</i></dt><dd data-i18n="pleco-id-par">Amazon sailfin catfish, native to the Amazon basin. Discrete spots on the underside are a diagnostic clue.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=769">USGS NAS</a></dd></div>
+            <div><dt><i>Pterygoplichthys disjunctivus</i></dt><dd data-i18n="pleco-id-dis">Vermiculated sailfin catfish, native to the Madeira drainage. Belly markings typically join into wavy lines. Intermediate patterns occur in introduced populations.</dd><dd><a href="https://nas.er.usgs.gov/queries/factsheet.aspx?speciesid=767">USGS NAS</a></dd></div>
+          </dl>
+          <p class="subline" data-i18n="pleco-id-note">The broad dorsal fin helps separate the sailfin genus from Hypostomus. Geography, pattern, fin-ray counts and voucher material together support identification.</p>
+        </div>
+      </details>
     </section>
 
     <section class="container research-section pleco-section reveal" id="pleco-occurrence" aria-labelledby="pleco-occ-title">
-      <header class="section-header"><div><h2 id="pleco-occ-title" data-i18n="pleco-occ">Native range and introduced occurrences</h2><p data-i18n="pleco-map-note">Points show source-published localities. The occurrence table also includes records without exact coordinates.</p></div><a href="sources.html?collection=loricariid" data-i18n="pleco-data-sources">Suckermouth catfish sources</a></header>
-      <p class="subline" data-i18n="pleco-coverage">Myanmar’s Ayeyarwady record and China’s Guangdong surveys provide context. No accessible focal occurrence was found for Myanmar’s Mekong reach or the Lancang in China.</p>
-      <div class="pleco-map-shell">
-        <div class="pleco-map-toolbar">
-          <div class="pleco-map-tabs" role="group" aria-label="Map region">
-            <button type="button" class="button" data-pleco-map="asia" aria-pressed="true" data-i18n="pleco-introduced">Introduced · Asia</button>
-            <button type="button" class="button" data-pleco-map="native" aria-pressed="false" data-i18n="pleco-native">Native-range localities</button>
+      <header class="section-header pleco-explorer-heading">
+        <h2 id="pleco-occ-title" data-i18n="pleco-explorer">Occurrence explorer</h2>
+        <a href="sources.html?collection=loricariid" data-i18n="Sources">Sources</a>
+      </header>
+      <div class="pleco-explorer">
+        <div class="pleco-explorer-toolbar">
+          <div class="pleco-geography">
+            <label><span class="filter-label" data-i18n="Country">Country</span><select id="pleco-country"></select></label>
+            <label><span class="filter-label" data-i18n="pleco-scope">Geographic scope</span><select id="pleco-scope"></select></label>
           </div>
-          <p id="pleco-map-status" class="subline" aria-live="polite"></p>
-          <div id="pleco-map-legend" class="pleco-map-legend"></div>
+          <div class="pleco-view-switch" role="group" aria-label="Explorer view" data-aria="pleco-explorer-view">
+            <button type="button" data-pleco-view="map" aria-controls="pleco-map-pane" aria-pressed="true" data-i18n="Map">Map</button>
+            <button type="button" data-pleco-view="chart" aria-controls="pleco-chart-pane" aria-pressed="false" data-i18n="pleco-chart">Chart</button>
+          </div>
         </div>
-        <div id="pleco-map" aria-label="Map of georeferenced armored catfish occurrences" tabindex="0"></div>
-        <p id="pleco-map-selection" class="pleco-map-note" aria-live="polite" data-i18n="pleco-map-select">Select a point to open its specimen or survey reference.</p>
-      </div>
-      <div class="chart-panel pleco-chart">
-        <div class="pleco-chart-tools">
-          <label><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="pleco-view"></select></label>
-          <label><span class="filter-label" data-i18n="Country">Country</span><select id="pleco-country"></select></label>
-          <label><span class="filter-label" data-i18n="pleco-scope">Geographic scope</span><select id="pleco-scope"></select></label>
+        <div class="pleco-views" id="pleco-views" data-active-view="map">
+          <div id="pleco-map-pane" class="pleco-map-pane">
+            <div class="pleco-pane-tools">
+              <div class="pleco-map-tabs" role="group" aria-label="Map region" data-aria="pleco-map-region">
+                <button type="button" data-pleco-map="asia" aria-pressed="true" data-i18n="pleco-map-asia">Asia</button>
+                <button type="button" data-pleco-map="native" aria-pressed="false" data-i18n="pleco-map-native">Native range</button>
+              </div>
+              <p id="pleco-map-status" class="subline" aria-live="polite"></p>
+            </div>
+            <div id="pleco-map" aria-label="Map of published occurrence coordinates" data-aria="pleco-map-label" tabindex="0"></div>
+            <div id="pleco-map-legend" class="pleco-map-legend"></div>
+            <div id="pleco-map-selection" class="pleco-map-note" aria-live="polite" hidden></div>
+          </div>
+          <div id="pleco-chart-pane" class="pleco-chart-pane">
+            <div class="pleco-pane-tools">
+              <label><span class="filter-label" data-i18n="pleco-chart-view">Chart view</span><select id="pleco-view"></select></label>
+            </div>
+            <p class="pleco-chart-summary subline" id="pleco-count" aria-live="polite" data-i18n="pleco-loading">Loading occurrence records…</p>
+            <div class="plot" id="pleco-plot" role="img" aria-label="Suckermouth catfish chart" hidden></div>
+            <div class="empty" id="pleco-empty" role="status" hidden></div>
+          </div>
         </div>
-        <p class="chart-context" id="pleco-count" aria-live="polite" data-i18n="pleco-loading">Loading occurrence records…</p>
-        <p class="chart-method" id="pleco-method"></p>
-        <div class="plot" id="pleco-plot" role="img" aria-label="Suckermouth catfish chart" hidden></div>
-        <div class="empty" id="pleco-empty" role="status" hidden></div>
-        <details class="records" id="pleco-records"><summary data-i18n="Chart actions and records">Chart actions and records</summary>
+        <details class="records" id="pleco-records">
+          <summary data-i18n="pleco-records-label">Source records and CSV</summary>
           <div class="records-inner"><div class="records-actions"><p id="pleco-rows"></p><button type="button" class="button" id="pleco-download" disabled data-i18n="Download filtered CSV">Download filtered CSV</button></div><div class="table-scroll" id="pleco-table"></div><div class="pager" id="pleco-pagination"></div></div>
+        </details>
+        <details class="records">
+          <summary data-i18n="pleco-coverage-methods">Coverage and methods</summary>
+          <div class="records-inner pleco-methods">
+            <p id="pleco-method"></p>
+            <p data-i18n="pleco-map-note">The map shows source-published coordinates. Records without exact locations remain in the table.</p>
+            <p data-i18n="pleco-coverage">Myanmar’s Ayeyarwady record and China’s Guangdong surveys provide context. No accessible focal occurrence was found for Myanmar’s Mekong reach or the Lancang in China.</p>
+          </div>
+        </details>
+        <details class="records pleco-reports" id="pleco-myanmar">
+          <summary data-i18n="pleco-myanmar-short">Myanmar reports</summary>
+          <div class="records-inner pleco-methods">
+            <p data-i18n="pleco-myanmar-copy">Myanmar media summaries are indexed separately from biological records.</p>
+            <p><a href="data/loricariid-media.csv" download data-i18n="Download CSV">Download CSV</a></p>
+            <div id="pleco-media" class="table-scroll"></div><div id="pleco-media-pagination" class="pager"></div>
+            <p data-i18n="pleco-article-pending">The original Burmese article is needed for complete English and Thai translations.</p>
+          </div>
         </details>
       </div>
     </section>
@@ -102,15 +135,6 @@
       <header class="section-header"><div><h2 id="pleco-science-title" data-i18n="pleco-science">Evidence from studies and field records</h2><p data-i18n="pleco-science-lead">Read aquarium experiments, field samples and community reports in their own context.</p></div></header>
       <div id="pleco-evidence" class="pleco-evidence"></div>
       <noscript><p><a href="data/loricariid-evidence.csv" download>Download the study evidence CSV</a>.</p></noscript>
-    </section>
-
-    <section class="container research-section pleco-section reveal" id="pleco-myanmar" aria-labelledby="pleco-myanmar-title">
-      <header class="section-header"><div><h2 id="pleco-myanmar-title" data-i18n="pleco-myanmar">Myanmar reports and article review</h2><p data-i18n="pleco-myanmar-copy">Myanmar reports are indexed separately from biological records. A place name alone cannot establish a Mekong Basin occurrence.</p></div></header>
-      <details class="records pleco-reports"><summary data-i18n="pleco-read-register">Read the Myanmar source register</summary><div class="records-inner">
-        <div class="pleco-links"><a href="data/loricariid-media.csv" download data-i18n="Download CSV">Download CSV</a><a href="sources.html?collection=loricariid" data-i18n="pleco-data-sources">Suckermouth catfish sources</a></div>
-        <div id="pleco-media" class="table-scroll"></div><div id="pleco-media-pagination" class="pager"></div>
-      </div></details>
-      <p class="pleco-note" data-i18n="pleco-article-pending">The original Burmese article is needed to publish its complete English and Thai translations, including its fish amino-acid section.</p>
     </section>
 
     <section class="container research-section pleco-section reveal" id="species-catalog" aria-labelledby="species-catalog-title">

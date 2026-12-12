@@ -1,5 +1,5 @@
 import {byId, count, countries, element, fetchFile, link, options, parseCSV, tablePanel, downloadCSV} from './common.js';
-import {plot, safe, values, windowLabel} from './charts.js';
+import {plot, values, windowLabel} from './charts.js';
 import {locale, t} from './language.js';
 
 const prefix = 'pleco-';
@@ -33,7 +33,13 @@ function anatomy() {
   const caption = element('figcaption');
   caption.append(link(photoSource, credit + ', Fig. 1' + number), ' · ',
     link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'));
-  figure.append(image, caption);
+  const photoLink = element('a');
+  photoLink.href = image.src;
+  photoLink.target = '_blank';
+  photoLink.rel = 'noopener noreferrer';
+  photoLink.setAttribute('aria-label', tr('enlarge-photo') + ' · ' + image.alt);
+  photoLink.append(image);
+  figure.append(photoLink, caption);
   node('region-title').textContent = tr('region-' + selectedRegion);
   node('region-text').textContent = tr('function-' + selectedRegion);
   node('region-media').replaceChildren(figure);
@@ -52,6 +58,9 @@ document.addEventListener('mekong-language', anatomy);
 
 const historic = ['#pathology', '#scientific-evidence', '#visible-title', '#photo-title'];
 if (historic.includes(location.hash)) location.replace('fish-pathology.html' + location.hash);
+for (const id of ['pleco-identification', 'pleco-myanmar']) {
+  if (location.hash === '#' + id) byId(id).open = true;
+}
 
 const read = async file => parseCSV(await (await fetchFile('data/loricariid-' + file + '.csv')).text());
 const results = await Promise.allSettled([
@@ -176,9 +185,13 @@ function charts() {
   let plottedRows = rows;
   const horizontal = currentView !== 'timeline';
   const yTitle = tr(evidenceView ? 'study-count' : 'record-count');
-  let settings = {xaxis: {type: 'category', title: {text: t('Year')}}, yaxis: {title: {text: yTitle}, rangemode: 'tozero', dtick: 1}};
+  let settings = {
+    height: 298, margin: {t: 8, r: 16, b: 43, l: 50},
+    xaxis: {type: 'linear', tickformat: 'd', title: {text: t('Year')}},
+    yaxis: {title: {text: yTitle}, tickformat: 'd', rangemode: 'tozero', nticks: 6},
+  };
   if (horizontal) {
-    settings = {margin: {t: 10, r: 20, b: 55, l: 22}, height: 420,
+    settings = {margin: {t: 10, r: 16, b: 48, l: 22}, height: 298,
       xaxis: {type: 'linear', tickformat: 'd', rangemode: 'tozero', title: {text: currentView === 'samples' ? tr('fish-count') : yTitle}},
       yaxis: {type: 'category', automargin: true}};
   }
@@ -186,16 +199,20 @@ function charts() {
     plottedRows = rows.filter(plotted);
     if (plottedRows.length) {
       const years = grouped(plottedRows, 'observed_from', date => date.slice(0, 4)).sort();
-      series.push({type: 'bar', x: years.map(([year]) => year), y: years.map(([, n]) => n),
-        marker: {color: colors.mekong}, hovertemplate: '%{x}<br>%{y}<extra></extra>'});
-      delete settings.yaxis.dtick;
+      const labels = years.map(([year]) => Number(year));
+      const totals = years.map(([, n]) => n);
+      const span = labels.at(-1) - labels[0];
+      settings.xaxis.dtick = [40, 20, 10, 5, 1].find(step => span >= step * 3) || 1;
+      if (Math.max(...totals) < 6) settings.yaxis.dtick = 1;
+      series.push({type: 'bar', x: labels, y: totals, width: .85,
+        marker: {color: colors.mekong}, hovertemplate: '%{x:.0f}<br>%{y}<extra></extra>'});
     }
   } else if (currentView === 'basins') {
     if (rows.length) {
       settings.barmode = 'stack';
       settings.showlegend = true;
-      settings.legend = {orientation: 'h', y: -.22};
-      settings.height = Math.max(380, 27 * grouped(rows, 'country').length + 100);
+      settings.legend = {orientation: 'h', y: -.24};
+      settings.height = Math.max(260, 21 * grouped(rows, 'country').length + 125);
       const countriesInChart = [...new Set(rows.map(row => row.country))].sort((a, b) => countryName(b).localeCompare(countryName(a)));
       settings.yaxis.categoryorder = 'array';
       settings.yaxis.categoryarray = countriesInChart.map(countryName);
@@ -227,10 +244,9 @@ function charts() {
     if (plottedRows.length) series.push(bars(grouped(plottedRows, 'category', key => tr('impact-' + key)), colors.mekong));
   }
   chartRows = currentView === 'timeline' ? rows : plottedRows;
-  const context = [tr('view-' + currentView), version && t('Dataset') + ' v' + version,
-    count(plottedRows.length) + ' ' + t('source records')].filter(Boolean);
+  const context = [count(plottedRows.length) + ' ' + t('source records'), version && 'v' + version].filter(Boolean);
   const dateBounds = plottedRows.flatMap(row => [row.observed_from, row.observed_to]).filter(Boolean).sort();
-  if (dateBounds.length) context.push(windowLabel([dateBounds[0], dateBounds.at(-1)]));
+  if (dateBounds.length) context.push(windowLabel([dateBounds[0].slice(0, 4), dateBounds.at(-1).slice(0, 4)]));
   node('count').textContent = context.join(' · ');
   const excluded = currentView === 'timeline' && chartRows.length - plottedRows.length;
   node('method').textContent = tr('method-' + currentView) + (excluded ? ' ' + count(excluded) + ' ' + tr('undated') : '');
@@ -252,7 +268,7 @@ const mapNotice = node('map-status');
 const mapSelection = node('map-selection');
 function selectMarker(rows) {
   shownMarker = rows;
-  mapSelection.removeAttribute('data-i18n');
+  mapSelection.hidden = !rows.length;
   mapSelection.replaceChildren();
   for (const row of rows) {
     const line = element('span', null, 'pleco-marker-info');
@@ -269,7 +285,8 @@ function map() {
     return;
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const view = L.map(node('map'), {scrollWheelZoom: false, minZoom: 2, maxZoom: 12, zoomAnimation: !reduced.matches});
+  const mapNode = node('map');
+  const view = L.map(mapNode, {scrollWheelZoom: false, minZoom: 2, maxZoom: 12, zoomSnap: .25, zoomAnimation: !reduced.matches});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   }).addTo(view);
@@ -282,9 +299,9 @@ function map() {
     }),
   }).addTo(view) : L.layerGroup().addTo(view);
   if (boundaries?.sources?.basin?.source_url) {
-    L.control.attribution({prefix: false, position: 'bottomleft'}).addAttribution(
+    view.attributionControl.addAttribution(
       '<a href="https://datacatalog.worldbank.org/infrastructure-data/search/dataset/0041426/major-river-basins-of-the-world">World Bank basin boundary</a>'
-    ).addTo(view);
+    );
   }
   const basin = boundaries?.features?.find(feature => feature.properties.layer === 'basin');
   const basinLayer = basin ? L.geoJSON(basin, {interactive: false, style: {
@@ -292,9 +309,11 @@ function map() {
   }}) : null;
   const groups = [...document.querySelectorAll('[data-pleco-map]')];
   const status = () => {
-    const records = occurrences.filter(row => (row.origin === 'native') === (mapMode === 'native'));
+    const records = occurrences.filter(row => keep(row) && (row.origin === 'native') === (mapMode === 'native'));
     const points = records.filter(row => row.lat && row.lon);
-    mapNotice.textContent = count(points.length) + ' / ' + count(records.length) + ' ' + tr('georeferenced');
+    mapNotice.textContent = points.length
+      ? count(points.length) + '/' + count(records.length) + ' ' + tr('mapped')
+      : tr('no-map-points');
     const legend = node('map-legend');
     legend.replaceChildren(...(mapMode === 'native' ? ['native_range'] : ['mekong', 'context'])
       .map(key => {
@@ -305,7 +324,14 @@ function map() {
     if (shownMarker.length) selectMarker(shownMarker);
     return points;
   };
+  let pendingBounds;
+  function fitWhenVisible() {
+    if (!pendingBounds || !mapNode.clientWidth) return;
+    view.fitBounds(pendingBounds, {padding: [15, 15], maxZoom: 7, animate: false});
+    pendingBounds = null;
+  }
   function render() {
+    selectMarker([]);
     const points = status(), localities = new Map();
     drawn.clearLayers();
     pointsLayer.clearLayers();
@@ -338,22 +364,49 @@ function map() {
       marker.addTo(pointsLayer);
     }
     const bounds = mapMode === 'native' ? [[-17, -80], [11, -44]] : [[-11, 94], [32, 128]];
-    view.fitBounds(bounds, {padding: [18, 18], animate: false});
+    pendingBounds = points.length && (country.value || scope.value)
+      ? L.latLngBounds(points.map(row => [Number(row.lat), Number(row.lon)]))
+      : bounds;
+    fitWhenVisible();
     for (const button of groups) button.setAttribute('aria-pressed', String(button.dataset.plecoMap === mapMode));
   }
   for (const button of groups) button.addEventListener('click', () => {
     mapMode = button.dataset.plecoMap;
-    shownMarker = [];
-    mapSelection.dataset.i18n = 'pleco-map-select';
-    mapSelection.textContent = tr('map-select');
+    render();
+  });
+  for (const select of [country, scope]) select.addEventListener('change', () => {
+    const origins = new Set(occurrences.filter(keep).map(row => row.origin));
+    if (origins.size === 1) mapMode = origins.has('native') ? 'native' : 'asia';
     render();
   });
   document.addEventListener('mekong-language', status);
-  new ResizeObserver(() => view.invalidateSize({pan: false})).observe(node('map'));
+  new ResizeObserver(() => {
+    if (!mapNode.clientWidth) return;
+    view.invalidateSize();
+    fitWhenVisible();
+  }).observe(mapNode);
   render();
 }
 
+const panelButtons = [...document.querySelectorAll('[data-pleco-view]')];
+for (const button of panelButtons) button.addEventListener('click', () => {
+  node('views').dataset.activeView = button.dataset.plecoView;
+  for (const control of panelButtons) control.setAttribute('aria-pressed', String(control === button));
+});
+
+let chartWidth = 0;
+new ResizeObserver(([entry]) => {
+  const {width} = entry.contentRect;
+  if (width === chartWidth) return;
+  chartWidth = width;
+  const chart = node('plot');
+  if (width && !chart.hidden && chart.classList.contains('js-plotly-plot')) {
+    Plotly.Plots.resize(chart).catch(() => {});
+  }
+}).observe(node('chart-pane'));
+
 function localize() {
+  for (const target of document.querySelectorAll('[data-aria]')) target.setAttribute('aria-label', t(target.dataset.aria));
   selections();
   charts();
   science();
