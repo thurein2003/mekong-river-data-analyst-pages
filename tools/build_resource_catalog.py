@@ -139,7 +139,7 @@ def build(root, check):
         coverage="Mekong–Lancang forest monitoring view in the atlas", source_language="en", last_checked="2026-12-12")
     add("https://tiles.globalforestwatch.org/", "Global Nature Watch Tile Cache", "maps", "Map · Mekong forest monitoring",
         publisher="World Resources Institute", status="Publisher tile service",
-        coverage="Atlas renders forest tile layers within the Mekong–Lancang basin", source_language="en", last_checked="2026-12-12")
+        coverage="Mekong–Lancang main channel corridor (500 miles either side) and drainage basin", source_language="en", last_checked="2026-12-12")
     add("https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13",
         "Hansen Global Forest Change v1.13", "maps", "Map · Mekong forest monitoring",
         publisher="Hansen et al. / UMD, Google, USGS and NASA", source_language="en", last_checked="2026-12-12",

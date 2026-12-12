@@ -172,7 +172,21 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .gnw-controls label { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .5rem; }
 .gnw-controls select { max-width: 100%; padding: .35rem .5rem; background: white; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font: inherit; font-size: .83rem; }
 .gnw-controls .filter-label { margin: 0; font-size: .81rem; }
+.gnw-layer-controls { border-top: 1px solid var(--line); background: var(--pale); }
+.gnw-years { display: flex; flex-wrap: wrap; gap: .45rem .7rem; }
+.gnw-opacity { margin-inline-start: auto; }
+.gnw-opacity input { width: clamp(5rem, 10vw, 9rem); accent-color: var(--red); }
+.gnw-opacity output { min-width: 3ch; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
 #gnw-map { width: 100%; height: clamp(395px, 66dvh, 690px); background: var(--pale); font-family: inherit; }
+.gnw-river-label.leaflet-tooltip { padding: .12rem .32rem; color: #07516f; font-size: .73rem; font-weight: 650; line-height: 1.35; }
+.gnw-legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; padding: .5rem .8rem; border-top: 1px solid var(--line); list-style: none; color: var(--muted); font-size: .82rem; }
+.gnw-legend li { display: flex; align-items: center; gap: .36rem; }
+.gnw-key { display: inline-block; width: 1.05rem; height: .45rem; flex: none; }
+.gnw-key-river { height: 0; border-top: 3px solid #075c83; }
+.gnw-key-basin { height: 0; border-top: 2px dashed #455468; }
+.gnw-key-corridor { height: 0; border-top: 2px solid #546e7a; }
+.gnw-key-loss { background: #e42b8e; }
+.gnw-key-canopy { background: #318d3c; }
 .gnw-note { margin: 0; padding: .45rem .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .map-workspace { box-shadow: none; }
 .map-toolbar { background: var(--pale); border-radius: 9px 9px 0 0; }
@@ -209,4 +223,5 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 }
 @media (max-width: 650px) {
   #gnw-map { height: clamp(380px, 60dvh, 575px); }
+  .gnw-opacity { margin-inline-start: 0; }
 }

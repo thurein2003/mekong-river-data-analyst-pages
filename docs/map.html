@@ -129,22 +129,54 @@
       <div class="gnw-heading">
         <div>
           <h2 id="gnw-title" data-i18n="atlas-gnw-title">Mekong–Lancang forest monitoring</h2>
-          <p data-i18n="atlas-gnw-source">Global Nature Watch data within the Mekong–Lancang basin.</p>
+          <p data-i18n="atlas-gnw-source">Explore tree-cover change along the Mekong–Lancang.</p>
         </div>
         <a href="sources.html?topic=maps" data-i18n="resources-library">References and data sources</a>
       </div>
       <div class="gnw-controls">
+        <label><span class="filter-label" data-i18n="atlas-forest-extent">Map extent</span>
+          <select id="gnw-scope">
+            <option value="corridor" data-i18n="atlas-forest-corridor">River corridor · 500 mi each side</option>
+            <option value="basin" data-i18n="atlas-forest-basin">Drainage basin only</option>
+          </select>
+        </label>
         <label><span class="filter-label" data-i18n="atlas-forest-layer">Forest layer</span>
           <select id="gnw-layer">
-            <option value="loss" data-i18n="atlas-forest-loss">Tree-cover loss · 2001–2025</option>
+            <option value="loss" data-i18n="atlas-forest-loss">Tree-cover loss</option>
             <option value="canopy" data-i18n="atlas-forest-canopy">Tree canopy · 2000</option>
           </select>
         </label>
-        <button class="button" type="button" id="gnw-reset" data-i18n="Basin view">Basin view</button>
+        <label><span class="filter-label" data-i18n="atlas-forest-reach">Go to river reach</span>
+          <select id="gnw-reach">
+            <option value="" data-i18n="atlas-forest-choose-reach">Choose a reach</option>
+            <option value="upper" data-i18n="atlas-forest-upper">Upper Lancang</option>
+            <option value="triangle" data-i18n="atlas-forest-triangle">Golden Triangle</option>
+            <option value="nong-khai" data-i18n="atlas-forest-nong-khai">Nong Khai–Vientiane</option>
+            <option value="phnom-penh" data-i18n="atlas-forest-phnom-penh">Phnom Penh</option>
+            <option value="delta" data-i18n="atlas-forest-delta">Mekong Delta</option>
+          </select>
+        </label>
+        <button class="button" type="button" id="gnw-reset" data-i18n="atlas-forest-fit">Fit map extent</button>
+      </div>
+      <div class="gnw-controls gnw-layer-controls">
+        <div id="gnw-years" class="gnw-years">
+          <label><span class="filter-label" data-i18n="atlas-forest-from">Start year</span><select id="gnw-start"></select></label>
+          <label><span class="filter-label" data-i18n="atlas-forest-through">End year</span><select id="gnw-end"></select></label>
+        </div>
+        <label class="gnw-opacity"><span class="filter-label" data-i18n="atlas-forest-opacity">Forest opacity</span>
+          <input type="range" id="gnw-opacity" min="0" max="100" step="5" value="85" aria-valuetext="85%">
+          <output for="gnw-opacity" id="gnw-opacity-value" aria-hidden="true">85%</output>
+        </label>
       </div>
       <div id="gnw-map" aria-label="Mekong–Lancang forest monitoring map" tabindex="0"></div>
+      <ul class="gnw-legend">
+        <li><span class="gnw-key gnw-key-river" aria-hidden="true"></span><span data-i18n="atlas-forest-river">Mekong–Lancang main channel</span></li>
+        <li><span class="gnw-key gnw-key-basin" aria-hidden="true"></span><span data-i18n="atlas-forest-basin-line">Drainage basin boundary</span></li>
+        <li id="gnw-corridor-key"><span class="gnw-key gnw-key-corridor" aria-hidden="true"></span><span data-i18n="atlas-forest-corridor-line">500-mile corridor boundary</span></li>
+        <li><span id="gnw-tile-key" class="gnw-key gnw-key-loss" aria-hidden="true"></span><span id="gnw-tile-label" data-i18n="atlas-forest-loss">Tree-cover loss</span></li>
+      </ul>
       <p id="gnw-status" class="gnw-note" role="status" data-i18n="atlas-forest-loading">Loading the Mekong basin boundary…</p>
-      <p id="gnw-method" class="gnw-note" data-i18n="atlas-forest-loss-method">Tree-cover loss shows mapped canopy disturbance, including temporary loss.</p>
+      <p class="gnw-note"><span id="gnw-extent-note" data-i18n="atlas-forest-corridor-method">The corridor extends about 500 mi (805 km) from the mapped main channel, including land outside the drainage basin.</span> <span id="gnw-method" data-i18n="atlas-forest-loss-method">Tree-cover loss includes temporary disturbance. The canopy density threshold is 30%.</span></p>
     </section>
 
     <details class="atlas-download-panel"><summary data-i18n="atlas-download">Geographic data and sources</summary><p class="atlas-downloads">
@@ -154,6 +186,7 @@
       <a href="data/atlas-places.geojson" download data-i18n="atlas-places-download">Populated places GeoJSON</a>
       <a href="data/water-features.geojson" download data-i18n="wq-extension-geometry">Additional geographic records</a>
       <a href="data/atlas-network.geojson" download data-i18n="atlas-network-download">River network GeoJSON</a>
+      <a href="data/forest-corridor.geojson" download data-i18n="atlas-forest-corridor-download">500-mile river corridor GeoJSON</a>
     </p></details>
     <noscript><p>Enable JavaScript for the interactive atlas, or download the geographic data above.</p></noscript>
   </main>
