@@ -4,33 +4,88 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Search publication and measurement sources, coverage and access for the Mekong–Lancang public dataset.">
-  <title>Data Sources · Mekong River Research Dashboard</title>
+  <title>Resources · Mekong River Research Dashboard</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/resources.css">
   <script type="module" src="assets/sources.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html">Map</a><a href="sources.html" aria-current="page">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html">Map</a><a href="sources.html" aria-current="page" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main" class="container sources-main">
-    <header class="source-header"><p class="eyebrow">Mekong–Lancang basin</p><h1>Data Sources</h1><p>Search publishers and original records. Coverage describes the locations represented by the records. Access and verification status show what could be inspected.</p><p class="release-label" data-release>Public data release</p></header>
-    <section class="chart-panel catalog" aria-label="Search source catalog">
-      <form class="filters source-filters" id="source-filters" aria-label="Filter source catalog">
-        <label><span class="filter-label">Search sources</span><input type="search" id="source-search" placeholder="Publisher, title, place, or source ID" data-placeholder="Publisher, title, place, or source ID"></label>
-        <label><span class="filter-label">Collection</span><select id="source-collection"><option value="">All sources</option><option value="release">Dataset release</option><option value="documentary">Fish documentary</option><option value="species">Species catalog</option><option value="loricariid">Suckermouth catfish sources</option></select></label>
-        <label><span class="filter-label">Country covered</span><select id="source-country"></select></label>
-        <label><span class="filter-label">Source status</span><select id="source-status"></select></label>
-        <button class="button reset" id="source-reset" type="button">Reset filters</button>
-      </form>
-      <div class="records-actions catalog-actions"><p class="chart-context" id="source-count" aria-live="polite">Loading the source catalog…</p><button class="button" id="source-download" type="button">Download filtered CSV</button></div>
-      <p id="source-warning" class="empty" role="status" hidden>Some supporting references could not load. The release catalog remains available.</p>
-      <div id="source-table" class="table-scroll"></div><div id="source-pagination" class="pager"></div>
-      <noscript><p class="empty">Enable JavaScript to search the catalog. <a href="data/sources.csv" download>Download the full source catalog</a>.</p></noscript>
+    <header class="source-header resources-header">
+      <h1 data-i18n="resources-title">Resources</h1>
+      <p data-i18n="resources-intro">Find the original publications, datasets, monitoring reports, photographs, and maps used by the Mekong Atlas.</p>
+      <p class="release-label" data-release>Public data release</p>
+      <nav class="resources-links" aria-label="Resources sections">
+        <a href="#source-library" data-i18n="resources-library">References and data sources</a>
+        <a href="#release-library" data-i18n="resources-releases">Releases and methods</a>
+        <a href="#reuse-title" data-i18n="resources-reuse">Licenses and credits</a>
+      </nav>
+    </header>
+
+    <section id="source-library" class="resources-section" aria-labelledby="source-library-title">
+      <h2 id="source-library-title" data-i18n="resources-library">References and data sources</h2>
+      <div class="resource-topics" id="resource-topics" role="group" aria-label="Filter references by topic"></div>
+      <div class="chart-panel catalog">
+        <form class="filters source-filters" id="source-filters" aria-label="Filter source catalog">
+          <label><span class="filter-label">Search sources</span><input type="search" id="source-search" placeholder="Publisher, title, place, or source ID" data-placeholder="Publisher, title, place, or source ID"></label>
+          <label><span class="filter-label">Collection</span><select id="source-collection"></select></label>
+          <label><span class="filter-label">Country covered</span><select id="source-country"></select></label>
+          <label><span class="filter-label">Source status</span><select id="source-status"></select></label>
+          <button class="button reset" id="source-reset" type="button">Reset filters</button>
+        </form>
+        <div class="records-actions catalog-actions"><p class="chart-context" id="source-count" aria-live="polite" data-i18n="resources-loading">Loading the source catalog…</p><button class="button" id="source-download" type="button" disabled>Download filtered CSV</button></div>
+        <div id="source-table" class="table-scroll"></div><div id="source-pagination" class="pager"></div>
+        <noscript><p class="empty"><a href="data/resource-catalog.csv" download>Download the full source catalog</a>.</p></noscript>
+      </div>
     </section>
-    <section class="reuse reveal" aria-labelledby="reuse-title"><h2 id="reuse-title">Reuse and attribution</h2><p>The public measurement tables contain normalized publisher data. The fish and news indexes contain dates, locations, evidence labels, and publisher links.</p><ul id="license-list"></ul><p><a href="data/sources.csv" download>Download the release source catalog</a> · <a href="data/documentary-sources.csv" download>Download documentary references</a> · <a href="data/map-sources.csv" download>Map and standards references</a> · <a href="data/atlas-integration-sources.csv" download>Atlas and environmental pressure references</a> · <a href="data/atlas-integration-release.json">Atlas release and checksums</a> · <a href="data/release.json">Monitoring release and checksums</a> · <a href="data/loricariid-sources.csv" download data-i18n="pleco-data-sources">Suckermouth catfish sources</a> · <a href="data/loricariid-release.json">Loricariidae release and checksums</a></p></section>
-    <section class="reuse reveal" aria-labelledby="species-data-release">
-      <h2 id="species-data-release">Species catalog release</h2>
-      <p>Includes checklist names, documented localities and names, reviewed traits, photograph licenses and modeled ecoregion links.</p>
-      <p><a href="data/mekong-species-v1.0.0.zip" download>Download species catalog v1.0.0</a> · <a href="data/species-release.json">Species release manifest</a> · <a href="data/species-validation.json">Validation report</a> · <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/SPECIES_DATA_DICTIONARY.md">Species data dictionary</a></p>
+
+    <section id="release-library" class="resources-section" aria-labelledby="release-library-title">
+      <h2 id="release-library-title" data-i18n="resources-releases">Releases and methods</h2>
+      <dl class="resource-releases">
+        <div><dt data-i18n="resources-monitoring">Water quality and monitoring</dt><dd>
+          <a href="data/release.json" data-i18n="resources-monitoring-manifest">Monitoring release</a>
+          <a href="data/water-release.json" data-i18n="wq-manifest">Water release manifest</a>
+          <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/WATER_QUALITY_RELEASE.md" data-i18n="resources-methods">Methods and data dictionary</a>
+        </dd></div>
+        <div><dt data-i18n="resources-atlas">Maps and geography</dt><dd>
+          <a href="data/atlas-integration-release.json" data-i18n="atlas-manifest">Release manifest</a>
+          <a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a>
+          <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/ATLAS_RELEASE.md" data-i18n="resources-methods">Methods and data dictionary</a>
+          <a href="map.html?view=nature" data-i18n="atlas-view-gnw">Global Nature Watch</a>
+        </dd></div>
+        <div><dt data-i18n="resources-species">Fish and species</dt><dd>
+          <a href="data/mekong-species-v1.0.0.zip" download data-i18n="resources-species-download">Species catalog v1.0.0</a>
+          <a href="data/species-release.json" data-i18n="atlas-manifest">Release manifest</a>
+          <a href="data/species-validation.json" data-i18n="resources-validation">Validation report</a>
+          <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/SPECIES_DATA_DICTIONARY.md" data-i18n="resources-dictionary">Data dictionary</a>
+          <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/SPECIES_CHANGELOG.md" data-i18n="resources-changelog">Changelog</a>
+        </dd></div>
+        <div><dt data-i18n="resources-loricariid">Suckermouth catfish</dt><dd>
+          <a href="data/loricariid-release.json" data-i18n="atlas-manifest">Release manifest</a>
+          <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/LORICARIID_RELEASE.md" data-i18n="resources-methods">Methods and data dictionary</a>
+        </dd></div>
+      </dl>
+      <details class="resource-catalog-downloads">
+        <summary data-i18n="resources-catalog-downloads">Individual source catalogs</summary>
+        <p class="resources-links">
+          <a href="data/sources.csv" download data-i18n="resources-monitoring">Water quality and monitoring</a>
+          <a href="data/map-sources.csv" download data-i18n="resources-atlas">Maps and geography</a>
+          <a href="data/atlas-integration-sources.csv" download data-i18n="resources-topic-pressures">Environmental pressures</a>
+          <a href="data/documentary-sources.csv" download data-i18n="Fish documentary">Fish documentary</a>
+          <a href="data/species-sources.csv" download data-i18n="resources-species">Fish and species</a>
+          <a href="data/loricariid-sources.csv" download data-i18n="pleco-data-sources">Suckermouth catfish sources</a>
+        </p>
+      </details>
+    </section>
+
+    <section class="resources-section" aria-labelledby="reuse-title">
+      <details id="license-details" class="resource-licenses">
+        <summary id="reuse-title" data-i18n="resources-reuse">Licenses and credits</summary>
+        <ul id="license-list"></ul>
+      </details>
+      <p><a href="data/resource-catalog.csv" download data-i18n="resources-full-download">Download all references as CSV</a></p>
     </section>
   </main>
   <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="./">Return to dashboard</a></div></footer>

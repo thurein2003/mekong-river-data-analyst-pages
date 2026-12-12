@@ -1,99 +1,142 @@
 import {t} from './language.js';
-import {byId, count, countries, downloadCSV, element, fetchFile, label, link, options, parseCSV, recordsFor, releaseInfo, tablePanel} from './common.js';
+import {byId, count, countries, downloadCSV, element, fetchFile, label, link, options, parseCSV, releaseInfo, tablePanel} from './common.js';
 
+const topics = ['water', 'fish', 'hydrology', 'maps', 'pressures', 'news', 'imagery', 'methods'];
+const collections = [
+  ['release', 'Dataset release'], ['gis', 'Map and standards'], ['documentary', 'Fish documentary'],
+  ['species', 'Species catalog'], ['loricariid', 'pleco-data-sources'], ['references', 'resources-other-references'],
+];
+const topicLabel = topic => t('resources-topic-' + topic);
 const normalize = string => string.normalize('NFKD').toLocaleLowerCase();
+const controls = Object.fromEntries(['search', 'collection', 'country', 'status'].map(key => [key, byId('source-' + key)]));
+const download = byId('source-download');
+const params = new URLSearchParams(location.search);
+let topic = topics.includes(params.get('topic')) ? params.get('topic') : '';
+
 try {
-  const release = await releaseInfo();
-  async function supplemental(file) {
-    try {
-      return parseCSV(await (await fetchFile(`data/${file}.csv`)).text());
-    } catch (error) {
-      console.error(error);
-      byId('source-warning').hidden = false;
-      return [];
-    }
-  }
-  const [releaseRows, references, spatial, species, loricariid, integration] = await Promise.all([
-    recordsFor(release, 'sources'), supplemental('documentary-sources'), supplemental('map-sources'), supplemental('species-sources'),
-    supplemental('loricariid-sources'), supplemental('atlas-integration-sources'),
+  const [release, rows] = await Promise.all([
+    releaseInfo(),
+    fetchFile('data/resource-catalog.csv').then(response => response.text()).then(parseCSV),
   ]);
-  const rows = [...releaseRows, ...references, ...spatial, ...integration, ...species, ...loricariid];
-  const atlasVersion = integration[0]?.dataset_version || spatial.find(row => row.release_source_id.startsWith('gis:atlas-'))?.dataset_version;
-  const loricariidVersion = loricariid[0]?.dataset_version;
-  const waterVersion = spatial.find(row => row.release_source_id.startsWith('gis:water-'))?.dataset_version;
-  const collection = byId('source-collection');
-  const wanted = new URLSearchParams(location.search).get('collection');
-  const catalogue = row => row.release_source_id.startsWith('loricariid:') ? 'loricariid' : row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : row.release_source_id.startsWith('species:') ? 'species' : 'release';
-  const search = byId('source-search'), country = byId('source-country'), status = byId('source-status');
+  const monitoring = rows.filter(row => row.catalog_collection === 'release');
+  if (monitoring.length !== release.files.sources.rows || monitoring.some(row => row.dataset_version !== release.version)) {
+    throw new Error('Resource catalog must be rebuilt for the current monitoring release');
+  }
+  const atlas = rows.find(row => row.release_source_id.startsWith('gis:integration-'));
+  const collectionVersions = {
+    release: 'v' + release.version,
+    gis: atlas?.dataset_version && 'Atlas v' + atlas.dataset_version,
+    species: rows.find(row => row.catalog_collection === 'species')?.dataset_version,
+    loricariid: rows.find(row => row.catalog_collection === 'loricariid')?.dataset_version,
+  };
+
   const allCountries = {...countries, BO: 'Bolivia', BR: 'Brazil', PE: 'Peru', GF: 'French Guiana', GY: 'Guyana',
     SR: 'Suriname', PH: 'Philippines', ID: 'Indonesia', MY: 'Malaysia', IN: 'India'};
-  function nameList(codes) {return codes.split('|').filter(Boolean).map(code => t(allCountries[code] || code)).join(', ');}
-  function labels() {
-    options(collection, [['release', 'Dataset release'], ['documentary', 'Fish documentary'], ['gis', 'Map and standards'], ['species', 'Species catalog'], ['loricariid', 'pleco-data-sources']], {all: 'All sources'});
-    options(country, Object.entries(allCountries), {all: 'All countries'});
-    options(status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
+  const countryNames = codes => codes.split('|').filter(Boolean).map(code => t(allCountries[code] || code)).join(', ');
+  const topicButtons = new Map();
+  for (const id of ['', ...topics]) {
+    const button = element('button');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      topic = id;
+      draw();
+    });
+    topicButtons.set(id, button);
+    byId('resource-topics').append(button);
   }
-  labels();
-  if (['release', 'documentary', 'gis', 'species', 'loricariid'].includes(wanted)) collection.value = wanted;
+
+  function labels() {
+    options(controls.collection, collections, {all: 'All sources'});
+    options(controls.country, Object.entries(allCountries), {all: 'All countries'});
+    options(controls.status, [...new Set(rows.map(row => row.status))].sort().map(value => [value, value]), {all: 'All statuses'});
+    for (const [id, button] of topicButtons) button.textContent = id ? topicLabel(id) : t('resources-all');
+  }
+
   const show = tablePanel(byId('source-table'), byId('source-pagination'), [
     ['Title and publisher', row => {
       const cell = element('div');
-      cell.append(link(row.source_url, row.title || row.release_source_id), element('span', row.publisher, 'subline'));
+      cell.append(link(row.source_url, row.title || row.release_source_id),
+        element('span', [row.publisher, topicLabel(row.resource_topic)].filter(Boolean).join(' · '), 'subline'));
       return cell;
     }],
     ['Coverage', row => {
-      const cell = element('div', nameList(row.country_codes) || 'Location unspecified');
-      cell.append(element('span', row.coverage || 'Date coverage unavailable', 'subline'));
+      const cell = element('div', countryNames(row.country_codes) || t('Location unspecified'));
+      if (row.coverage) cell.append(element('span', row.coverage, 'subline'));
       return cell;
     }],
     ['Access and verification', row => {
       const cell = element('div');
       cell.append(element('span', t(row.status), row.license ? 'source-status open' : 'source-status'),
-        element('span', (catalogue(row) === 'release' ? label(row.access_status) : row.access_status) || 'Access status not recorded', 'subline'));
+        element('span', row.catalog_collection === 'release' ? label(row.access_status) : row.access_status, 'subline'));
       return cell;
     }],
-    ['Reuse', row => row.license ? link(row.license_url, row.license) : 'Source reference'],
+    ['Reuse', row => row.license ? link(row.license_url, row.license) : t('Source reference')],
     ['Last checked', row => row.last_checked],
   ], 18);
-  const index = rows.map(row => [row, normalize(`${row.release_source_id} ${row.title} ${row.publisher} ${row.coverage} ${nameList(row.country_codes)} ${row.source_language} ${row.status}`)]);
+
   let filtered = [];
   function draw() {
-    const inScope = row => !collection.value || collection.value === catalogue(row);
-    const scopeCount = rows.filter(inScope).length;
-    const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-    filtered = index.filter(([row, text]) => terms.every(term => text.includes(term)) &&
-      inScope(row) &&
-      (!country.value || row.country_codes.split('|').includes(country.value)) &&
-      (!status.value || status.value === row.status)).map(([row]) => row);
+    for (const [id, button] of topicButtons) button.setAttribute('aria-pressed', String(topic === id));
+    const selected = controls.collection.value;
+    const inScope = rows.filter(row => (!topic || row.resource_topic === topic) && (!selected || row.catalog_collection === selected));
+    const terms = normalize(controls.search.value.trim()).split(/\s+/).filter(Boolean);
+    filtered = inScope.filter(row =>
+      (!controls.country.value || row.country_codes.split('|').includes(controls.country.value)) &&
+      (!controls.status.value || row.status === controls.status.value) &&
+      terms.every(term => normalize([
+        row.release_source_id, row.title, row.publisher, row.coverage, countryNames(row.country_codes), row.source_language,
+        row.status, topicLabel(row.resource_topic), row.source_url,
+      ].join(' ')).includes(term)));
     show(filtered);
-    const version = collection.value === 'gis' && atlasVersion
-      ? 'Atlas v' + atlasVersion + (waterVersion ? ' · ' + t('wq-extension') + ' v' + waterVersion : '')
-      : collection.value === 'loricariid' ? 'Loricariidae v' + loricariidVersion
-      : collection.value === 'species' ? '' : `v${release.version}`;
-    byId('source-count').textContent = `${count(filtered.length)} ${t('of')} ${count(scopeCount)} ${t('sources')}${version ? ` · ${version}` : ''}`;
-    byId('source-download').disabled = !filtered.length;
+    byId('source-count').removeAttribute('data-i18n');
+    const version = collectionVersions[selected];
+    const tally = `${count(filtered.length)} ${t('of')} ${count(inScope.length)} ${t('resources-references')}`;
+    byId('source-count').textContent = version ? tally + ' · ' + version : tally;
+    download.disabled = !filtered.length;
+
+    const url = new URL(location.href);
+    for (const [key, value] of [['topic', topic], ['collection', selected]]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(null, '', url);
   }
-  collection.addEventListener('change', draw);
-  search.addEventListener('input', draw);
-  country.addEventListener('change', draw);
-  status.addEventListener('change', draw);
+
+  controls.search.addEventListener('input', draw);
+  for (const id of ['collection', 'country', 'status']) controls[id].addEventListener('change', draw);
   byId('source-filters').addEventListener('submit', event => event.preventDefault());
-  byId('source-reset').addEventListener('click', () => { search.value = country.value = status.value = collection.value = ''; draw(); search.focus(); });
-  byId('source-download').addEventListener('click', () => {
-    const filename = collection.value === 'gis' && atlasVersion ? `atlas-source-catalog-v${atlasVersion}.csv`
-      : collection.value === 'loricariid' ? 'loricariid-sources-v' + loricariidVersion + '.csv'
-      : `source-catalog-v${release.version}.csv`;
-    downloadCSV(filtered, filename);
+  byId('source-reset').addEventListener('click', () => {
+    topic = '';
+    for (const control of Object.values(controls)) control.value = '';
+    draw();
+    controls.search.focus();
   });
-  for (const row of rows.filter(row => row.license)) {
-    const item = element('li');
-    item.append(link(row.source_url, row.title), document.createTextNode(' · '), link(row.license_url, row.license), element('span', row.attribution, 'subline'));
-    byId('license-list').append(item);
+  download.addEventListener('click', () => downloadCSV(filtered, `mekong-references-${topic || 'all'}.csv`));
+
+  byId('license-details').addEventListener('toggle', () => {
+    const list = byId('license-list');
+    if (!byId('license-details').open || list.hasChildNodes()) return;
+    const credits = new Set();
+    for (const row of rows.filter(row => row.license && row.license_url)) {
+      const key = [row.source_url, row.license_url, row.attribution].join('|');
+      if (credits.has(key)) continue;
+      credits.add(key);
+      const item = element('li');
+      item.append(link(row.source_url, row.title), ' · ', link(row.license_url, row.license),
+        element('span', row.attribution, 'subline'));
+      list.append(item);
+    }
+  });
+  function refresh() {
+    labels();
+    draw();
   }
-  document.addEventListener('mekong-language', () => {labels(); draw();});
+  labels();
+  controls.collection.value = collections.some(([id]) => id === params.get('collection')) ? params.get('collection') : '';
+  document.addEventListener('mekong-language', refresh);
   draw();
 } catch (error) {
   console.error(error);
-  byId('source-count').textContent = 'The catalog could not load. The full CSV remains linked in the reuse section.';
-  byId('source-download').disabled = true;
+  byId('source-count').setAttribute('data-i18n', 'resources-catalog-error');
+  byId('source-count').textContent = t('resources-catalog-error');
 }

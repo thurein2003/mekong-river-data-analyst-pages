@@ -12,7 +12,7 @@ Run `python3 -m http.server 8000 --directory docs`, then open `http://127.0.0.1:
 
 1. In the staff project, build a new reviewed redistribution edition using its release pipeline. Review source reuse terms and the public record scope. Retain the generated `manifest.json` next to the archive.
 2. From this website checkout run `python3 tools/export_public.py /path/to/redistribution/mekong-data-VERSION.zip --allowlist /path/to/approved_sources.csv`. Use Python 3.9 or newer. The exporter verifies the redistribution archive and table checksums and writes the public tables and `release.json` into `docs/data/`.
-3. Run `python3 tools/export_pathology_water.py` to refresh the small chart extract for station NK02. Preview the site, check the counts and plotted selections, and review the exported files before staging. Commit the public CSV projections and manifest. Keep source archives, staff notes, private data and credentials outside this repository.
+3. Run `python3 tools/export_pathology_water.py` to refresh the chart extract for station NK02 and `python3 tools/build_resource_catalog.py` to refresh Resources. Preview the site, check the counts and plotted selections, and review the exported files before staging. Commit the public CSV projections and manifests. Keep source archives, staff notes, private data and credentials outside this repository.
 4. Push `main` to this public repository. GitHub Pages publishes the `docs/` directory with `.nojekyll`. Check the Pages deployment for the new commit and open the live dashboard to verify the release label, filters, and downloads.
 
 The release manifest records the counts and SHA-256 for each public CSV. The [Data Sources page](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html) provides publisher links, coverage, access status, and reuse terms. Fish-event and media indexes preserve IDs and citations. A public event can have more than one linked article or mention.
@@ -60,6 +60,14 @@ python tools/build_atlas_integration_release.py --date YYYY-MM-DD --check
 ```
 
 Review changes in `docs/` and use the [collaboration workflow](#work-on-the-public-website-together) or push `main`. Verify the [Pages deployment](https://github.com/thurein2003/mekong-river-data-analyst-pages/deployments) against its commit. [Country coverage](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [GIS sources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis)
+
+The [Global Nature Watch view](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html?view=nature) loads the World Resources Institute's interactive map in a frame over the supplied Mekong extent. It loads on demand when selected. The full-map link opens the same geographic view at the publisher. GNW may show its welcome panel on the first visit. [Global Nature Watch map and embedding guide](https://globalnaturewatch.org/help/map/) · [Publisher terms](https://globalnaturewatch.org/terms/)
+
+## Resources catalog
+
+[Resources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html) groups publications, datasets, figures, news, and technical references by topic. Collection filters preserve the original catalogs and their source IDs, access status and reuse fields. Additional citations from the public site and release notes retain their citation locations. The consolidated CSV adds `resource_topic`, `catalog_collection` and `cited_in`.
+
+After refreshing a dataset or a cited reference, run `python3 tools/build_resource_catalog.py` and `python3 tools/build_resource_catalog.py --check` with Python 3.9 or newer. Commit the updated `docs/data/resource-catalog.csv` with its source material. Existing collection URLs such as `sources.html?collection=gis` work with the new topic filter.
 
 ## GIS, scientific charts and language controls
 

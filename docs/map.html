@@ -11,16 +11,20 @@
   <link rel="stylesheet" href="assets/map.css">
   <script defer src="assets/vendor/leaflet.js"></script>
   <script defer src="assets/vendor/leaflet.markercluster.js"></script>
-  <script type="module" src="assets/map.js"></script>
+  <script type="module" src="assets/map-view.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html" aria-current="page">Map</a><a href="sources.html">Data Sources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html" aria-current="page">Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main" class="container sources-main atlas-page">
     <header class="atlas-header">
       <h1 data-i18n="atlas-page-title">Mekong Environmental and Biodiversity Atlas</h1>
       <p data-i18n="atlas-page-intro">Search the basin and explore monitoring sites, fish records, and human activities.</p>
       <div class="atlas-meta"><p class="release-label" id="atlas-release" aria-live="polite"></p><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
+      <div class="map-views" role="group" aria-label="Map views">
+        <button type="button" data-map-view="atlas" aria-controls="environmental-map" aria-pressed="true" data-i18n="atlas-view-project">Project atlas</button>
+        <button type="button" data-map-view="nature" aria-controls="global-nature-watch" aria-pressed="false" data-i18n="atlas-view-gnw">Global Nature Watch</button>
+      </div>
     </header>
     <section id="environmental-map" class="water-map" aria-label="Mekong atlas">
     <div id="map-workspace" class="map-workspace">
@@ -119,6 +123,17 @@
       <p id="map-species-status" class="map-credits" role="status" hidden></p>
       <div id="map-credits" class="map-credits"></div>
     </div>
+    </section>
+
+    <section class="gnw-panel" id="global-nature-watch" aria-labelledby="gnw-title" hidden>
+      <div class="gnw-heading">
+        <div>
+          <h2 id="gnw-title" data-i18n="atlas-gnw-title">Live forest and land-cover map</h2>
+          <p data-i18n="atlas-gnw-source">Satellite monitoring from Global Nature Watch, World Resources Institute.</p>
+        </div>
+        <a id="gnw-open" href="https://www.globalnaturewatch.org/map/" target="_blank" rel="noopener noreferrer" data-i18n="atlas-gnw-open">Open full map</a>
+      </div>
+      <div id="gnw-embed"></div>
     </section>
 
     <details class="atlas-download-panel"><summary data-i18n="atlas-download">Geographic data and sources</summary><p class="atlas-downloads">
