@@ -36,6 +36,12 @@ The [documentary catalog](https://thurein2003.github.io/mekong-river-data-analys
 - Submitted photo provenance and publication rights are unresolved. The original and its interactive review are retained in the local research workspace. Public case photographs are linked to the publishers.
 
 
+## Water Quality dashboard
+
+The [Water Quality page](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) opens with the environmental map. Selecting a station opens its measurements below the map. Facility selections use published river-network paths for related measurements. Reservoir time series, environmental inventories and documented impacts have their own views.
+
+The [Water Quality supplement v1.0.0 documentation](WATER_QUALITY_RELEASE.md) lists new rows, reuse terms, the data dictionary, source gaps and exact refresh commands. It loads alongside monitoring v1.2.0 and Environmental Atlas v1.0.0. Use the local preview command above, open `map.html`, and check the source rows and the Pages deployment for each published release.
+
 ## Environmental Atlas
 
 Open the [Mekong–Lancang Environmental Atlas v1.0.0](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html). Its layer menu starts with the public monitoring stations and fish observations. Additional layers include dams, reservoirs, mines, wastewater and industrial facilities, incidents, habitats, infrastructure, and land cover. The coverage page exposes the geographic inventory and data limits. [Coverage and downloads](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [Release documentation and refresh commands](ATLAS_RELEASE.md)

@@ -2,6 +2,8 @@
 
 December 11, 2026. The atlas is a geographic release derived from public monitoring v1.2.0 and separate, source-licensed inventories. The monitoring and species releases retain their existing versions and checksums. [Live atlas](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html) · [Country coverage](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [Data sources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis)
 
+The current Water Quality website also reads the [Water Quality supplement](WATER_QUALITY_RELEASE.md). Its location and measurement additions have separate files, checksums and attribution.
+
 ## Inventory
 
 | Record type | Rows | Coverage and grain |

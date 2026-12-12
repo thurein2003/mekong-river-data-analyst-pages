@@ -19,6 +19,7 @@ try {
   const rows = [...releaseRows, ...references, ...spatial, ...species, ...loricariid];
   const atlasVersion = spatial.find(row => row.release_source_id.startsWith('gis:atlas-'))?.dataset_version;
   const loricariidVersion = loricariid[0]?.dataset_version;
+  const waterVersion = spatial.find(row => row.release_source_id.startsWith('gis:water-'))?.dataset_version;
   const collection = byId('source-collection');
   const wanted = new URLSearchParams(location.search).get('collection');
   const catalogue = row => row.release_source_id.startsWith('loricariid:') ? 'loricariid' : row.release_source_id.startsWith('documentary:') ? 'documentary' : row.release_source_id.startsWith('gis:') ? 'gis' : row.release_source_id.startsWith('species:') ? 'species' : 'release';
@@ -64,7 +65,8 @@ try {
       (!country.value || row.country_codes.split('|').includes(country.value)) &&
       (!status.value || status.value === row.status)).map(([row]) => row);
     show(filtered);
-    const version = collection.value === 'gis' && atlasVersion ? `Atlas v${atlasVersion}`
+    const version = collection.value === 'gis' && atlasVersion
+      ? 'Atlas v' + atlasVersion + (waterVersion ? ' · ' + t('wq-extension') + ' v' + waterVersion : '')
       : collection.value === 'loricariid' ? 'Loricariidae v' + loricariidVersion
       : collection.value === 'species' ? '' : `v${release.version}`;
     byId('source-count').textContent = `${count(filtered.length)} ${t('of')} ${count(scopeCount)} ${t('sources')}${version ? ` · ${version}` : ''}`;

@@ -174,7 +174,13 @@ export function showAtlasDetails(row, {category, photos, routes, choose}) {
   if (row.nameAsReported && row.nameAsReported !== row.name) detailField(dl, 'atlas-local-name', row.nameAsReported);
   const countries = row.countries || [row.country];
   detailField(dl, 'Country', countries.filter(Boolean).map(choose.country).join(' / '));
-  detailField(dl, 'atlas-admin', [row.province, p.township].filter(Boolean).join(' · '));
+  detailField(dl, 'atlas-admin', [row.province, p.district, p.city, p.township, p.commune, p.village].filter(Boolean).join(' · '));
+  detailField(dl, 'wq-community', p.nearby_communities);
+  detailField(dl, 'wq-materials', p.materials || p.commodity);
+  detailField(dl, 'wq-updated', p.source_last_updated || p.last_updated);
+  detailField(dl, 'Publication date', p.publication_date);
+  detailField(dl, 'Reuse', p.source_license);
+  detailField(dl, 'wq-credit', p.source_attribution);
   detailField(dl, 'River or catchment', row.river);
   if (p.watershed && p.watershed !== row.river) detailField(dl, 'atlas-watershed', p.watershed);
   if (Number.isFinite(p.cropland_sample_fraction)) {
@@ -182,13 +188,14 @@ export function showAtlasDetails(row, {category, photos, routes, choose}) {
     detailField(dl, 'atlas-crop-share', `${displayRate.format(p.cropland_sample_fraction)} · ${count(p.cropland_sample_count)} / ${count(p.land_cover_sample_count)}`);
   }
   if (p.source_asset_url) detailField(dl, 'atlas-source-raster', link(p.source_asset_url, p.original_tile));
-  detailField(dl, 'Sampling or observation date', date || (row.kind in choose.kinds ? t('Date unavailable') : ''));
+  detailField(dl, p.date_role === 'approval' ? 'wq-approval' : 'Sampling or observation date', date || (row.kind in choose.kinds ? t('Date unavailable') : ''));
   if (p.operational_status) {
     const status = [p.operational_status, p.status_as_of].filter(Boolean).join(' · ');
     detailField(dl, 'atlas-operation', p.status_source_url ? link(p.status_source_url, status) : status);
   }
   detailField(dl, 'atlas-construction', p.construction_date_as_reported || String(p.construction_year_as_reported || ''));
   if (p.height_m) detailField(dl, 'atlas-height', `${p.height_m} m`);
+  if (p.production_as_reported) detailField(dl, 'wq-production', [p.production_as_reported, p.production_unit].join(' '));
   if (p.installed_power_mw) detailField(dl, 'atlas-power', `${p.installed_power_mw} MW`);
   if (p.reservoir_area_km2) detailField(dl, 'atlas-area', `${p.reservoir_area_km2} km²`);
   if (p.capacity_million_m3) detailField(dl, 'atlas-storage', `${p.capacity_million_m3} × 10⁶ m³`);
@@ -199,7 +206,10 @@ export function showAtlasDetails(row, {category, photos, routes, choose}) {
     detailField(dl, 'atlas-coordinates', `${row.lat.toFixed(digits)}, ${row.lon.toFixed(digits)}`);
   }
   detailField(dl, 'Original source', source);
-  if (row.locationSourceUrl && row.locationSourceUrl !== row.sourceUrl) detailField(dl, 'Location reference', link(row.locationSourceUrl, t('Location reference')));
+  if (p.related_study_url) detailField(dl, 'wq-related-study', link(p.related_study_url, p.related_study_title || t('Original source')));
+  const locationReference = row.locationSourceUrl || p.location_reference_url;
+  if (locationReference && locationReference !== row.sourceUrl) detailField(dl, 'Location reference', link(locationReference, p.location_reference_locator || t('Location reference')));
+  if (p.original_image_url) detailField(dl, 'wq-source-image', link(p.original_image_url, t('wq-source-image')));
   body.replaceChildren(photoGallery(photos[row.id] || []), dl);
   if (row.recordCount > 1) detailField(dl, 'Records', count(row.recordCount));
   if (row.summary) body.append(section(row.kind === 'station' ? 'Example station record' : 'atlas-description-label', row.summary));

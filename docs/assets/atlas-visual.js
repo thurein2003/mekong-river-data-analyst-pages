@@ -2,10 +2,16 @@ export const atlasKinds = {
   station: 'Monitoring stations', fish: 'Documented fish observations', specimen: 'Specimen locations',
   dam: 'atlas-dam', reservoir: 'atlas-reservoir', mine: 'atlas-mine', industry: 'atlas-industry',
   incident: 'atlas-incident', infrastructure: 'atlas-infrastructure', protected: 'atlas-protected',
-  agriculture: 'atlas-agriculture'
+  agriculture: 'atlas-agriculture', dredging: 'wq-dredging', waste: 'wq-waste', evidence: 'wq-evidence', aquaculture: 'wq-aquaculture'
 };
 
 const glyphs = {
+  aquaculture: 'M3 8h18v12H3V8Zm4 6c3-3 6-3 9 0-3 3-6 3-9 0Zm9 0 2-2v4l-2-2',
+  sediment: 'M3 8h18M3 12h18M3 16h18M6 20h12M8 4h8',
+  dredging: 'M3 19h18M4 15h12l4-4h-6V5h-3L7 12H4v3Z',
+  waste: 'M6 7h12l-1 13H7L6 7Zm3 0V4h6v3M4 7h16m-10 3v7m4-7v7',
+  gold: 'm4 12 3-5h10l3 5-2 5H6l-2-5Z',
+  rareEarth: 'm12 3 7 5v8l-7 5-7-5V8l7-5Zm0 0v18m-7-13 7 5 7-5',
   station: 'M12 3 7 11a6 6 0 1 0 10 0l-5-8ZM9 15a3 3 0 0 0 3 3',
   fish: 'M3 12c4-5 10-5 14 0-4 5-10 5-14 0Zm14 0 4-3v6l-4-3ZM7 11h.1',
   specimen: 'M4 12h16M7 8v8m5-10v12m5-10v8',
@@ -30,4 +36,12 @@ export function markerIcon(kind) {
 
 export function locationName(row) {
   return row.stationCode && !row.name.includes(row.stationCode) ? `${row.stationCode} · ${row.name}` : row.name;
+}
+
+export function recordSymbol(row) {
+  if (row.kind === 'station' && row.properties?.sample_matrices?.split('|').includes('sediment')) return 'sediment';
+  const subtype = row.properties?.subtype;
+  if (row.kind === 'mine' && subtype === 'Gold') return 'gold';
+  if (row.kind === 'mine' && subtype === 'Rare Earth') return 'rareEarth';
+  return row.kind;
 }

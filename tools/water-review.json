@@ -1,0 +1,162 @@
+{
+  "office9": [
+    {
+      "station": "NK05",
+      "province": "Nakhon Phanom",
+      "province_th": "นครพนม",
+      "reported": "<0.01",
+      "local_name": "ดอนหมากกะทัน",
+      "coordinates": [
+        104.801084,
+        17.352444
+      ],
+      "coordinate_source": "https://epo09.pcd.go.th/th/download/?file=nJM4MUOjoF53Z0jmoGqaBKD2nGE4A3NmoGq3ZRj1oGqaZKD2nGO4AUNloGI3ZxjjoGWaYKD5nGI4Z3NmoGu3ZHjgoJIaoUEcnJM4Y3OyoJk3nHkzoF9aq3EhnGS4AaNkoF93MRkuoJ9aoUEjnKI4YjWewEb3QWewEb3Q&n=%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9C%E0%B8%B4%E0%B8%A7%E0%B8%94%E0%B8%B4%E0%B8%99+%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87+%E0%B9%80%E0%B8%A5%E0%B8%A2+%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%A2+%E0%B8%9A%E0%B8%B6%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%AC+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9E%E0%B8%99%E0%B8%A1&t=GTMgoJqwqS9cMUug#page=1",
+      "coordinate_locator": "Station registry on p. 1, NK05"
+    },
+    {
+      "station": "NK05-1",
+      "province": "Nakhon Phanom",
+      "province_th": "นครพนม",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK06",
+      "province": "Bueng Kan",
+      "province_th": "บึงกาฬ",
+      "reported": "<0.01",
+      "local_name": "หลังวัดโพธาราม",
+      "coordinates": [
+        103.701735,
+        18.339121
+      ],
+      "coordinate_source": "https://epo09.pcd.go.th/th/download/?file=nJM4MUOjoF53Z0jmoGqaBKD2nGE4A3NmoGq3ZRj1oGqaZKD2nGO4AUNloGI3ZxjjoGWaYKD5nGI4Z3NmoGu3ZHjgoJIaoUEcnJM4Y3OyoJk3nHkzoF9aq3EhnGS4AaNkoF93MRkuoJ9aoUEjnKI4YjWewEb3QWewEb3Q&n=%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9C%E0%B8%B4%E0%B8%A7%E0%B8%94%E0%B8%B4%E0%B8%99+%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87+%E0%B9%80%E0%B8%A5%E0%B8%A2+%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%A2+%E0%B8%9A%E0%B8%B6%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%AC+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9E%E0%B8%99%E0%B8%A1&t=GTMgoJqwqS9cMUug#page=1",
+      "coordinate_locator": "Station registry on p. 1, NK06"
+    },
+    {
+      "station": "NK06-1",
+      "province": "Bueng Kan",
+      "province_th": "บึงกาฬ",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK06-2",
+      "province": "Bueng Kan",
+      "province_th": "บึงกาฬ",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK07",
+      "province": "Nong Khai",
+      "province_th": "หนองคาย",
+      "reported": "<0.01",
+      "local_name": "หลังครัวคุณเก้า",
+      "coordinate_note": "Published older longitude duplicates NK05 and conflicts with the mapped Nong Khai location."
+    },
+    {
+      "station": "NK07-1",
+      "province": "Nong Khai",
+      "province_th": "หนองคาย",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK07-2",
+      "province": "Nong Khai",
+      "province_th": "หนองคาย",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK08",
+      "province": "Loei",
+      "province_th": "เลย",
+      "reported": "<0.01",
+      "local_name": "แก่งคุดคู้",
+      "coordinates": [
+        101.701938,
+        17.907883
+      ],
+      "coordinate_source": "https://epo09.pcd.go.th/th/download/?file=nJM4MUOjoF53Z0jmoGqaBKD2nGE4A3NmoGq3ZRj1oGqaZKD2nGO4AUNloGI3ZxjjoGWaYKD5nGI4Z3NmoGu3ZHjgoJIaoUEcnJM4Y3OyoJk3nHkzoF9aq3EhnGS4AaNkoF93MRkuoJ9aoUEjnKI4YjWewEb3QWewEb3Q&n=%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9C%E0%B8%A5%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%9C%E0%B8%B4%E0%B8%A7%E0%B8%94%E0%B8%B4%E0%B8%99+%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B9%82%E0%B8%82%E0%B8%87+%E0%B9%80%E0%B8%A5%E0%B8%A2+%E0%B8%AB%E0%B8%99%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B2%E0%B8%A2+%E0%B8%9A%E0%B8%B6%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%AC+%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9E%E0%B8%99%E0%B8%A1&t=GTMgoJqwqS9cMUug#page=1",
+      "coordinate_locator": "Station registry on p. 1, NK08"
+    },
+    {
+      "station": "NK08-1",
+      "province": "Loei",
+      "province_th": "เลย",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK08-2",
+      "province": "Loei",
+      "province_th": "เลย",
+      "reported": "<0.01"
+    },
+    {
+      "station": "NK08-3",
+      "province": "Loei",
+      "province_th": "เลย",
+      "reported": "<0.01"
+    }
+  ],
+  "activities": [
+    {
+      "id": "kh-haberstroh-plastics-2019",
+      "name": "Phnom Penh confluence plastic field survey",
+      "category": "waste",
+      "country": "KH",
+      "source_url": "https://doi.org/10.1088/1748-9326/ac2198",
+      "source_locator": "Methods and Figure 1, Haberstroh et al. (2021)",
+      "properties": {
+        "subtype": "River plastic field measurements",
+        "city": "Phnom Penh",
+        "river": "Mekong / Tonle Sap / Bassac",
+        "watershed": "Mekong",
+        "reported_date": "2019 wet season",
+        "evidence_status": "Reviewed field study",
+        "source_id": "haberstroh-2021",
+        "source_license": "CC BY 4.0",
+        "coordinate_accuracy": "Published confluence study footprint; exact observation coordinates not transcribed",
+        "description": "Researchers sampled floating and suspended plastic across the Mekong, Tonle Sap and Bassac confluence during monsoon field campaigns.",
+        "related_study_url": "https://iopscience.iop.org/article/10.1088/1748-9326/ac2198/data"
+      }
+    },
+    {
+      "id": "kh-hackney-rokar-kong-sand",
+      "name": "Rokar Korng sand extraction study reach",
+      "category": "dredging",
+      "country": "KH",
+      "source_url": "https://doi.org/10.5194/esurf-9-1323-2021",
+      "source_locator": "Section 3.2 and Figure 6, Hackney et al. (2021)",
+      "properties": {
+        "subtype": "Sand extraction and riverbed survey",
+        "river": "Mekong",
+        "watershed": "Mekong",
+        "reported_date": "2013 and 2019 surveys",
+        "evidence_status": "Reviewed field study",
+        "source_id": "hackney-2021",
+        "source_license": "CC BY 4.0",
+        "coordinate_accuracy": "Named surveyed reach; published pit coordinates unavailable in this release",
+        "description": "The study compared bathymetric surveys near Rokar Korng and documents extraction pits and changes to the riverbed."
+      }
+    },
+    {
+      "id": "mm-shrf-mong-yawn-rare-earth",
+      "name": "Mong Yawn rare-earth mining report",
+      "category": "evidence",
+      "country": "MM",
+      "source_url": "https://shanhumanrights.org/?p=4148",
+      "source_locator": "SHRF report and published satellite comparison",
+      "properties": {
+        "subtype": "Reported rare-earth mining",
+        "province": "Shan State",
+        "township": "Mong Hsat",
+        "nearby_communities": "Mong Yawn",
+        "river": "Kok",
+        "watershed": "Mekong",
+        "evidence_status": "Satellite-based report",
+        "source_id": "shrf-mong-yawn",
+        "source_license": "Source reference",
+        "coordinate_accuracy": "Named reported area; no inferred mine or outfall marker",
+        "description": "The foundation reports imagery evidence of mining activity near Mong Yawn. The report is retained as context for the Kok watershed."
+      }
+    }
+  ]
+}

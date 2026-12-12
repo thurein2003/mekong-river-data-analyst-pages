@@ -112,7 +112,7 @@ function roundNumber(row) {
   return row.source_id === 'zenodo-pcd' ? Number(row.sample_id.match(/-r(\d+)$/i)?.[1]) : NaN;
 }
 
-function stationSeries(rows) {
+export function stationSeries(rows) {
   const stations = new Map();
   for (const row of rows) {
     const key = row.site_id || row.site_name;

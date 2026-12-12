@@ -3,6 +3,7 @@ import { chinese } from './translations-zh.js';
 import { pathologyTranslations } from './pathology-translations.js';
 import { atlasTranslations } from './atlas-translations.js';
 import { loricariidTranslations } from './loricariid-translations.js';
+import { waterTranslations } from './water-translations.js';
 
 const key = 'mekong-language';
 const locales = {en: 'en', my: 'my', th: 'th', zh: 'zh-Hans'};
@@ -10,7 +11,7 @@ let language = 'en';
 try { language = localStorage.getItem(key) || 'en'; } catch { /* Local storage can be disabled. */ }
 if (!(language in locales)) language = 'en';
 
-export const t = value => loricariidTranslations[value]?.[language] || atlasTranslations[value]?.[language] || pathologyTranslations[value]?.[language] ||
+export const t = value => waterTranslations[value]?.[language] || loricariidTranslations[value]?.[language] || atlasTranslations[value]?.[language] || pathologyTranslations[value]?.[language] ||
   (language === 'zh' ? chinese[value] : translations[value]?.[language]) || value;
 export const locale = () => locales[language];
 
