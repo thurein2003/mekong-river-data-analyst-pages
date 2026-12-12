@@ -439,9 +439,10 @@ async function start() {
     map.invalidateSize({pan: false, animate: false});
     if (markers.has(row.id) || shapes.has(row.id)) {
       const toggle = toggles.find(item => item.value === layerFor(row));
-      if (toggle) {
+      if (toggle && !toggle.checked) {
         toggle.checked = true;
         displayLayer(layerFor(row), true);
+        if (row.kind === 'specimen' && speciesToggle.checked) updateSpecies(false);
       }
       if (markers.has(row.id)) {
         const marker = markers.get(row.id);
