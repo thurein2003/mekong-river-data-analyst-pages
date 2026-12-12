@@ -31,9 +31,16 @@ const labels = [
   ['resources-topic-methods','Methods and access terms','နည်းလမ်းများနှင့် အသုံးပြုခွင့် စည်းကမ်းများ','วิธีการและเงื่อนไขการเข้าถึง','方法与访问条款'],
   ['atlas-view-project','Project atlas','စီမံကိန်းမြေပုံ','แผนที่โครงการ','项目地图'],
   ['atlas-view-gnw','Global Nature Watch','Global Nature Watch','Global Nature Watch','Global Nature Watch'],
-  ['atlas-gnw-title','Live forest and land-cover map','သစ်တောနှင့် မြေဖုံးလွှမ်းမှု အွန်လိုင်းမြေပုံ','แผนที่ออนไลน์ของป่าไม้และสิ่งปกคลุมดิน','在线森林与土地覆盖地图'],
-  ['atlas-gnw-source','Satellite monitoring from Global Nature Watch, World Resources Institute.','World Resources Institute ၏ Global Nature Watch မှ ဂြိုဟ်တုစောင့်ကြည့်မှု ဒေတာ။','ข้อมูลติดตามจากดาวเทียมของ Global Nature Watch โดย World Resources Institute','世界资源研究所 Global Nature Watch 的卫星监测。'],
-  ['atlas-gnw-open','Open full map','မြေပုံအပြည့်အစုံ ဖွင့်ရန်','เปิดแผนที่ฉบับเต็ม','打开完整地图'],
+  ['atlas-gnw-title','Mekong–Lancang forest monitoring','မဲခေါင်–လန်ချန်း သစ်တောစောင့်ကြည့်မှု','การติดตามป่าไม้ในลุ่มน้ำโขง–ล้านช้าง','澜沧江—湄公河森林监测'],
+  ['atlas-gnw-source','Global Nature Watch data within the Mekong–Lancang basin.','မဲခေါင်–လန်ချန်း မြစ်ဝှမ်းအတွင်းရှိ Global Nature Watch ဒေတာ။','ข้อมูล Global Nature Watch ภายในลุ่มน้ำโขง–ล้านช้าง','澜沧江—湄公河流域内的 Global Nature Watch 数据。'],
+  ['atlas-forest-layer','Forest layer','သစ်တောအလွှာ','ชั้นข้อมูลป่าไม้','森林图层'],
+  ['atlas-forest-loss','Tree-cover loss · 2001–2025','သစ်ပင်ဖုံးလွှမ်းမှု ဆုံးရှုံးခြင်း · ၂၀၀၁–၂၀၂၅','การสูญเสียพื้นที่ปกคลุมด้วยต้นไม้ · 2001–2025','树木覆盖损失 · 2001–2025'],
+  ['atlas-forest-canopy','Tree canopy · 2000','သစ်ပင်အုပ်ဆိုင်း · ၂၀၀၀','เรือนยอดไม้ · 2000','树冠覆盖 · 2000'],
+  ['atlas-forest-loss-method','Tree-cover loss shows mapped canopy disturbance, including temporary loss.','ယာယီဆုံးရှုံးမှုအပါအဝင် မြေပုံတင်ထားသော သစ်ပင်အုပ်ဆိုင်း ပျက်စီးမှုကို ပြထားသည်။','ชั้นข้อมูลการสูญเสียต้นไม้แสดงการรบกวนเรือนยอดที่ตรวจพบ รวมถึงการสูญเสียชั่วคราว','树木覆盖损失显示已制图的树冠扰动，包括暂时性损失。'],
+  ['atlas-forest-canopy-method','Baseline tree canopy from 2000, shown at the 30% canopy density threshold.','၂၀၀၀ ခုနှစ် သစ်ပင်အုပ်ဆိုင်း အခြေခံဒေတာကို သိပ်သည်းမှု ၃၀% သတ်မှတ်ချက်ဖြင့် ပြထားသည်။','ข้อมูลเรือนยอดไม้พื้นฐานในปี 2000 แสดงด้วยเกณฑ์ความหนาแน่นเรือนยอด 30%','2000 年树冠覆盖基线，采用 30% 的树冠密度阈值。'],
+  ['atlas-forest-loading','Loading the Mekong basin boundary…','မဲခေါင်မြစ်ဝှမ်း နယ်နိမိတ် ရယူနေသည်…','กำลังโหลดขอบเขตลุ่มน้ำโขง…','正在加载湄公河流域边界…'],
+  ['atlas-forest-unavailable','The Mekong basin map could not load.','မဲခေါင်မြစ်ဝှမ်းမြေပုံကို ဖွင့်၍မရပါ။','ไม่สามารถโหลดแผนที่ลุ่มน้ำโขงได้','无法加载湄公河流域地图。'],
+  ['atlas-forest-tile-error','Some forest tiles could not load.','သစ်တောမြေပုံ အကွက်အချို့ကို ဖွင့်၍မရပါ။','ไม่สามารถโหลดบางส่วนของชั้นข้อมูลป่าไม้ได้','部分森林地图图块无法加载。'],
 ];
 
 export const resourceTranslations = Object.fromEntries(labels.map(([key, en, my, th, zh]) => [key, {en, my, th, zh}]));

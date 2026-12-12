@@ -135,8 +135,17 @@ def build(root, check):
         catalog.append(row)
 
     add(GNW + "/map/", "Global Nature Watch interactive map", "maps", "Map · Live forest monitoring",
-        publisher="World Resources Institute", status="Publisher-hosted live map",
-        coverage="Global satellite-derived forest and land-cover context", source_language="en", last_checked="2026-12-12")
+        publisher="World Resources Institute", status="Publisher source platform",
+        coverage="Mekong–Lancang forest monitoring view in the atlas", source_language="en", last_checked="2026-12-12")
+    add("https://tiles.globalforestwatch.org/", "Global Nature Watch Tile Cache", "maps", "Map · Mekong forest monitoring",
+        publisher="World Resources Institute", status="Publisher tile service",
+        coverage="Atlas renders forest tile layers within the Mekong–Lancang basin", source_language="en", last_checked="2026-12-12")
+    add("https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13",
+        "Hansen Global Forest Change v1.13", "maps", "Map · Mekong forest monitoring",
+        publisher="Hansen et al. / UMD, Google, USGS and NASA", source_language="en", last_checked="2026-12-12",
+        coverage="Canopy in 2000 and tree-cover loss in 2001–2025. Atlas displays the Mekong–Lancang extent.",
+        license="CC BY 4.0", license_url="https://creativecommons.org/licenses/by/4.0/",
+        attribution="Hansen et al. (2013), DOI 10.1126/science.1244693. Tiles served by World Resources Institute.")
     add("https://globalnaturewatch.org/help/map/", "Global Nature Watch map and embedding guide", "maps",
         "Map · Live forest monitoring", publisher="World Resources Institute", source_language="en", last_checked="2026-12-12")
     add("https://globalnaturewatch.org/terms/", "Global Nature Watch Terms of Service", "methods",

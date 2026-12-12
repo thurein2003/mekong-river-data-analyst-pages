@@ -61,7 +61,7 @@ python tools/build_atlas_integration_release.py --date YYYY-MM-DD --check
 
 Review changes in `docs/` and use the [collaboration workflow](#work-on-the-public-website-together) or push `main`. Verify the [Pages deployment](https://github.com/thurein2003/mekong-river-data-analyst-pages/deployments) against its commit. [Country coverage](https://thurein2003.github.io/mekong-river-data-analyst-pages/atlas-coverage.html) · [GIS sources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html?collection=gis)
 
-The [Global Nature Watch view](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html?view=nature) loads the World Resources Institute's interactive map in a frame over the supplied Mekong extent. It loads on demand when selected. The full-map link opens the same geographic view at the publisher. GNW may show its welcome panel on the first visit. [Global Nature Watch map and embedding guide](https://globalnaturewatch.org/help/map/) · [Publisher terms](https://globalnaturewatch.org/terms/)
+The [Global Nature Watch view](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html?view=nature) loads WRI-hosted forest tiles on demand. The atlas fits and limits navigation around the World Bank Mekong–Lancang basin outline and masks map areas outside it. The layers show Hansen et al. tree-cover loss for 2001–2025 and the 2000 canopy baseline. Both use a 30% canopy-density threshold. [WRI Tile Cache](https://tiles.globalforestwatch.org/) · [Dataset and license](https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2025_v1_13) · [Publisher terms](https://globalnaturewatch.org/terms/)
 
 ## Resources catalog
 

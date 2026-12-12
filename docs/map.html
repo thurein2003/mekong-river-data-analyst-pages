@@ -128,12 +128,23 @@
     <section class="gnw-panel" id="global-nature-watch" aria-labelledby="gnw-title" hidden>
       <div class="gnw-heading">
         <div>
-          <h2 id="gnw-title" data-i18n="atlas-gnw-title">Live forest and land-cover map</h2>
-          <p data-i18n="atlas-gnw-source">Satellite monitoring from Global Nature Watch, World Resources Institute.</p>
+          <h2 id="gnw-title" data-i18n="atlas-gnw-title">Mekong–Lancang forest monitoring</h2>
+          <p data-i18n="atlas-gnw-source">Global Nature Watch data within the Mekong–Lancang basin.</p>
         </div>
-        <a id="gnw-open" href="https://www.globalnaturewatch.org/map/" target="_blank" rel="noopener noreferrer" data-i18n="atlas-gnw-open">Open full map</a>
+        <a href="sources.html?topic=maps" data-i18n="resources-library">References and data sources</a>
       </div>
-      <div id="gnw-embed"></div>
+      <div class="gnw-controls">
+        <label><span class="filter-label" data-i18n="atlas-forest-layer">Forest layer</span>
+          <select id="gnw-layer">
+            <option value="loss" data-i18n="atlas-forest-loss">Tree-cover loss · 2001–2025</option>
+            <option value="canopy" data-i18n="atlas-forest-canopy">Tree canopy · 2000</option>
+          </select>
+        </label>
+        <button class="button" type="button" id="gnw-reset" data-i18n="Basin view">Basin view</button>
+      </div>
+      <div id="gnw-map" aria-label="Mekong–Lancang forest monitoring map" tabindex="0"></div>
+      <p id="gnw-status" class="gnw-note" role="status" data-i18n="atlas-forest-loading">Loading the Mekong basin boundary…</p>
+      <p id="gnw-method" class="gnw-note" data-i18n="atlas-forest-loss-method">Tree-cover loss shows mapped canopy disturbance, including temporary loss.</p>
     </section>
 
     <details class="atlas-download-panel"><summary data-i18n="atlas-download">Geographic data and sources</summary><p class="atlas-downloads">

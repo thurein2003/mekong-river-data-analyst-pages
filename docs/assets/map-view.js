@@ -1,18 +1,10 @@
-import {byId, element} from './common.js';
+import {byId} from './common.js';
 import {t} from './language.js';
 
 const controls = [...document.querySelectorAll('[data-map-view]')];
 const atlas = byId('environmental-map'), nature = byId('global-nature-watch');
-const mapState = btoa(JSON.stringify({
-  center: {lat: 16.774035200068976, lng: 101.5070734209552},
-  zoom: 6.343565627053029,
-  canBound: false,
-}));
-const query = new URLSearchParams({map: mapState});
-const natureURL = 'https://www.globalnaturewatch.org/map/?' + query;
-byId('gnw-open').href = natureURL;
 
-let frame, atlasModule;
+let forestModule, atlasModule;
 
 function show(view) {
   const isNature = view === 'nature';
@@ -20,13 +12,13 @@ function show(view) {
   nature.hidden = !isNature;
   for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.mapView === view));
   if (isNature) {
-    if (frame) return;
-    frame = element('iframe');
-    frame.title = t('atlas-gnw-title');
-    frame.src = natureURL;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allowFullscreen = true;
-    byId('gnw-embed').append(frame);
+    forestModule ??= import('./forest-map.js').then(module => module.startForestMap()).catch(error => {
+      console.error(error);
+      forestModule = undefined;
+      byId('gnw-status').hidden = false;
+      byId('gnw-status').setAttribute('data-i18n', 'atlas-forest-unavailable');
+      byId('gnw-status').textContent = t('atlas-forest-unavailable');
+    });
   } else {
     atlasModule ??= import('./map.js').catch(error => {
       console.error(error);
@@ -47,5 +39,4 @@ for (const control of controls) {
     show(view);
   });
 }
-document.addEventListener('mekong-language', () => {if (frame) frame.title = t('atlas-gnw-title');});
 show(new URLSearchParams(location.search).get('view') === 'nature' ? 'nature' : 'atlas');
