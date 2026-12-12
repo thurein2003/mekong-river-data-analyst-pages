@@ -67,6 +67,8 @@ The [Global Nature Watch view](https://thurein2003.github.io/mekong-river-data-a
 
 [Resources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html) groups publications, datasets, figures, news, and technical references by topic. Collection filters preserve the original catalogs and their source IDs, access status and reuse fields. Additional citations from the public site and release notes retain their citation locations. The consolidated CSV adds `resource_topic`, `catalog_collection` and `cited_in`.
 
+The [environmental pressure reading list](https://thurein2003.github.io/mekong-river-data-analyst-pages/pressure-references.html) links the cited documents by title for each Water Quality topic. Update `docs/data/pressure-reference-details.json` alongside changes to those citations.
+
 After refreshing a dataset or a cited reference, run `python3 tools/build_resource_catalog.py` and `python3 tools/build_resource_catalog.py --check` with Python 3.9 or newer. Commit the updated `docs/data/resource-catalog.csv` with its source material. Existing collection URLs such as `sources.html?collection=gis` work with the new topic filter.
 
 ## GIS, scientific charts and language controls

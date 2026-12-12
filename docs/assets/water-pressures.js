@@ -34,6 +34,9 @@ export async function showPressures() {
         refs.append(map);
       }
       for (const source of entry.sources) refs.append(link(source.url, source.title));
+      const reading = element('a', t('pressure-reading-open'));
+      reading.href = 'pressure-references.html#' + encodeURIComponent(entry.id);
+      refs.append(reading);
       copy.append(refs);
       content.replaceChildren(figure, copy);
     }

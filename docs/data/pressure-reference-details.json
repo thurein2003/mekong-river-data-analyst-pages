@@ -1,0 +1,119 @@
+{
+  "sources": {
+    "https://www.stimson.org/2025/mining-in-mainland-southeast-asia-river-basins-dashboard/": {
+      "title": "Mining in Mainland Southeast Asia – River Basins Dashboard",
+      "publisher": "Stimson Center",
+      "note": "Mapped mining sites and reported extraction methods for the gold and rare earth examples.",
+      "year": 2025
+    },
+    "https://www.epa.gov/nps/abandoned-mine-drainage": {
+      "title": "Abandoned Mine Drainage",
+      "publisher": "U.S. Environmental Protection Agency",
+      "note": "Background on how drainage can transport metals from mining areas."
+    },
+    "https://pubs.usgs.gov/publication/ofr20261018/full": {
+      "title": "Production of Mineral Commodities and Geospatial Map of the Mineral Industries and Related Infrastructure of China",
+      "publisher": "U.S. Geological Survey",
+      "note": "Table 5, printed page 14, lists the Lanping Jinding Mine.",
+      "year": 2026,
+      "read_url": "https://pubs.usgs.gov/of/2026/1018/ofr20261018_pamphlet.pdf#page=22"
+    },
+    "https://eco.gov.cn/news_info/56348.html": {
+      "title": "怒江州铅锌矿泄漏被指污染沘江，官方：未造成重金属因子超标",
+      "publisher": "生态中国网",
+      "note": "Published account of the Bijiang spill and investigation.",
+      "year": 2022,
+      "language": "zh-Hans"
+    },
+    "https://data.opendevelopmentmekong.net/en/dataset/specialeconomiczoneincambodia20062014": {
+      "title": "Special economic zone in Cambodia (2006–2026)",
+      "publisher": "Open Development Cambodia",
+      "note": "Zone inventory used for the MDS Thmorda location."
+    },
+    "https://www.mrcmekong.org/publications/mekong-river-basin-2023-state-of-the-basin-report-2/": {
+      "title": "Mekong River Basin 2023 State of the Basin Report",
+      "publisher": "Mekong River Commission",
+      "note": "Basin-wide context for water quality, land use, river regulation and hydrology.",
+      "year": 2024
+    },
+    "https://doi.org/10.5281/zenodo.7254221": {
+      "title": "ESA WorldCover 10 m 2021 v200",
+      "publisher": "Zanaga et al. · European Space Agency WorldCover consortium",
+      "note": "Land-cover dataset used for the 2021 cropland layer.",
+      "year": 2022,
+      "read_url": "https://zenodo.org/records/7254221"
+    },
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5479865/": {
+      "title": "From shifting cultivation to teak plantation: effect on overland flow and sediment yield in a montane tropical catchment",
+      "publisher": "Ribolzi et al. · Scientific Reports",
+      "note": "Houay Pano field study of runoff and sediment in Laos.",
+      "year": 2017,
+      "read_url": "https://www.nature.com/articles/s41598-017-04385-2"
+    },
+    "https://data.opendevelopmentmekong.net/dataset/map-fish-production": {
+      "title": "Fish production",
+      "publisher": "Open Development Cambodia",
+      "note": "Provincial fish production dataset used for the 2011 aquaculture totals."
+    },
+    "https://www.fao.org/4/t0551e/t0551e09.htm": {
+      "title": "Wastewater use in aquaculture",
+      "publisher": "Food and Agriculture Organization of the United Nations",
+      "note": "Chapter 7 gives background on pond nutrients, organic matter and dissolved oxygen."
+    },
+    "https://www.hydrosheds.org/products/hydrowaste": {
+      "title": "HydroWASTE (version 1)",
+      "publisher": "HydroSHEDS · Jones et al.",
+      "note": "Wastewater treatment plant inventory and methods used in the atlas."
+    },
+    "https://doi.org/10.1088/1748-9326/ac2198": {
+      "title": "Plastic transport in a complex confluence of the Mekong River in Cambodia",
+      "publisher": "Haberstroh et al. · Environmental Research Letters",
+      "note": "Field measurements at the Mekong, Tonle Sap and Bassac confluence in Phnom Penh.",
+      "year": 2021,
+      "read_url": "https://iopscience.iop.org/article/10.1088/1748-9326/ac2198"
+    },
+    "https://doi.org/10.6084/m9.figshare.25988293.v1": {
+      "title": "Global Dam Watch database version 1.0",
+      "publisher": "Global Dam Watch",
+      "note": "Dam inventory containing Jinghong Dam as record GDW_ID 7111.",
+      "year": 2024,
+      "read_url": "https://www.globaldamwatch.org/database"
+    },
+    "https://esurf.copernicus.org/articles/9/1323/2021/": {
+      "title": "Sand mining far outpaces natural supply in a large alluvial river",
+      "publisher": "Hackney et al. · Earth Surface Dynamics",
+      "note": "Bathymetric surveys used to document sand extraction and riverbed change near Rokar Korng.",
+      "year": 2021
+    },
+    "https://jtyst.yn.gov.cn/xyxw/202609/t20260907_4190572.html": {
+      "title": "富罗、云永、瑞孟等多条高速公路取得新进展",
+      "publisher": "云南省交通运输厅",
+      "note": "The 永平至昌宁高速 section describes construction of the Yongchang Lancang River Bridge.",
+      "year": 2026,
+      "language": "zh-Hans"
+    },
+    "https://www.epa.gov/npdes/stormwater-discharges-construction-activities": {
+      "title": "Stormwater Discharges from Construction Activities",
+      "publisher": "U.S. Environmental Protection Agency",
+      "note": "Background on sediment and runoff from construction sites."
+    },
+    "https://www.mrcmekong.org/publications/mekong-low-flow-and-drought-conditions-in-2019-2021/": {
+      "title": "Mekong Low Flow and Drought Conditions in 2019–2021",
+      "publisher": "Mekong River Commission",
+      "note": "Technical report on low-flow and drought conditions in the Lower Mekong Basin.",
+      "year": 2022,
+      "read_url": "https://www.mrcmekong.org/wp-content/uploads/2024/08/Mekong-low-flow-and-drought-conditions-2019-2021.pdf"
+    }
+  },
+  "additional": {
+    "wastewater": [
+      {
+        "url": "https://epo01.pcd.go.th/th/view/?file=oJM3MRkjoF5aZUD5nGS4Z3NjoGq3AxjkoGyaAaD3nGq4ZKN0oGO3Z0jloGMaZaDjnGW4YKN3oGS3ZxjjoGWaAaD2nGS4BKN2oGq3A0jkoGEaZUDmnGW4AaNloGO3ZxjgoJIaoUEcnJM4Y3OyoJk3nHkzoF9aqKEcnGy4AUNkoF93MRkuoJ9aoUEjnKI4YjWewEb3QWewEb3Q&n=%E0%B8%AA%E0%B8%84%E0%B8%9E1_%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%AA%E0%B8%96%E0%B8%B2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B8%84%E0%B8%B8%E0%B8%93%E0%B8%A0%E0%B8%B2%E0%B8%9E%E0%B8%AA%E0%B8%B4%E0%B9%88%E0%B8%87%E0%B9%81%E0%B8%A7%E0%B8%94%E0%B8%A5%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%A0%E0%B8%B2%E0%B8%84%E0%B9%80%E0%B8%AB%E0%B8%99%E0%B8%B7%E0%B8%AD_2568&t=GTMgq2qxqS9cMUug#page=46",
+        "title": "รายงานสถานการณ์คุณภาพสิ่งแวดล้อมภาคเหนือตอนบน ประจำปีงบประมาณ 2568",
+        "publisher": "สำนักงานสิ่งแวดล้อมและควบคุมมลพิษที่ 1 (เชียงใหม่)",
+        "note": "Table 8, printed page 37 (PDF page 46), documents the Chiang Rai municipal treatment plant.",
+        "language": "th"
+      }
+    ]
+  }
+}
