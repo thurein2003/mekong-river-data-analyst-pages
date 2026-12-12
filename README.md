@@ -17,6 +17,12 @@ Run `python3 -m http.server 8000 --directory docs`, then open `http://127.0.0.1:
 
 The release manifest records the counts and SHA-256 for each public CSV. The [Data Sources page](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html) provides publisher links, coverage, access status, and reuse terms. Fish-event and media indexes preserve IDs and citations. A public event can have more than one linked article or mention.
 
+## Work on the public website together
+
+`ZinLin74` can start from `collab/zinlin74` or create a working branch from the latest `origin/main`. Push only changes that are ready for the public site. Pushes by `ZinLin74` to a working branch containing the integration workflow open or update a pull request into `main`. GitHub merges that exact revision when it can and queues a Pages build. Force-pushes and deletion are blocked on `main`.
+
+Fetch and merge `origin/main` into your working branch before pushing. If GitHub reports a conflict, resolve it on the working branch and push the fix. The open pull request and its [workflow run](https://github.com/thurein2003/mekong-river-data-analyst-pages/actions/workflows/collaborator-integration.yml) show the outcome. The repository owner can also run the workflow from `main` with a branch name to retry integration, or leave it blank to request a Pages build.
+
 ## Attribution
 
 - [Office 1 compilation](https://doi.org/10.5281/zenodo.23330747), Jetnipit Sinwisitsophon and the original Thai Pollution Control Department Office 1 monitoring reports. CC BY 4.0.
