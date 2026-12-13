@@ -132,6 +132,9 @@ function upstreamOf(area, dataset) {
 }
 
 export async function startWatershedMap() {
+  const elevationPending = readElevation();
+  // Handle a raster failure after the map is ready, even if it fails first.
+  elevationPending.catch(() => {});
   const [basins, geography] = await Promise.all([
     fetchFile('data/mekong-watersheds.geojson').then(response => response.json()),
     fetchFile('data/map-boundaries.json').then(response => response.json()),
@@ -186,7 +189,6 @@ export async function startWatershedMap() {
   let upstreamUnits = [], highlighted = [];
   let exporting = false;
   let terrain, terrainScope, terrainRevision = 0;
-  const elevationPending = readElevation();
 
   function labelTerrain() {
     if (!terrainScope) return;
@@ -451,6 +453,8 @@ export async function startWatershedMap() {
   map.on('click', event => inspect(event.latlng));
   view2D.addEventListener('click', () => { if (!terrainPanel.hidden) showTerrain(false); });
   view3D.addEventListener('click', () => { if (terrainPanel.hidden) showTerrain(true); });
+  view2D.disabled = false;
+  view3D.disabled = false;
   terrainScale.addEventListener('change', () => terrain?.setScale(Number(terrainScale.value)));
   terrainReset.addEventListener('click', () => terrain?.reset());
   for (const button of exportButtons) {
