@@ -204,6 +204,8 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .gnw-note { margin: 0; padding: .45rem .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .watershed-controls { font-size: .83rem; }
 .watershed-controls input { accent-color: var(--red); }
+.watershed-search { border-top: 1px solid var(--line); background: var(--pale); }
+#watershed-query { width: 8.5rem; max-width: 100%; padding: .4rem .55rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 5px; font: inherit; }
 #watershed-map { width: 100%; height: clamp(390px, 66dvh, 690px); background: var(--pale); font-family: inherit; }
 .watershed-dem-image { image-rendering: pixelated; }
 .watershed-legend { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .34rem 1rem; padding: .58rem .9rem .7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
@@ -213,10 +215,16 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .watershed-ticks span { position: absolute; transform: translateX(-50%); }
 .watershed-inspection { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .6rem 1.1rem; padding: .72rem .9rem; background: var(--pale); border-top: 1px solid var(--line); }
 .watershed-readout h3 { margin: 0 0 .4rem; font-size: 1rem; }
-.watershed-readout dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .24rem .7rem; margin: 0; font-size: .84rem; }
-.watershed-readout dt { color: var(--muted); }
-.watershed-readout dd { margin: 0; overflow-wrap: anywhere; }
+.watershed-inspection dl { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: .24rem .7rem; margin: 0; font-size: .84rem; }
+.watershed-inspection dt { color: var(--muted); }
+.watershed-inspection dd { margin: 0; overflow-wrap: anywhere; }
 .watershed-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.watershed-actions button[aria-pressed="true"] { border-color: #4338ca; color: #312e81; background: #eef2ff; }
+.watershed-trace-note, .watershed-profile { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .83rem; }
+.watershed-trace-key { display: inline-block; width: .7rem; height: .7rem; margin-inline-end: .4rem; border-radius: 2px; background: #766bdd; }
+.watershed-profile { border-top: 1px solid var(--line); padding-top: .55rem; }
+.watershed-profile summary { width: fit-content; margin-bottom: .4rem; color: var(--dark-red); font-weight: 650; cursor: pointer; }
+.watershed-profile p { margin: .45rem 0 0; }
 .watershed-sources { padding: .55rem .9rem; border-top: 1px solid var(--line); font-size: .84rem; }
 .watershed-sources summary { width: fit-content; color: var(--dark-red); font-weight: 650; cursor: pointer; }
 .watershed-sources p { max-width: 95ch; margin-block: .48rem; color: var(--muted); }

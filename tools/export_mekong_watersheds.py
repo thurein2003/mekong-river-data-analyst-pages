@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export the Mekong BasinATLAS v1 level-6 group. Requires pyshp and Shapely 2."""
+"""Export Mekong BasinATLAS v1 level 6 or 8. Requires pyshp and Shapely 2."""
 
 import argparse
 import json
@@ -12,9 +12,13 @@ from shapely.geometry import mapping, shape
 from export_map_boundaries import round_coordinates
 
 
-OUT = Path(__file__).resolve().parents[1] / "docs" / "data" / "mekong-watersheds.geojson"
-MEKONG = 4060017020
-FIELDS = ["HYBAS_ID", "NEXT_DOWN", "MAIN_BAS", "SUB_AREA", "UP_AREA", "PFAF_ID", "ENDO", "COAST"]
+DATA = Path(__file__).resolve().parents[1] / "docs" / "data"
+FILES = {6: "mekong-watersheds.geojson", 8: "mekong-watersheds-level8.geojson"}
+MEKONG = {6: 4060017020, 8: 4080017020}
+FIELDS = [
+    "HYBAS_ID", "NEXT_DOWN", "MAIN_BAS", "SUB_AREA", "UP_AREA", "PFAF_ID", "ENDO", "COAST",
+    "ele_mt_sav", "slp_dg_sav", "pre_mm_syr",
+]
 SOURCE = "https://doi.org/10.6084/m9.figshare.9890531"
 CITATION = "Linke et al. (2019). Global hydro-environmental sub-basin and river reach characteristics at high spatial resolution. Scientific Data 6, 283. doi:10.1038/s41597-019-0300-6."
 
@@ -31,15 +35,26 @@ def simplified_json(geometry):
     return data
 
 
-def export(shapefile_path):
+def read_level(shapefile_path, level, basin_id):
     with shapefile.Reader(str(shapefile_path)) as reader:
         records = sorted(
-            (item for item in reader.iterShapeRecords(fields=FIELDS) if item.record.MAIN_BAS == MEKONG),
+            (reader.shapeRecord(record.oid, fields=FIELDS) for record in reader.iterRecords(fields=["MAIN_BAS"])
+             if record.MAIN_BAS == basin_id),
             key=lambda item: item.record.HYBAS_ID,
         )
     ids = {row.record.HYBAS_ID for row in records}
-    if MEKONG not in ids or len(ids) != len(records):
-        raise ValueError("Expected unique level-6 IDs including the Mekong outlet")
+    if basin_id not in ids or len(ids) != len(records) or any(str(key)[1:3] != f"{level:02}" for key in ids):
+        raise ValueError(f"Expected unique level-{level} IDs including the Mekong outlet")
+    return records, ids
+
+
+def export(shapefile_path, level):
+    basin_id = MEKONG[level]
+    records, ids = read_level(shapefile_path, level, basin_id)
+    parents = {}
+    if level == 8:
+        overview = json.loads((DATA / FILES[6]).read_text(encoding="utf-8"))
+        parents = {feature["properties"]["PFAF_ID"]: feature["id"] for feature in overview["features"]}
 
     features, polygons = [], []
     for item in records:
@@ -48,6 +63,9 @@ def export(shapefile_path):
         downstream = properties["NEXT_DOWN"]
         if geometry.is_empty or not geometry.is_valid or (downstream and downstream not in ids):
             raise ValueError(f"Invalid Mekong sub-basin or route {properties['HYBAS_ID']}")
+        if level == 8:
+            prefix = properties["PFAF_ID"] // 100
+            properties["parent_level6_id"] = parents[prefix]
         polygons.append(geometry)
         features.append({
             "type": "Feature",
@@ -58,9 +76,9 @@ def export(shapefile_path):
 
     watershed = {
         "type": "FeatureCollection",
-        "name": "Mekong BasinATLAS level 6",
-        "level": 6,
-        "main_basin_id": MEKONG,
+        "name": f"Mekong BasinATLAS level {level}",
+        "level": level,
+        "main_basin_id": basin_id,
         "citation": CITATION,
         "source_url": SOURCE,
         "license": "CC BY 4.0",
@@ -69,11 +87,13 @@ def export(shapefile_path):
         "outline": simplified_json(union_all(polygons)),
         "features": features,
     }
-    OUT.write_text(json.dumps(watershed, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{len(features)} level-6 sub-basins from BasinATLAS main drainage {MEKONG}")
+    (DATA / FILES[level]).write_text(json.dumps(watershed, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"{len(features)} level-{level} sub-basins from BasinATLAS main drainage {basin_id}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("shapefile", type=Path, help="Path to BasinATLAS_v10_lev06.shp and its DBF/SHX companions")
-    export(parser.parse_args().shapefile)
+    parser.add_argument("shapefile", type=Path, help="Path to the matching BasinATLAS SHP, DBF and SHX files")
+    parser.add_argument("--level", type=int, choices=FILES, default=6)
+    args = parser.parse_args()
+    export(args.shapefile, args.level)

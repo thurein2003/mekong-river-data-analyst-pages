@@ -216,11 +216,25 @@
         <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
       </div>
       <div class="gnw-controls watershed-controls">
+        <label><span data-i18n="atlas-watershed-detail">Watershed detail</span>
+          <select id="watershed-level" aria-controls="watershed-map">
+            <option value="6" data-i18n="atlas-watershed-level6">Overview · Level 6</option>
+            <option value="8" data-i18n="atlas-watershed-level8">Detailed · Level 8</option>
+          </select>
+        </label>
         <label><input id="watershed-show-dem" type="checkbox" aria-controls="watershed-map" checked><span data-i18n="atlas-watershed-dem">Elevation (DEM)</span></label>
         <label><input id="watershed-show-subbasins" type="checkbox" aria-controls="watershed-map" checked><span data-i18n="atlas-watershed-subbasins">Sub-basin boundaries</span></label>
+        <label><input id="watershed-show-tributaries" type="checkbox" aria-controls="watershed-map"><span data-i18n="atlas-watershed-tributaries">Major tributaries</span></label>
         <button class="button" type="button" id="watershed-center" data-i18n="atlas-watershed-center">Inspect map center</button>
         <button class="button" type="button" id="watershed-fit" data-i18n="Basin view">Basin view</button>
       </div>
+      <form id="watershed-find" class="gnw-controls watershed-controls watershed-search" role="search">
+        <label><span data-i18n="atlas-watershed-find">Sub-basin ID</span>
+          <input id="watershed-query" type="search" inputmode="numeric" maxlength="10" required>
+        </label>
+        <button class="button" type="submit" data-i18n="Search">Search</button>
+        <span id="watershed-lookup-status" class="gnw-tool-status" role="status" hidden></span>
+      </form>
       <div id="watershed-map" aria-label="Mekong watershed and elevation map" tabindex="0"></div>
       <div id="watershed-legend" class="watershed-legend" hidden>
         <span data-i18n="atlas-watershed-legend">Surface elevation (m)</span>
@@ -230,6 +244,7 @@
         </div>
       </div>
       <p id="watershed-status" class="gnw-note" role="status" data-i18n="atlas-watershed-loading">Loading watershed and elevation data…</p>
+      <p id="watershed-level-status" class="gnw-note" role="status" hidden></p>
       <section id="watershed-inspection" class="watershed-inspection" aria-labelledby="watershed-inspection-title" hidden>
         <div class="watershed-readout" aria-live="polite">
           <h3 id="watershed-inspection-title"></h3>
@@ -238,18 +253,27 @@
         <div class="watershed-actions">
           <button id="watershed-zoom" class="button" type="button" data-i18n="atlas-watershed-zoom" hidden>Zoom to sub-basin</button>
           <button id="watershed-downstream" class="button" type="button" data-i18n="atlas-watershed-downstream" hidden>View downstream sub-basin</button>
+          <button id="watershed-upstream" class="button" type="button" aria-controls="watershed-map" aria-pressed="false" data-i18n="atlas-watershed-trace" hidden>Highlight upstream units</button>
         </div>
+        <p id="watershed-trace-note" class="watershed-trace-note" hidden><span class="watershed-trace-key" aria-hidden="true"></span><span data-i18n="atlas-watershed-trace-note">Shaded units drain to the outlet of the selected sub-basin. The red outline marks the selected unit.</span></p>
+        <details id="watershed-profile" class="watershed-profile" hidden>
+          <summary data-i18n="atlas-watershed-profile">Catchment profile</summary>
+          <dl id="watershed-profile-fields"></dl>
+          <p><a href="https://data.hydrosheds.org/file/technical-documentation/BasinATLAS_Catalog_v10.pdf" data-i18n="atlas-watershed-attributes">BasinATLAS attribute definitions</a></p>
+        </details>
       </section>
       <details class="watershed-sources" id="watershed-sources">
         <summary data-i18n="atlas-watershed-downloads">Datasets, methods and downloads</summary>
         <p class="atlas-downloads">
-          <a href="data/mekong-watersheds.geojson" download data-i18n="atlas-watershed-geojson">Sub-basin GeoJSON</a>
+          <a href="data/mekong-watersheds.geojson" download data-i18n="atlas-watershed-geojson">Level-6 sub-basin GeoJSON</a>
+          <a href="data/mekong-watersheds-level8.geojson" download data-i18n="atlas-watershed-geojson-detail">Level-8 sub-basin GeoJSON</a>
           <a href="data/mekong-dem.tif" download data-i18n="atlas-watershed-geotiff">DEM GeoTIFF</a>
           <a href="data/mekong-dem.json" data-i18n="atlas-watershed-metadata">DEM metadata</a>
           <a href="sources.html?collection=gis" data-i18n="atlas-sources">Map source catalog</a>
         </p>
         <p data-i18n="atlas-watershed-method">Copernicus GLO-90 elevations are averaged on a 1 km Web Mercator grid and reported in metres above EGM2008. The model represents the surface, including vegetation and structures.</p>
         <p data-i18n="atlas-watershed-coverage">The map follows BasinATLAS’s main Mekong drainage group. Some coastal delta areas use separate drainage IDs.</p>
+        <p data-i18n="atlas-watershed-routing-method">Upstream highlighting follows published downstream links to the sub-basin outlet and skips virtual links from inland sinks.</p>
         <p>Linke et al. (2019) · <a href="https://doi.org/10.1038/s41597-019-0300-6">BasinATLAS methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
         <p>produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
         <p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90. <a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=19">Copernicus GLO-90 licence</a></p>

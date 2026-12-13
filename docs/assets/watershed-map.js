@@ -98,15 +98,52 @@ function contains({lat, lng}, {type, coordinates}) {
   });
 }
 
+const nextBasin = record => record.ENDO === 2 ? 0 : record.NEXT_DOWN;
+
+function basinLayer(dataset, inspect) {
+  const areas = new Map(), feeders = new Map();
+  const layer = L.geoJSON(dataset, {
+    style: {color: '#384b56', weight: dataset.level === 8 ? .6 : .8, opacity: .78, fillOpacity: .02, fillColor: 'white'},
+    bubblingMouseEvents: false,
+    onEachFeature: (feature, polygon) => {
+      areas.set(feature.id, polygon);
+      polygon.on('click', event => inspect(event.latlng, polygon));
+      const next = nextBasin(feature.properties);
+      if (next) {
+        if (!feeders.has(next)) feeders.set(next, []);
+        feeders.get(next).push(feature.id);
+      }
+    },
+  });
+  return {layer, areas, feeders, level: dataset.level};
+}
+
+function upstreamOf(area, dataset) {
+  if (!area) return [];
+  const seen = new Set([area.feature.id]), queue = [area.feature.id];
+  for (let index = 0; index < queue.length; index += 1) {
+    for (const id of dataset.feeders.get(queue[index]) || []) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+      queue.push(id);
+    }
+  }
+  return queue.slice(1).map(id => dataset.areas.get(id));
+}
+
 export async function startWatershedMap() {
   const [basins, geography] = await Promise.all([
     fetchFile('data/mekong-watersheds.geojson').then(response => response.json()),
     fetchFile('data/map-boundaries.json').then(response => response.json()),
   ]);
   const mainstem = geography.features.filter(feature => feature.properties.river_type === 'mainstem');
+  const tributaries = geography.features.filter(feature => feature.properties.river_type === 'tributary');
   const node = byId('watershed-map'), status = byId('watershed-status');
   const demToggle = byId('watershed-show-dem'), basinToggle = byId('watershed-show-subbasins');
   const zoom = byId('watershed-zoom'), downstream = byId('watershed-downstream');
+  const level = byId('watershed-level'), levelStatus = byId('watershed-level-status');
+  const upstream = byId('watershed-upstream'), traceNote = byId('watershed-trace-note');
+  const lookupStatus = byId('watershed-lookup-status');
   const outline = L.geoJSON(basins.outline, {interactive: false, pane: 'watershed-outline',
     style: {color: '#163e56', weight: 2, fill: false}});
   const bounds = outline.getBounds();
@@ -126,28 +163,50 @@ export async function startWatershedMap() {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',
   }).addTo(map);
   outline.addTo(map);
+  const tributaryLayer = L.geoJSON(tributaries, {pane: 'watershed-river', interactive: false,
+    style: {weight: 1.2, color: '#45a7bf', opacity: .9}});
   L.geoJSON(mainstem, {pane: 'watershed-river', interactive: false, style: {weight: 3.5, color: '#f7fafc'}}).addTo(map);
   L.geoJSON(mainstem, {pane: 'watershed-river', interactive: false, style: {weight: 1.8, color: '#075c83'}}).addTo(map);
 
-  const areas = new Map();
-  const subbasinStyle = {color: '#384b56', weight: .8, opacity: .78, fillOpacity: .02, fillColor: 'white'};
-  const areasLayer = L.geoJSON(basins, {
-    style: subbasinStyle,
-    bubblingMouseEvents: false,
-    onEachFeature: (feature, layer) => {
-      areas.set(feature.id, layer);
-      layer.on('click', event => inspect(event.latlng, layer));
-    },
-  }).addTo(map);
+  const overview = basinLayer(basins, inspect);
+  let active = overview, detailed, levelRequest = 0;
+  overview.layer.addTo(map);
   map.attributionControl.addAttribution(`<a href="${subbasinSource}">BasinATLAS</a> · <a href="${riverSource}">Natural Earth river line</a>`);
   L.control.scale({imperial: false}).addTo(map);
 
   const marker = L.circleMarker([0, 0], {radius: 6, color: '#fff', weight: 2, fillColor: '#B91C1C', fillOpacity: 1,
     pane: 'watershed-river', interactive: false});
-  let selected, point, elevation, elevationFailed = false, ready = false;
+  let selected, point, elevation, elevationFailed = false, ready = false, representative = false;
+  let upstreamUnits = [], highlighted = [];
   function findArea(latLng) {
-    return [...areas.values()].find(area => area.getBounds().contains(latLng) && contains(latLng, area.feature.geometry));
+    for (const area of active.areas.values()) {
+      if (area.getBounds().contains(latLng) && contains(latLng, area.feature.geometry)) return area;
+    }
   }
+
+  function row(fields, key, value) {
+    fields.append(element('dt', t(key)), element('dd', value));
+  }
+
+  function renderProfile(record, format) {
+    const profile = byId('watershed-profile'), fields = byId('watershed-profile-fields');
+    profile.hidden = !record;
+    fields.replaceChildren();
+    if (!record) return;
+    row(fields, 'atlas-watershed-detail', t(active.level === 8 ? 'atlas-watershed-level8' : 'atlas-watershed-level6'));
+    row(fields, 'atlas-watershed-pfaf', String(record.PFAF_ID));
+    if (record.parent_level6_id) row(fields, 'atlas-watershed-parent', String(record.parent_level6_id));
+    row(fields, 'atlas-watershed-upstream-units', format(upstreamUnits.length));
+    for (const [field, key, scale, unit] of [
+      ['ele_mt_sav', 'atlas-watershed-mean-elevation', 1, ' m'],
+      ['slp_dg_sav', 'atlas-watershed-slope', .1, '°'],
+      ['pre_mm_syr', 'atlas-watershed-rainfall', 1, ' mm'],
+    ]) {
+      const sourceValue = record[field];
+      row(fields, key, Number.isFinite(sourceValue) && sourceValue !== -9999 ? format(sourceValue * scale) + unit : '—');
+    }
+  }
+
   function renderInspection() {
     if (!point) return;
     const formatter = new Intl.NumberFormat(locale(), {maximumFractionDigits: 1});
@@ -156,34 +215,108 @@ export async function startWatershedMap() {
     const label = byId('watershed-inspection-title');
     label.textContent = record ? `${t('atlas-watershed-subbasin')} ${record.HYBAS_ID}` : t('atlas-watershed-outside');
     const fields = byId('watershed-fields');
-    function row(key, value) {
-      fields.append(element('dt', t(key)), element('dd', value));
-    }
     fields.replaceChildren();
-    row('atlas-watershed-coordinate', `${coords.format(point.lat)}, ${coords.format(point.lng)}`);
+    row(fields, representative ? 'atlas-watershed-map-point' : 'atlas-watershed-coordinate',
+      `${coords.format(point.lat)}, ${coords.format(point.lng)}`);
     const height = selected ? elevation?.sample(point) : null;
-    row('atlas-watershed-legend', Number.isFinite(height) ? `${formatter.format(height)} m` : t('atlas-watershed-no-height'));
+    row(fields, 'atlas-watershed-legend', Number.isFinite(height) ? `${formatter.format(height)} m` : t('atlas-watershed-no-height'));
     if (record) {
-      row('atlas-watershed-area', `${formatter.format(record.SUB_AREA)} km²`);
-      row('atlas-watershed-upstream', `${formatter.format(record.UP_AREA)} km²`);
-      if (record.ENDO) row('atlas-watershed-drainage', t('atlas-watershed-endorheic'));
+      row(fields, 'atlas-watershed-area', `${formatter.format(record.SUB_AREA)} km²`);
+      row(fields, 'atlas-watershed-upstream', `${formatter.format(record.UP_AREA)} km²`);
+      if (record.ENDO) row(fields, 'atlas-watershed-drainage', t('atlas-watershed-endorheic'));
       const source = element('dd');
       source.append(link(record.source_url, 'BasinATLAS'));
       if (Number.isFinite(height)) source.append(' · ', link(elevation.data.source_url, demName));
       fields.append(element('dt', t('atlas-watershed-source')), source);
     }
     zoom.hidden = !selected;
-    downstream.hidden = !areas.has(record?.NEXT_DOWN);
+    downstream.hidden = !record || !active.areas.has(nextBasin(record));
+    upstream.hidden = upstreamUnits.length === 0;
+    renderProfile(record, value => formatter.format(value));
     byId('watershed-inspection').hidden = false;
   }
 
-  function inspect(latLng, area = findArea(latLng)) {
-    if (selected) areasLayer.resetStyle(selected);
+  function clearTrace() {
+    for (const area of highlighted) active.layer.resetStyle(area);
+    highlighted = [];
+    upstream.setAttribute('aria-pressed', 'false');
+    traceNote.hidden = true;
+  }
+
+  function inspect(latLng, area = findArea(latLng), useRepresentativePoint = false) {
+    clearTrace();
+    if (selected) active.layer.resetStyle(selected);
     point = latLng;
     selected = area;
+    representative = useRepresentativePoint;
+    upstreamUnits = upstreamOf(area, active);
     marker.setLatLng(latLng).addTo(map);
     if (area) area.setStyle({color: '#991B1B', weight: 2.8, opacity: 1, fillColor: '#fff', fillOpacity: .07}).bringToFront();
     renderInspection();
+  }
+
+  function openArea(area) {
+    const [lon, lat] = area.feature.properties.map_label_point;
+    map.fitBounds(area.getBounds(), {padding: [22, 22], animate: false});
+    inspect(L.latLng(lat, lon), area, true);
+  }
+
+  async function activateLevel(requested) {
+    const revision = ++levelRequest;
+    levelStatus.hidden = true;
+    if (active.level === requested) return true;
+    let dataset = overview;
+    if (requested === 8) {
+      statusText(levelStatus, 'atlas-watershed-detail-loading');
+      detailed ??= fetchFile('data/mekong-watersheds-level8.geojson').then(response => response.json())
+        .then(data => basinLayer(data, inspect)).catch(error => { detailed = undefined; throw error; });
+      try {
+        dataset = await detailed;
+      } catch (error) {
+        console.error(error);
+        if (revision === levelRequest) {
+          level.value = String(active.level);
+          statusText(levelStatus, 'atlas-watershed-detail-error');
+        }
+        return false;
+      }
+    }
+    if (revision !== levelRequest) return false;
+    clearTrace();
+    if (selected) active.layer.resetStyle(selected);
+    active.layer.remove();
+    active = dataset;
+    selected = undefined;
+    if (basinToggle.checked) active.layer.addTo(map);
+    levelStatus.hidden = true;
+    if (point) inspect(point, undefined, representative);
+    const url = new URL(location.href);
+    if (url.searchParams.get('view') === 'watershed') {
+      if (requested === 8) url.searchParams.set('level', '8');
+      else url.searchParams.delete('level');
+      history.replaceState(null, '', url);
+    }
+    return true;
+  }
+
+  function toggleUpstream() {
+    if (highlighted.length) {
+      clearTrace();
+      return;
+    }
+    if (!selected || !upstreamUnits.length) return;
+    basinToggle.checked = true;
+    active.layer.addTo(map);
+    const extent = L.latLngBounds(selected.getBounds().getSouthWest(), selected.getBounds().getNorthEast());
+    for (const area of upstreamUnits) {
+      area.setStyle({color: '#4338ca', weight: .9, opacity: .85, fillColor: '#766bdd', fillOpacity: .45});
+      extent.extend(area.getBounds());
+    }
+    highlighted = upstreamUnits;
+    upstream.setAttribute('aria-pressed', 'true');
+    traceNote.hidden = false;
+    selected.bringToFront();
+    map.fitBounds(extent, {padding: [26, 26], animate: false});
   }
   const fitBasin = () => map.fitBounds(bounds, {padding: [24, 24], animate: false});
   function resize() {
@@ -203,15 +336,38 @@ export async function startWatershedMap() {
   byId('watershed-center').addEventListener('click', () => inspect(map.getCenter()));
   byId('watershed-fit').addEventListener('click', fitBasin);
   zoom.addEventListener('click', () => map.fitBounds(selected.getBounds(), {padding: [22, 22], animate: false}));
-  downstream.addEventListener('click', () => {
-    const next = areas.get(selected.feature.properties.NEXT_DOWN);
-    const [lon, lat] = next.feature.properties.map_label_point;
-    map.fitBounds(next.getBounds(), {padding: [22, 22], animate: false});
-    inspect(L.latLng(lat, lon), next);
+  downstream.addEventListener('click', () => openArea(active.areas.get(nextBasin(selected.feature.properties))));
+  upstream.addEventListener('click', toggleUpstream);
+  level.addEventListener('change', () => {
+    lookupStatus.hidden = true;
+    activateLevel(Number(level.value));
+  });
+  byId('watershed-find').addEventListener('submit', async event => {
+    event.preventDefault();
+    const id = byId('watershed-query').value.trim();
+    const requested = Number(id.slice(1, 3));
+    lookupStatus.hidden = true;
+    if (/^4(?:06|08)\d{7}$/.test(id)) {
+      level.value = String(requested);
+      if (!(await activateLevel(requested))) return;
+      const area = active.areas.get(Number(id));
+      if (area) {
+        openArea(area);
+        return;
+      }
+    }
+    statusText(lookupStatus, 'atlas-watershed-not-found');
   });
   basinToggle.addEventListener('change', () => {
-    if (basinToggle.checked) areasLayer.addTo(map);
-    else areasLayer.remove();
+    if (basinToggle.checked) active.layer.addTo(map);
+    else {
+      clearTrace();
+      active.layer.remove();
+    }
+  });
+  byId('watershed-show-tributaries').addEventListener('change', event => {
+    if (event.target.checked) tributaryLayer.addTo(map);
+    else tributaryLayer.remove();
   });
   demToggle.addEventListener('change', syncElevation);
   byId('watershed-view').addEventListener('click', event => {
@@ -220,6 +376,10 @@ export async function startWatershedMap() {
   document.addEventListener('mekong-language', renderInspection);
   new ResizeObserver(resize).observe(node);
   resize();
+  if (new URLSearchParams(location.search).get('level') === '8') {
+    level.value = '8';
+    activateLevel(8);
+  }
 
   byId('watershed-colors').style.background = colors;
   byId('watershed-ticks').append(...[0, 2000, 4000, 6500].map(value => {
