@@ -67,6 +67,20 @@ Run `python3 tools/export_forest_corridor.py` with Shapely 2 and pyproj after re
 
 **Compare loss periods** displays two selectable year ranges over the same map. Adjust the divider with the slider or arrow keys. **Monitoring stations** loads published coordinates from `docs/data/map-records.json` and links each marker to the project's measurements and the original source. **Copy view link** preserves the map center, zoom, extent, forest settings and station layer.
 
+### Watershed and digital elevation model
+
+The [Watershed & elevation view](https://thurein2003.github.io/mekong-river-data-analyst-pages/map.html?view=watershed) shows 90 level-6 units in the BasinATLAS Mekong main drainage group `4060017020`. Select a point to read the sub-basin ID, published local and upstream areas, and surface elevation. The downstream action follows the published `NEXT_DOWN` field. BasinATLAS uses separate drainage IDs for some coastal delta areas. [BasinATLAS dataset](https://doi.org/10.6084/m9.figshare.9890531) · [Linke et al. (2019), methods](https://doi.org/10.1038/s41597-019-0300-6)
+
+The site's DEM is a 1 km Web Mercator grid (EPSG:3857) made from Copernicus GLO-90 tiles, clipped to the selected BasinATLAS group. It represents surface height above EGM2008, including vegetation and structures. A map reading returns the value of the cell containing the selected point. The downloadable GeoTIFF and browser layer use the same whole-metre values and NoData mask. The metadata lists source tiles, grid bounds, the vertical datum, attribution and SHA-256 checksums. [DEM GeoTIFF](https://thurein2003.github.io/mekong-river-data-analyst-pages/data/mekong-dem.tif) · [DEM metadata](https://thurein2003.github.io/mekong-river-data-analyst-pages/data/mekong-dem.json) · [Copernicus GLO-90 source](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
+
+To refresh, extract the level-6 `.shp`, `.dbf` and `.shx` members of the [original BasinATLAS shapefile archive](https://ndownloader.figshare.com/files/20087237) outside the public site. Use Python with pyshp, Shapely 2, NumPy and rasterio. The DEM exporter reads from the [public GLO-90 tile bucket](https://registry.opendata.aws/copernicus-dem/) and keeps resampled tile arrays in the supplied cache.
+
+```sh
+python3 tools/export_mekong_watersheds.py /path/to/BasinATLAS_v10_lev06.shp
+python3 tools/export_mekong_dem.py --tile-cache /path/to/copernicus-cache
+python3 tools/build_resource_catalog.py --check
+```
+
 ## Resources catalog
 
 [Resources](https://thurein2003.github.io/mekong-river-data-analyst-pages/sources.html) groups publications, datasets, figures, news, and technical references by topic. Collection filters preserve the original catalogs and their source IDs, access status and reuse fields. Additional citations from the public site and release notes retain their citation locations. The consolidated CSV adds `resource_topic`, `catalog_collection` and `cited_in`.

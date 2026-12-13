@@ -202,6 +202,27 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .gnw-key-canopy { background: #318d3c; }
 .gnw-key-station { width: .63rem; height: .63rem; border-radius: 50%; background: #125f7b; }
 .gnw-note { margin: 0; padding: .45rem .8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+.watershed-controls { font-size: .83rem; }
+.watershed-controls input { accent-color: var(--red); }
+#watershed-map { width: 100%; height: clamp(390px, 66dvh, 690px); background: var(--pale); font-family: inherit; }
+.watershed-dem-image { image-rendering: pixelated; }
+.watershed-legend { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .34rem 1rem; padding: .58rem .9rem .7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.watershed-scale { width: min(100%, 23rem); padding-inline: .3rem .72rem; }
+.watershed-colors { height: .54rem; margin-top: .22rem; border-radius: 2px; border: 1px solid #63768280; }
+.watershed-ticks { position: relative; height: 1.35rem; margin-top: .14rem; }
+.watershed-ticks span { position: absolute; transform: translateX(-50%); }
+.watershed-inspection { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: .6rem 1.1rem; padding: .72rem .9rem; background: var(--pale); border-top: 1px solid var(--line); }
+.watershed-readout h3 { margin: 0 0 .4rem; font-size: 1rem; }
+.watershed-readout dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .24rem .7rem; margin: 0; font-size: .84rem; }
+.watershed-readout dt { color: var(--muted); }
+.watershed-readout dd { margin: 0; overflow-wrap: anywhere; }
+.watershed-actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.watershed-sources { padding: .55rem .9rem; border-top: 1px solid var(--line); font-size: .84rem; }
+.watershed-sources summary { width: fit-content; color: var(--dark-red); font-weight: 650; cursor: pointer; }
+.watershed-sources p { max-width: 95ch; margin-block: .48rem; color: var(--muted); }
+@media (max-width: 600px) {
+  #watershed-map .leaflet-control-scale { margin-bottom: 3.45rem; }
+}
 .map-workspace { box-shadow: none; }
 .map-toolbar { background: var(--pale); border-radius: 9px 9px 0 0; }
 .map-body { grid-template-columns: minmax(0, 1fr); }
