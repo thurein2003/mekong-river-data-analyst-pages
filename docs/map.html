@@ -215,6 +215,11 @@
         </div>
         <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
       </div>
+      <div class="gnw-controls watershed-view-bar" role="group" aria-label="Watershed display">
+        <button id="watershed-show-map" class="button" type="button" aria-controls="watershed-map-panel" aria-pressed="true" data-i18n="atlas-watershed-2d">2D map</button>
+        <button id="watershed-show-terrain" class="button" type="button" aria-controls="watershed-terrain-panel" aria-pressed="false" data-i18n="atlas-watershed-3d">3D terrain</button>
+      </div>
+      <div id="watershed-map-panel">
       <div class="gnw-controls watershed-controls">
         <label><span data-i18n="atlas-watershed-detail">Watershed detail</span>
           <select id="watershed-level" aria-controls="watershed-map">
@@ -243,6 +248,25 @@
           <div id="watershed-ticks" class="watershed-ticks"></div>
         </div>
       </div>
+      </div>
+      <section id="watershed-terrain-panel" aria-labelledby="watershed-terrain-scope" hidden>
+        <div class="gnw-controls watershed-controls watershed-terrain-controls">
+          <p id="watershed-terrain-scope"></p>
+          <label><span data-i18n="atlas-terrain-scale">Vertical exaggeration</span>
+            <select id="watershed-terrain-scale" disabled>
+              <option value="1">1×</option><option value="3">3×</option><option value="8">8×</option>
+              <option value="20">20×</option><option value="50">50×</option><option value="80">80×</option>
+            </select>
+          </label>
+          <button id="watershed-terrain-reset" class="button" type="button" data-i18n="atlas-terrain-reset" disabled>Reset view</button>
+        </div>
+        <div id="watershed-terrain-frame" class="watershed-terrain-frame"></div>
+        <p id="watershed-terrain-status" class="gnw-note" role="status" hidden></p>
+        <p id="watershed-terrain-note" class="gnw-note" hidden><span id="watershed-terrain-grid"></span> <span data-i18n="atlas-terrain-instructions">Drag to rotate. With the scene focused, use arrow keys to rotate and + or − to zoom.</span>
+          <span id="watershed-terrain-river" class="watershed-terrain-river" hidden><span class="gnw-key gnw-key-river" aria-hidden="true"></span><span data-i18n="atlas-terrain-river">Mekong–Lancang main channel</span></span>
+          <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
+        </p>
+      </section>
       <p id="watershed-status" class="gnw-note" role="status" data-i18n="atlas-watershed-loading">Loading watershed and elevation data…</p>
       <p id="watershed-level-status" class="gnw-note" role="status" hidden></p>
       <details id="watershed-export" class="watershed-sources" hidden>

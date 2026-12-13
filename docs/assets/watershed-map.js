@@ -73,7 +73,7 @@ async function readElevation() {
     attribution: '<a href="#watershed-sources">Copernicus GLO-90</a>',
   });
   return {
-    overlay, data,
+    overlay, data, values: heights,
     sample(latLng) {
       const {x, y} = crs.project(latLng);
       const column = Math.floor((x - west) / cell), row = Math.floor((north - y) / cell);
@@ -146,6 +146,10 @@ export async function startWatershedMap() {
   const lookupStatus = byId('watershed-lookup-status');
   const exportMenu = byId('watershed-export'), exportStatus = byId('watershed-export-status');
   const exportButtons = [...exportMenu.querySelectorAll('[data-watershed-export]')];
+  const terrainPanel = byId('watershed-terrain-panel'), terrainFrame = byId('watershed-terrain-frame');
+  const terrainStatus = byId('watershed-terrain-status'), terrainNote = byId('watershed-terrain-note');
+  const terrainScale = byId('watershed-terrain-scale'), terrainReset = byId('watershed-terrain-reset');
+  const view2D = byId('watershed-show-map'), view3D = byId('watershed-show-terrain');
   const outline = L.geoJSON(basins.outline, {interactive: false, pane: 'watershed-outline',
     style: {color: '#163e56', weight: 2, fill: false}});
   const bounds = outline.getBounds();
@@ -181,6 +185,77 @@ export async function startWatershedMap() {
   let selected, point, elevation, elevationFailed = false, ready = false, representative = false;
   let upstreamUnits = [], highlighted = [];
   let exporting = false;
+  let terrain, terrainScope, terrainRevision = 0;
+  const elevationPending = readElevation();
+
+  function labelTerrain() {
+    if (!terrainScope) return;
+    const suffix = terrainScope.id ? ' ' + terrainScope.id : '';
+    byId('watershed-terrain-scope').textContent = t(terrainScope.label) + suffix;
+    if (terrain) {
+      const spacing = new Intl.NumberFormat(locale()).format(terrain.spacingKm);
+      byId('watershed-terrain-grid').textContent = t('atlas-terrain-grid') + ' · ' + spacing + ' km.';
+    }
+  }
+
+  async function showTerrain(active3D) {
+    const revision = ++terrainRevision;
+    const isCurrent = () => revision === terrainRevision;
+    byId('watershed-map-panel').hidden = active3D;
+    byId('watershed-view').dataset.display = active3D ? 'terrain' : 'map';
+    terrainPanel.hidden = !active3D;
+    view2D.setAttribute('aria-pressed', String(!active3D));
+    view3D.setAttribute('aria-pressed', String(active3D));
+    terrain?.dispose();
+    terrain = undefined;
+    terrainFrame.replaceChildren();
+    if (!active3D) return;
+
+    const areas = selected ? [selected, ...highlighted] : [];
+    const terrainBounds = areas.length ? L.latLngBounds(areas.flatMap(area =>
+      [area.getBounds().getSouthWest(), area.getBounds().getNorthEast()])) : bounds;
+    const label = highlighted.length ? 'atlas-terrain-upstream' : selected ? 'atlas-terrain-subbasin' : 'atlas-terrain-full';
+    terrainScope = {label, id: selected?.feature.id};
+    labelTerrain();
+    terrainScale.disabled = true;
+    terrainReset.disabled = true;
+    terrainNote.hidden = true;
+    statusText(terrainStatus, 'atlas-terrain-loading');
+
+    try {
+      const [grid, {renderTerrain}] = await Promise.all([elevationPending, import('./watershed-terrain.js')]);
+      if (!isCurrent()) return;
+      const scene = element('div', null, 'watershed-terrain-scene');
+      scene.tabIndex = 0;
+      scene.setAttribute('aria-label', t('atlas-watershed-3d'));
+      scene.setAttribute('aria-describedby', 'watershed-terrain-note');
+      terrainFrame.replaceChildren(scene);
+      const result = await renderTerrain(scene, {elevation: grid, bounds: terrainBounds,
+        geometries: areas.map(area => area.feature.geometry), rivers: mainstem, palette}, isCurrent);
+      if (!isCurrent()) {
+        result?.dispose();
+        return;
+      }
+      if (!result) {
+        terrainFrame.replaceChildren();
+        statusText(terrainStatus, 'atlas-terrain-empty');
+        return;
+      }
+      terrain = result;
+      terrainScale.value = String(terrain.exaggeration);
+      terrainScale.disabled = false;
+      terrainReset.disabled = false;
+      terrainStatus.hidden = true;
+      terrainNote.hidden = false;
+      byId('watershed-terrain-river').hidden = !terrain.riverVisible;
+      labelTerrain();
+    } catch (error) {
+      if (!isCurrent()) return;
+      console.error(error);
+      terrainFrame.replaceChildren();
+      statusText(terrainStatus, 'atlas-terrain-error');
+    }
+  }
 
   function syncExportControls() {
     for (const button of exportButtons) {
@@ -374,6 +449,10 @@ export async function startWatershedMap() {
   }
 
   map.on('click', event => inspect(event.latlng));
+  view2D.addEventListener('click', () => { if (!terrainPanel.hidden) showTerrain(false); });
+  view3D.addEventListener('click', () => { if (terrainPanel.hidden) showTerrain(true); });
+  terrainScale.addEventListener('change', () => terrain?.setScale(Number(terrainScale.value)));
+  terrainReset.addEventListener('click', () => terrain?.reset());
   for (const button of exportButtons) {
     button.addEventListener('click', () => exportShapefile(button.dataset.watershedExport));
   }
@@ -419,7 +498,12 @@ export async function startWatershedMap() {
   byId('watershed-view').addEventListener('click', event => {
     if (event.target.closest('a[href="#watershed-sources"]')) byId('watershed-sources').open = true;
   });
-  document.addEventListener('mekong-language', renderInspection);
+  document.addEventListener('mekong-language', () => {
+    renderInspection();
+    labelTerrain();
+    terrain?.setLanguage();
+    terrainFrame.firstElementChild?.setAttribute('aria-label', t('atlas-watershed-3d'));
+  });
   new ResizeObserver(resize).observe(node);
   resize();
   if (new URLSearchParams(location.search).get('level') === '8') {
@@ -433,8 +517,9 @@ export async function startWatershedMap() {
     tick.style.left = value / 65 + '%';
     return tick;
   }));
+  if (new URLSearchParams(location.search).get('terrain') === '3d') showTerrain(true);
   try {
-    elevation = await readElevation();
+    elevation = await elevationPending;
     status.hidden = true;
     syncElevation();
     renderInspection();
