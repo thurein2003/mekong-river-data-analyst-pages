@@ -228,6 +228,8 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .watershed-sources { padding: .55rem .9rem; border-top: 1px solid var(--line); font-size: .84rem; }
 .watershed-sources summary { width: fit-content; color: var(--dark-red); font-weight: 650; cursor: pointer; }
 .watershed-sources p { max-width: 95ch; margin-block: .48rem; color: var(--muted); }
+.watershed-export-options { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: .55rem; }
+.watershed-export-options .button { font-size: .8rem; text-align: start; }
 @media (max-width: 600px) {
   #watershed-map .leaflet-control-scale { margin-bottom: 3.45rem; }
 }

@@ -148,7 +148,11 @@ export function downloadCSV(rows, name) {
   const quote = value => `"${String(value ?? '').replaceAll('"', '""')}"`;
   const keys = Object.keys(rows[0]);
   const text = [keys.map(quote).join(','), ...rows.map(row => keys.map(key => quote(row[key])).join(','))].join('\r\n');
-  const address = URL.createObjectURL(new Blob(['\uFEFF', text, '\r\n'], {type: 'text/csv;charset=utf-8'}));
+  downloadBlob(new Blob(['\uFEFF', text, '\r\n'], {type: 'text/csv;charset=utf-8'}), name);
+}
+
+export function downloadBlob(blob, name) {
+  const address = URL.createObjectURL(blob);
   const anchor = element('a');
   anchor.href = address;
   anchor.download = name;

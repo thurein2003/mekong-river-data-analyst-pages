@@ -1,4 +1,4 @@
-import {byId, element, fetchFile, link} from './common.js';
+import {byId, downloadBlob, element, fetchFile, link} from './common.js';
 import {locale, t} from './language.js';
 
 const palette = [
@@ -144,6 +144,8 @@ export async function startWatershedMap() {
   const level = byId('watershed-level'), levelStatus = byId('watershed-level-status');
   const upstream = byId('watershed-upstream'), traceNote = byId('watershed-trace-note');
   const lookupStatus = byId('watershed-lookup-status');
+  const exportMenu = byId('watershed-export'), exportStatus = byId('watershed-export-status');
+  const exportButtons = [...exportMenu.querySelectorAll('[data-watershed-export]')];
   const outline = L.geoJSON(basins.outline, {interactive: false, pane: 'watershed-outline',
     style: {color: '#163e56', weight: 2, fill: false}});
   const bounds = outline.getBounds();
@@ -178,6 +180,39 @@ export async function startWatershedMap() {
     pane: 'watershed-river', interactive: false});
   let selected, point, elevation, elevationFailed = false, ready = false, representative = false;
   let upstreamUnits = [], highlighted = [];
+  let exporting = false;
+
+  function syncExportControls() {
+    for (const button of exportButtons) {
+      const scope = button.dataset.watershedExport;
+      button.hidden = (scope === 'selected' && !selected) || (scope === 'upstream' && !highlighted.length);
+      button.disabled = exporting || active.level !== Number(level.value);
+    }
+  }
+
+  async function exportShapefile(scope) {
+    if (exporting || active.level !== Number(level.value)) return;
+    if ((scope !== 'level' && !selected) || (scope === 'upstream' && !highlighted.length)) return;
+    const units = scope === 'level' ? [...active.areas.values()] : [selected];
+    if (scope === 'upstream') units.push(...highlighted);
+    const selection = {features: units.map(unit => unit.feature), level: active.level, scope, selectedId: selected?.feature.id};
+    exporting = true;
+    syncExportControls();
+    statusText(exportStatus, 'atlas-watershed-export-busy');
+    try {
+      const {watershedArchive} = await import('./watershed-shapefile.js');
+      const {name, blob} = await watershedArchive(selection);
+      downloadBlob(blob, name);
+      statusText(exportStatus, 'atlas-watershed-export-ready');
+    } catch (error) {
+      console.error(error);
+      statusText(exportStatus, 'atlas-watershed-export-error');
+    } finally {
+      exporting = false;
+      syncExportControls();
+    }
+  }
+
   function findArea(latLng) {
     for (const area of active.areas.values()) {
       if (area.getBounds().contains(latLng) && contains(latLng, area.feature.geometry)) return area;
@@ -241,6 +276,7 @@ export async function startWatershedMap() {
     highlighted = [];
     upstream.setAttribute('aria-pressed', 'false');
     traceNote.hidden = true;
+    syncExportControls();
   }
 
   function inspect(latLng, area = findArea(latLng), useRepresentativePoint = false) {
@@ -253,6 +289,7 @@ export async function startWatershedMap() {
     marker.setLatLng(latLng).addTo(map);
     if (area) area.setStyle({color: '#991B1B', weight: 2.8, opacity: 1, fillColor: '#fff', fillOpacity: .07}).bringToFront();
     renderInspection();
+    syncExportControls();
   }
 
   function openArea(area) {
@@ -264,6 +301,7 @@ export async function startWatershedMap() {
   async function activateLevel(requested) {
     const revision = ++levelRequest;
     levelStatus.hidden = true;
+    syncExportControls();
     if (active.level === requested) return true;
     let dataset = overview;
     if (requested === 8) {
@@ -277,6 +315,7 @@ export async function startWatershedMap() {
         if (revision === levelRequest) {
           level.value = String(active.level);
           statusText(levelStatus, 'atlas-watershed-detail-error');
+          syncExportControls();
         }
         return false;
       }
@@ -290,6 +329,7 @@ export async function startWatershedMap() {
     if (basinToggle.checked) active.layer.addTo(map);
     levelStatus.hidden = true;
     if (point) inspect(point, undefined, representative);
+    syncExportControls();
     const url = new URL(location.href);
     if (url.searchParams.get('view') === 'watershed') {
       if (requested === 8) url.searchParams.set('level', '8');
@@ -315,6 +355,7 @@ export async function startWatershedMap() {
     highlighted = upstreamUnits;
     upstream.setAttribute('aria-pressed', 'true');
     traceNote.hidden = false;
+    syncExportControls();
     selected.bringToFront();
     map.fitBounds(extent, {padding: [26, 26], animate: false});
   }
@@ -333,6 +374,11 @@ export async function startWatershedMap() {
   }
 
   map.on('click', event => inspect(event.latlng));
+  for (const button of exportButtons) {
+    button.addEventListener('click', () => exportShapefile(button.dataset.watershedExport));
+  }
+  syncExportControls();
+  exportMenu.hidden = false;
   byId('watershed-center').addEventListener('click', () => inspect(map.getCenter()));
   byId('watershed-fit').addEventListener('click', fitBasin);
   zoom.addEventListener('click', () => map.fitBounds(selected.getBounds(), {padding: [22, 22], animate: false}));

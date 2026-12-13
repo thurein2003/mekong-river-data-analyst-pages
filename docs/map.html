@@ -245,6 +245,15 @@
       </div>
       <p id="watershed-status" class="gnw-note" role="status" data-i18n="atlas-watershed-loading">Loading watershed and elevation data…</p>
       <p id="watershed-level-status" class="gnw-note" role="status" hidden></p>
+      <details id="watershed-export" class="watershed-sources" hidden>
+        <summary data-i18n="atlas-watershed-export">Export shapefile</summary>
+        <div class="watershed-export-options">
+          <button class="button" type="button" data-watershed-export="level" data-i18n="atlas-watershed-export-level">All sub-basins at the current level</button>
+          <button class="button" type="button" data-watershed-export="selected" data-i18n="atlas-watershed-export-selected" hidden>Selected sub-basin</button>
+          <button class="button" type="button" data-watershed-export="upstream" data-i18n="atlas-watershed-export-upstream" hidden>Selected sub-basin and highlighted upstream units</button>
+        </div>
+        <p id="watershed-export-status" role="status" hidden></p>
+      </details>
       <section id="watershed-inspection" class="watershed-inspection" aria-labelledby="watershed-inspection-title" hidden>
         <div class="watershed-readout" aria-live="polite">
           <h3 id="watershed-inspection-title"></h3>
