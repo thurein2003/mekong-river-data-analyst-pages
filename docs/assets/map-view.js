@@ -1,4 +1,4 @@
-import {byId} from './common.js';
+import {byId, releaseInfo} from './common.js';
 import {t} from './language.js';
 
 const controls = [...document.querySelectorAll('[data-map-view]')];
@@ -6,6 +6,7 @@ const atlas = byId('environmental-map'), nature = byId('global-nature-watch');
 const watershed = byId('watershed-view');
 
 let forestModule, atlasModule, watershedModule;
+releaseInfo().catch(error => console.error(error));
 
 function show(view) {
   if (!['nature', 'watershed'].includes(view)) view = 'atlas';

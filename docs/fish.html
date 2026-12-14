@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research invasive armored suckermouth catfishes, explore documented occurrences, and filter the Mekong–Lancang fish catalog.">
-  <title>Fish | Mekong River Research</title>
+  <meta name="description" content="Explore documented Mekong fish-health cases, source records, and the Mekong–Lancang fish species catalog.">
+  <title>Fish Health | Mekong River Research</title>
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/species.css">
   <link rel="stylesheet" href="assets/vendor/leaflet.css">
@@ -18,19 +18,66 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html" aria-current="page">Fish</a><a href="map.html">Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation" data-i18n-aria="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html" aria-current="page">Fish Health</a><a href="map.html">Interactive Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main">
-    <section class="container pleco-hero" aria-labelledby="fish-feature-title">
-      <div class="pleco-heading"><h1 id="fish-feature-title">Challenging of the Year</h1><span class="pleco-year">2026</span></div>
+    <header class="container release-page-intro">
+      <h1 data-i18n="Fish Health">Fish Health</h1>
+      <p class="site-lead" data-i18n="fish-release-lead">Explore reports of fish with visible abnormalities across the Mekong–Lancang basin. Each case retains its evidence status and original source.</p>
+      <p class="release-label" data-release>Public data release</p>
+      <nav class="section-links" aria-label="Fish Health sections" data-i18n-aria="Fish Health sections">
+        <a href="#pla-khae-cases" data-i18n="pleco-archive-title">Pla Khae case archive</a>
+        <a href="#fish-observations" data-i18n="pleco-fish-events-archive">Fish observation archive</a>
+        <a href="#species-catalog" data-i18n="Browse fish species">Browse fish species</a>
+        <a href="#suckermouth-catfish" data-i18n="pleco-name">Suckermouth Catfish</a>
+      </nav>
+    </header>
+    <section class="container research-section release-case" id="pla-khae-cases" aria-labelledby="pleco-archive">
+      <div class="section-header compact">
+        <div>
+          <h2 id="pleco-archive" data-i18n="pleco-archive-title">Pla Khae case archive</h2>
+          <p data-i18n="fish-release-case">Explore the documented visible signs and the published laboratory evidence. The exact identity of the fish reported as Pla Khae and the causes of the abnormalities remain unresolved.</p>
+        </div>
+      </div>
+      <div class="section-links">
+        <a href="fish-pathology.html#pathology" data-i18n="path-plate-title">Anatomy of the reported signs</a>
+        <a href="fish-documentary.html#cases" data-i18n="fish-release-lab">Laboratory findings and sources</a>
+        <a href="fish-documentary.html" data-i18n="Understanding the Mekong Zombie Fish">Understanding the Mekong Zombie Fish</a>
+      </div>
+    </section>
+    <section class="container research-section" id="fish-observations" aria-labelledby="fish-observations-title">
+      <div class="section-header">
+        <div><h2 id="fish-observations-title" data-i18n="pleco-fish-events-archive">Fish observation archive</h2>
+          <p data-i18n="fish-release-events">Each point represents an event record. Open diamonds mark a single date bound. Use evidence status to distinguish documented observations, reported lab findings, sightings and unresolved reports.</p>
+        </div>
+        <a href="./#news" data-i18n="home-news-title">News coverage</a>
+      </div>
+        <div class="chart-panel">
+          <form id="fish-filters" class="filters" aria-label="Fish filters">
+            <label><span class="filter-label">Country</span><select id="fish-country"></select></label>
+            <label><span class="filter-label">From</span><input id="fish-from" type="date"></label>
+            <label><span class="filter-label">To</span><input id="fish-to" type="date"></label>
+            <label><span class="filter-label" data-i18n="Evidence status">Evidence status</span><select id="fish-status"></select></label><button class="button" type="button" id="fish-reset" data-i18n="Reset filters">Reset filters</button>
+          </form>
+          <p class="chart-context" id="fish-count" aria-live="polite">Loading fish events…</p>
+          <div class="plot" id="fish-plot" role="img" aria-label="Timeline of distinct fish observation records" hidden></div>
+          <div class="empty" id="fish-empty" role="status" hidden></div>
+          <details class="records" id="fish-records">
+            <summary data-i18n="View source records">View source records</summary>
+            <div class="records-inner"><div class="records-actions"><p id="fish-rows"></p><button class="button" type="button" id="fish-download" disabled>Download filtered CSV</button><button class="button" type="button" id="fish-image" disabled>Export chart PNG</button></div><div class="table-scroll" id="fish-table"></div><div id="fish-pagination" class="pager"></div></div>
+          </details>
+        </div>
+    </section>
+
+    <section class="container pleco-hero research-section" id="suckermouth-catfish" aria-labelledby="fish-feature-title">
       <div class="pleco-hero-grid">
         <div class="pleco-hero-copy">
-          <h2 data-i18n="pleco-name">Suckermouth Catfish</h2>
+          <h2 id="fish-feature-title" data-i18n="pleco-name">Suckermouth Catfish</h2>
           <ul class="pleco-names"><li lang="my">စုပ်ခွက်ငါး</li><li lang="th">ปลาซัคเกอร์</li><li lang="zh-Hans">清道夫鱼</li></ul>
           <p data-i18n="pleco-intro">Armored South American freshwater catfishes entered Asian waterways through the aquarium trade. This feature follows introduced populations, their identification, and documented effects on fish and fisheries.</p>
           <div class="pleco-links"><a href="#pleco-occurrence" data-i18n="pleco-view-occ">View occurrences</a><a href="#species-catalog" data-i18n="Browse fish species">Browse fish species</a></div>
         </div>
         <figure class="pleco-hero-photo">
-          <img src="assets/loricariid/lateral.webp" width="1500" height="470" alt="Side view of an armored suckermouth catfish, showing a flattened head and patterned body armor" data-alt="pleco-hero-alt" fetchpriority="high">
+          <img src="assets/loricariid/lateral.webp" width="1500" height="470" alt="Side view of an armored suckermouth catfish, showing a flattened head and patterned body armor" data-alt="pleco-hero-alt" loading="lazy">
           <figcaption><i>Pterygoplichthys disjunctivus</i> · <span data-i18n="pleco-reference">Reference photograph</span><br><a href="https://doi.org/10.1371/journal.pone.0333933.g001">Sharma et al. (2025), Fig. 1a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
         </figure>
       </div>
@@ -157,12 +204,8 @@
       <div id="species-list" class="species-list"></div><div id="species-pagination" class="pager"></div>
     </section>
 
-    <section class="container research-section pleco-section reveal" aria-labelledby="pleco-archive">
-      <h2 id="pleco-archive" data-i18n="pleco-archive-title">Pla Khae case archive</h2>
-      <p data-i18n="pleco-archive-description">The earlier lesion and laboratory reviews concern Pla Khae and candidate Bagarius specimens.</p>
-      <p class="pleco-links"><a href="fish-pathology.html#pathology" data-i18n="path-plate-title">Anatomy of the reported signs</a><a href="fish-documentary.html" data-i18n="Understanding the Mekong Zombie Fish">Understanding the Mekong Zombie Fish</a></p>
-    </section>
+
   </main>
-  <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="./">Mekong River Research Dashboard</a><a href="sources.html?collection=species">Catalog sources</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="./">Mekong River Research Dashboard</a><a href="sources.html?collection=species">Catalog sources</a><a class="site-release-link" href="sources.html#public-release" data-i18n="public-release-title">Public Research Release 2</a></div></footer>
 </body>
 </html>

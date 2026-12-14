@@ -71,6 +71,7 @@ try {
       return cell;
     }],
     ['Reuse', row => row.license ? link(row.license_url, row.license) : t('Source reference')],
+    ['Dataset', row => row.dataset_version ? 'v' + row.dataset_version : '—'],
     ['Last checked', row => row.last_checked],
   ], 18);
 
@@ -95,7 +96,7 @@ try {
     download.disabled = !filtered.length;
 
     const url = new URL(location.href);
-    for (const [key, value] of [['topic', topic], ['collection', selected]]) {
+    for (const [key, value] of [['topic', topic], ['collection', selected], ['q', controls.search.value.trim()], ['country', controls.country.value]]) {
       if (value) url.searchParams.set(key, value);
       else url.searchParams.delete(key);
     }
@@ -133,6 +134,8 @@ try {
   }
   labels();
   controls.collection.value = collections.some(([id]) => id === params.get('collection')) ? params.get('collection') : '';
+  controls.search.value = params.get('q') || '';
+  if (Object.hasOwn(allCountries, params.get('country'))) controls.country.value = params.get('country');
   document.addEventListener('mekong-language', refresh);
   draw();
 } catch (error) {

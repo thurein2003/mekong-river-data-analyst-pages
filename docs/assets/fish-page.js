@@ -1,4 +1,5 @@
-import {byId, count, countries, element, fetchFile, link, options, parseCSV} from './common.js';
+import {byId, count, countries, element, fetchFile, link, options, parseCSV, recordsFor, releaseInfo} from './common.js';
+import {showFailure, startFish} from './charts.js';
 import {t} from './language.js';
 import {loadSpecies, normalizeSpecies, photoPath, speciesHref} from './species-data.js';
 
@@ -200,4 +201,9 @@ catalog().catch(error => {
   console.error(error);
   byId('species-count').textContent = t('The species catalog could not load.');
   byId('species-list').append(link(new URL('data/species-inventory.csv', location.href).href, t('Open the inventory CSV')));
+});
+
+releaseInfo().then(async release => startFish(await recordsFor(release, 'fish'), release)).catch(error => {
+  console.error(error);
+  showFailure('fish');
 });

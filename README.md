@@ -2,6 +2,8 @@
 
 [Open the public GitHub Pages dashboard](https://thurein2003.github.io/mekong-river-data-analyst-pages/)
 
+**Public Research Release 2** is documented in the [website release notes](RELEASE_2.md), including coverage, validation and staff publishing instructions.
+
 The dashboard displays public measurements and fish-observation records for the Mekong–Lancang basin. The downloadable public edition is **v1.2.0**. It includes 12,435 environmental records, 14 fish-event index entries, and 100 mentions from 65 distinct articles. Myanmar has no public station chemistry in this edition. Its indexed fish-event report remains unresolved.
 
 ## Website v2.0.0

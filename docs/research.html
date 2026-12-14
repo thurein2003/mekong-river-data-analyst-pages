@@ -13,13 +13,19 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html">Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html" aria-current="page">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation" data-i18n-aria="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish Health</a><a href="map.html">Interactive Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html" aria-current="page">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main" class="container sources-main">
-    <header class="source-header"><h1>Research &amp; Analysis</h1><p class="site-lead">Explore measured relationships, distributions, monitoring coverage and categories in the released records.</p><p class="release-label" data-release>Public data release</p></header>
-    <aside class="feature-link">
-      <a href="fish.html" data-i18n="pleco-view-feature">Explore the fish feature</a>
-      <p><a href="fish-pathology.html" data-i18n="pleco-archive-title">Pla Khae case archive</a> · <a href="fish-documentary.html" data-i18n="Understanding the Mekong Zombie Fish">Understanding the Mekong Zombie Fish</a></p>
-    </aside>
+    <header class="source-header">
+      <h1 data-i18n="Research &amp; Analysis">Research &amp; Analysis</h1>
+      <p class="site-lead" data-i18n="research-release-lead">Explore relationships, distributions, and monitoring coverage. Each chart links to its source rows and counting method.</p>
+      <p class="release-label" data-release>Public data release</p>
+      <nav class="section-links" aria-label="Research sections" data-i18n-aria="Research sections">
+        <a href="#relationships" data-i18n="research-relationships">Water chemistry relationships</a>
+        <a href="#monitoring-coverage" data-i18n="research-monitoring">Monitoring coverage over time</a>
+        <a href="#fish-observation-archive" data-i18n="pleco-fish-events-archive">Fish observation archive</a>
+        <a href="#staff-analysis" data-i18n="staff-release-title">Staff analysis</a>
+      </nav>
+    </header>
     <form class="filters analysis-filter" id="research-filters" aria-label="Research water filters">
       <label><span class="filter-label">Country</span><select id="research-country"></select></label>
       <label><span class="filter-label">River or catchment</span><select id="research-river"></select></label>
@@ -36,8 +42,8 @@
     </form>
     <div class="analysis-grid">
       <section id="relationships" class="reveal">
-        <h2>Water chemistry relationships</h2>
-        <p class="chart-method">Pairs share a source, station, sample ID, material and record type. The scatter plot uses quantified pairs and counts pairs excluded because of limits or missing values.</p>
+        <h2 data-i18n="research-relationships">Water chemistry relationships</h2>
+        <p class="chart-method" data-i18n="research-pair-method">Pairs share a source, station, sample ID, material and record type. Only quantified pairs are plotted.</p>
         <div class="chart-panel">
           <p class="chart-context" id="relationship-count" aria-live="polite">Loading records…</p>
           <p class="chart-reference" id="relationship-reference"></p>
@@ -53,8 +59,8 @@
         </div>
       </section>
       <section id="distributions" class="reveal">
-        <h2>Measurement distributions</h2>
-        <p class="chart-method">Boxes summarize quantified results by river. Reporting limits remain available in source rows and are excluded from quartiles.</p>
+        <h2 data-i18n="research-distributions">Measurement distributions</h2>
+        <p class="chart-method" data-i18n="research-box-method">Boxes summarize quantified results by river. View source records for reporting limits.</p>
         <div class="chart-panel">
           <p class="chart-context" id="distribution-count" aria-live="polite">Loading records…</p>
           <p class="chart-reference" id="distribution-reference"></p>
@@ -70,8 +76,8 @@
         </div>
       </section>
       <section id="monitoring-coverage" class="reveal">
-        <h2>Monitoring coverage over time</h2>
-        <p class="chart-method">Each record contributes to its sampling year or the year its sampling window starts. Empty cells have zero records in this selection.</p>
+        <h2 data-i18n="research-monitoring">Monitoring coverage over time</h2>
+        <p class="chart-method" data-i18n="research-heat-method">Counts use the sampling year or the year the sampling window starts. An empty cell means zero records in this selection.</p>
         <div class="chart-panel">
           <p class="chart-context" id="heatmap-count" aria-live="polite">Loading records…</p>
           <p class="chart-reference" id="heatmap-reference"></p>
@@ -87,8 +93,8 @@
         </div>
       </section>
       <section id="fish-categories" class="reveal">
-        <h2>Reported signs and fish names</h2>
-        <p class="chart-method">Counts are for distinct reports. An event can have several signs. Pla Khae is a reported local name with species identity unresolved in these sources.</p>
+        <h2 data-i18n="research-signs">Reported signs and fish names</h2>
+        <p class="chart-method" data-i18n="research-sign-method">An event may have several signs. Pla Khae is the reported local name. Species identity remains unresolved.</p>
         <div class="chart-panel"><form class="filters news-filters" aria-label="Fish category"><label><span class="filter-label">Chart category</span><select id="categories-mode"></select></label></form>
           <p class="chart-context" id="categories-count" aria-live="polite">Loading records…</p>
           <p class="chart-reference" id="categories-reference"></p>
@@ -125,7 +131,13 @@
           </details>
         </div>
       </section>
+      <section id="staff-analysis" class="research-section release-notes" aria-labelledby="staff-analysis-title">
+        <h2 id="staff-analysis-title" data-i18n="staff-release-title">Staff analysis</h2>
+        <p data-i18n="staff-release-lead">Analyst-authored notes list the author, method, source dataset and related chart.</p>
+        <div id="staff-notes" aria-live="polite"></div>
+        <p><a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/RELEASE_2.md#publish-staff-analysis" data-i18n="staff-release-guide">Staff publishing guide</a></p>
+      </section>
   </main>
-  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a><a class="site-release-link" href="sources.html#public-release" data-i18n="public-release-title">Public Research Release 2</a></div></footer>
 </body>
 </html>

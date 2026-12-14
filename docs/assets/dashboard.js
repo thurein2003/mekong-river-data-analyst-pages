@@ -1,5 +1,5 @@
 import {byId, count, countries, countryLabel, element, link, options, recordsFor, releaseInfo, tablePanel} from './common.js';
-import {dateMatches, iso, plot, records, showFailure, startWater, windowLabel} from './charts.js';
+import {dateMatches, iso, plot, records, showFailure, startFish, startWater, windowLabel} from './charts.js';
 import {t} from './language.js';
 
 function showCoverage(release) {
@@ -44,7 +44,8 @@ function startNews(rows, release) {
     const numbers = months.map(month => dates.get(month).size);
     const measure = t(mode.value === 'articles' ? 'Distinct articles' : 'Mentions');
     const total = numbers.reduce((sum, value) => sum + value, 0);
-    byId('news-count').textContent = `${count(articles.size)} ${t('distinct articles')} · ${count(selected.length)} ${t('mentions')} · ${count(total)} ${t('plotted by publication month')} · v${release.version}`;
+    const span = selected.map(row => row.publication_date).filter(date => iso.test(date)).sort();
+    byId('news-count').textContent = `${count(articles.size)} ${t('distinct articles')} · ${count(selected.length)} ${t('mentions')} · ${count(total)} ${t('plotted by publication month')} · ${windowLabel([span[0], span.at(-1)])} · v${release.version}`;
     plot('news', months.length ? [{type: 'bar', x: months, y: numbers, marker: {color: '#236780'},
       hovertemplate: `%{x|%B %Y}<br>%{y} ${measure}<extra></extra>`}] : [], {
       xaxis: {title: {text: t('Publication month')}},
@@ -58,22 +59,13 @@ function startNews(rows, release) {
   draw();
 }
 
-function navCurrent() {
-  const section = ['#water-quality', '#fish-health'].includes(location.hash) ? location.hash : '';
-  const href = section === '#fish-health' ? 'fish.html' : `./${section}`;
-  for (const item of document.querySelectorAll('.main-nav a')) {
-    if (item.getAttribute('href') === href) item.setAttribute('aria-current', section ? 'location' : 'page');
-    else item.removeAttribute('aria-current');
-  }
-}
-window.addEventListener('hashchange', navCurrent);
-navCurrent();
-
 try {
   const release = await releaseInfo();
   showCoverage(release);
   document.addEventListener('mekong-language', () => showCoverage(release));
-  const starters = {water: startWater, news: startNews};
+  const starters = {
+    water: startWater, fish: (rows, release) => startFish(rows, release, {preferredStatus: 'Documented fish observation'}), news: startNews,
+  };
   await Promise.all(Object.entries(starters).map(async ([section, start]) => {
     try { start(await recordsFor(release, section), release); }
     catch (error) { console.error(error); showFailure(section); }

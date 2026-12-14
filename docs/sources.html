@@ -11,7 +11,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html">Map</a><a href="sources.html" aria-current="page" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation" data-i18n-aria="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish Health</a><a href="map.html">Interactive Map</a><a href="sources.html" aria-current="page" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main" class="container sources-main">
     <header class="source-header resources-header">
       <h1 data-i18n="resources-title">Resources</h1>
@@ -22,6 +22,7 @@
         <a href="#source-library" data-i18n="resources-library">References and data sources</a>
         <a href="#release-library" data-i18n="resources-releases">Releases and methods</a>
         <a href="#reuse-title" data-i18n="resources-reuse">Licenses and credits</a>
+        <a href="#public-release" data-i18n="public-release-title">Public Research Release 2</a>
       </nav>
     </header>
 
@@ -39,6 +40,22 @@
         <div class="records-actions catalog-actions"><p class="chart-context" id="source-count" aria-live="polite" data-i18n="resources-loading">Loading the source catalog…</p><button class="button" id="source-download" type="button" disabled>Download filtered CSV</button></div>
         <div id="source-table" class="table-scroll"></div><div id="source-pagination" class="pager"></div>
         <noscript><p class="empty"><a href="data/resource-catalog.csv" download>Download the full source catalog</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section id="public-release" class="resources-section release-notes" aria-labelledby="public-release-title">
+      <h2 id="public-release-title" data-i18n="public-release-title">Public Research Release 2</h2>
+      <p data-i18n="public-release-scope">Website v2.1.0 uses the public monitoring dataset v1.2.0 and the separately documented Water Quality and Atlas editions.</p>
+      <h3 data-i18n="public-release-gaps">Coverage gaps</h3>
+      <ul>
+        <li data-i18n="public-release-myanmar">Myanmar has no accessible station chemistry in the public collection. Its indexed fish-event report is unresolved.</li>
+        <li data-i18n="public-release-fish">The Hat Kham and Jinghong fish reports identify areas. The archive has no exact observation coordinates for those cases.</li>
+        <li data-i18n="public-release-missing">Fish-tissue, nutrient and organic-pollution time series are unavailable in the public monitoring dashboard.</li>
+      </ul>
+      <div class="section-links">
+        <a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a>
+        <a href="data/release.json" data-i18n="resources-monitoring-manifest">Monitoring release</a>
+        <a href="https://github.com/thurein2003/mekong-river-data-analyst-pages/blob/main/RELEASE_2.md" data-i18n="public-release-notes">Release notes and validation</a>
       </div>
     </section>
 
@@ -89,6 +106,6 @@
       <p><a href="data/resource-catalog.csv" download data-i18n="resources-full-download">Download all references as CSV</a></p>
     </section>
   </main>
-  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="./">Return to dashboard</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="./">Return to dashboard</a><a class="site-release-link" href="sources.html#public-release" data-i18n="public-release-title">Public Research Release 2</a></div></footer>
 </body>
 </html>

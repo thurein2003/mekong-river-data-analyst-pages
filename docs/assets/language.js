@@ -23,6 +23,7 @@ function apply() {
   for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n);
   for (const node of document.querySelectorAll('[data-placeholder]')) node.placeholder = t(node.dataset.placeholder);
   for (const node of document.querySelectorAll('[data-alt]')) node.alt = t(node.dataset.alt);
+  for (const node of document.querySelectorAll('[data-i18n-aria]')) node.setAttribute('aria-label', t(node.dataset.i18nAria));
   for (const button of document.querySelectorAll('[data-language]')) button.setAttribute('aria-pressed', String(button.dataset.language === language));
   const heading = document.querySelector('h1[data-i18n]');
   if (heading) document.title = heading.textContent;

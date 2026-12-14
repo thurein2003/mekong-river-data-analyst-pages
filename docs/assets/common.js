@@ -75,16 +75,21 @@ export async function recordsFor(release, key) {
   return rows;
 }
 
-export async function releaseInfo() {
-  const release = await (await fetchFile('data/release.json')).json();
-  function stamp() {
-    for (const node of document.querySelectorAll('[data-release]')) {
-      node.textContent = `${t('Dataset')} v${release.version} · ${release.release_date}`;
+let releasePromise;
+export function releaseInfo() {
+  return releasePromise ??= fetchFile('data/release.json').then(response => response.json()).then(release => {
+    function stamp() {
+      for (const node of document.querySelectorAll('[data-release]')) {
+        node.textContent = `${t('Dataset')} v${release.version} · ${release.release_date}`;
+      }
     }
-  }
-  document.addEventListener('mekong-language', stamp);
-  stamp();
-  return release;
+    document.addEventListener('mekong-language', stamp);
+    stamp();
+    return release;
+  }).catch(error => {
+    releasePromise = undefined;
+    throw error;
+  });
 }
 
 export function options(select, values, {all = 'All', preferred = ''} = {}) {

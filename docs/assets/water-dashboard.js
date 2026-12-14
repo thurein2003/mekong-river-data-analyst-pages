@@ -101,18 +101,9 @@ function plotPairs(matches) {
   }] : [];
 }
 
-function applicableReference(rows, parameter, matrix, unit) {
-  let ref = referenceFor(rows, parameter, matrix, unit);
-  if (!ref && rows.length && rows.every(row => row.location_country_code === 'TH' && ['office9-nov-2026', 'zenodo-pcd'].includes(row.source_id)) &&
-      parameter === 'arsenic' && matrix === 'surface_water' && unit === 'mg/L') {
-    ref = {value: 0.010, text: 'Thai PCD surface water classes 2–4 reference', url: 'https://epo09.pcd.go.th/th/news/detail/194560'};
-  }
-  return ref;
-}
-
 function reference(rows, parameter, matrix, unit) {
   const note = byId('wq-reference');
-  const ref = applicableReference(rows, parameter, matrix, unit);
+  const ref = referenceFor(rows, parameter, matrix, unit);
   note.replaceChildren();
   note.hidden = !ref;
   if (!ref) return [];
@@ -319,7 +310,7 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
     } else if (view === 'exceedances') {
       method = 'wq-exceedances-method';
       const evaluated = sourceRows.filter(isQuantified).flatMap(row => {
-        const ref = applicableReference([row], param, control.matrix.value, unit);
+        const ref = referenceFor([row], param, control.matrix.value, unit);
         return ref ? [{...row, reference_value: ref.value, reference_url: ref.url}] : [];
       });
       sourceRows = evaluated.filter(row => Number(row.value_numeric) > row.reference_value);
@@ -470,7 +461,6 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
     const names = [state.country && display(state.country), state.river && state.river, state.selected && locationName(state.selected)].filter(Boolean);
     byId('wq-location').textContent = names.join(' · ') || t('wq-basin');
     byId('wq-location').removeAttribute('data-i18n');
-    byId('wq-reset').disabled = !names.length;
     if (state.selected?.kind === 'incident') control.view.value = 'events';
     else if (['dam', 'reservoir'].includes(state.selected?.kind)) control.view.value = 'hydrology';
     else if (['events', 'hydrology'].includes(control.view.value)) control.view.value = 'trends';
@@ -496,7 +486,10 @@ function installDashboard({release, water, hydro, atlasRows, atlasVersion, scope
     drawWater();
   });
   activityView.addEventListener('change', drawActivity);
-  byId('wq-reset').addEventListener('click', clear);
+  byId('wq-reset').addEventListener('click', () => {
+    for (const [key, field] of Object.entries(control)) field.value = key === 'view' ? 'trends' : '';
+    clear();
+  });
   document.addEventListener('mekong-language', localize);
   onScope(() => {preferred = null; changedScope();});
   localize();

@@ -163,7 +163,13 @@ const pcdManual = 'https://www.pcd.go.th/wp-content/uploads/2020/04/pcdnew-2020-
 const pcdCampaign = 'https://www.pcd.go.th/wp-content/uploads/2025/08/pcdnew-2025-08-16_12-13-56_956339.pdf#page=14';
 const surfaceReferences = {arsenic: 0.010, lead: 0.050, manganese: 1.0};
 export function referenceFor(rows, parameter, material, unit) {
-  if (!rows.length || rows.some(row => row.location_country_code !== 'TH' || row.source_id !== 'zenodo-pcd')) return null;
+  if (!rows.length || rows.some(row => row.location_country_code !== 'TH')) return null;
+  if (parameter === 'arsenic' && material === 'surface_water' && unit === 'mg/L' &&
+    rows.every(row => ['zenodo-pcd', 'office9-nov-2026'].includes(row.source_id)) &&
+    rows.some(row => row.source_id === 'office9-nov-2026')) {
+    return {value: 0.010, text: 'office9-arsenic-reference', url: 'https://epo09.pcd.go.th/th/news/detail/194560'};
+  }
+  if (rows.some(row => row.source_id !== 'zenodo-pcd')) return null;
   if (material === 'surface_water' && unit === 'mg/L' && Object.hasOwn(surfaceReferences, parameter)) {
     return {value: surfaceReferences[parameter], text: 'Thai PCD surface water classes 2–4 reference', url: parameter === 'arsenic' ? pcdCampaign : pcdManual};
   }
@@ -206,7 +212,8 @@ export function startWater(rows, release) {
     const note = byId('water-reference');
     note?.replaceChildren();
     if (ref && note) note.append(element('span', `${t(ref.text)} · ${ref.value} ${units} · `), link(ref.url, t('Published standard')));
-    byId('water-count').textContent = `${measure} · ${count(points)} ${t('plotted of')} ${count(selected.length)} ${t('records')}${limits ? ` · ${count(limits)} ${t('below reporting limit')}` : ''} · v${release.version}`;
+    const span = selected.flatMap(waterWindow).filter(Boolean).sort();
+    byId('water-count').textContent = `${measure} · ${count(points)} ${t('plotted of')} ${count(selected.length)} ${t('records')}${limits ? ` · ${count(limits)} ${t('below reporting limit')}` : ''} · ${windowLabel([span[0], span.at(-1)])} · v${release.version}`;
     const riverLegend = traces.filter(trace => trace.showlegend).length;
     plot('water', traces, {
       showlegend: riverLegend > 1 && riverLegend <= 8, legend: {orientation: 'h', y: -.26},
@@ -228,7 +235,7 @@ export function startWater(rows, release) {
   draw();
 }
 
-export function startFish(rows, release) {
+export function startFish(rows, release, {preferredStatus = ''} = {}) {
   const country = byId('fish-country'), status = byId('fish-status');
   const from = byId('fish-from'), to = byId('fish-to');
   function labels() {
@@ -236,6 +243,7 @@ export function startFish(rows, release) {
     options(status, values(rows, 'evidence_status', value => value), {all: 'All evidence statuses'});
   }
   labels();
+  if ([...status.options].some(option => option.value === preferredStatus)) status.value = preferredStatus;
   const show = records('fish', [
     ['Event ID', row => row.event_id], ['Location', row => `${countryLabel(row.location_country_code)} · ${row.site_name || t('Reach unspecified')}`],
     ['Observation date or window', row => windowLabel(fishWindow(row))],
@@ -260,13 +268,18 @@ export function startFish(rows, release) {
       hovertemplate: '%{customdata[0]}<br>%{customdata[1]}<br>%{customdata[2]}<br>%{customdata[3]}<extra>%{fullData.name}</extra>',
     }));
     const points = traces.reduce((sum, trace) => sum + trace.x.length, 0);
-    byId('fish-count').textContent = `${count(selected.length)} ${t('distinct event records')} · ${count(points)} ${t('with a date or bound')} · v${release.version}`;
+    const span = selected.flatMap(fishWindow).filter(Boolean).sort();
+    byId('fish-count').textContent = `${count(selected.length)} ${t('distinct event records')} · ${count(points)} ${t('with a date or bound')} · ${windowLabel([span[0], span.at(-1)])} · v${release.version}`;
     plot('fish', traces, {showlegend: true, legend: {orientation: 'h', y: -.28}, margin: {l: 80, r: 25, t: 18, b: 120}, yaxis: {type: 'category', title: {text: t('Country')}}}, invalid ? 'Choose an end date on or after the start date.' : 'No dated fish events match. Undated reports remain in the source records.');
     show(selected);
   }
   byId('fish-filters').addEventListener('change', draw);
   byId('fish-filters').addEventListener('submit', event => event.preventDefault());
-  byId('fish-reset').addEventListener('click', () => { country.value = status.value = from.value = to.value = ''; draw(); });
+  byId('fish-reset').addEventListener('click', () => {
+    country.value = from.value = to.value = '';
+    status.value = [...status.options].some(option => option.value === preferredStatus) ? preferredStatus : '';
+    draw();
+  });
   document.addEventListener('mekong-language', () => {labels(); draw();});
   draw();
 }

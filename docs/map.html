@@ -15,12 +15,12 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish</a><a href="map.html" aria-current="page">Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
+  <header class="masthead"><div class="container masthead-inner"><a class="brand" href="./"><span class="monogram" aria-hidden="true">M</span><span>Mekong River<span class="brand-subtitle">Research dashboard</span></span></a><nav class="main-nav" aria-label="Main navigation" data-i18n-aria="Main navigation"><a href="./">Overview</a><a href="water-quality.html">Water Quality</a><a href="fish.html">Fish Health</a><a href="map.html" aria-current="page">Interactive Map</a><a href="sources.html" data-i18n="resources-title">Resources</a><a href="research.html">Research &amp; Analysis</a></nav><div class="language" role="group" aria-label="Website language"><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-language="my" lang="my" aria-label="မြန်မာ" aria-pressed="false">MM</button><button type="button" data-language="th" lang="th" aria-label="ภาษาไทย" aria-pressed="false">ไทย</button><button type="button" data-language="zh" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">中文</button></div></div></header>
   <main id="main" class="container sources-main atlas-page">
     <header class="atlas-header">
       <h1 data-i18n="atlas-page-title">Mekong Environmental and Biodiversity Atlas</h1>
       <p data-i18n="atlas-page-intro">Search the basin and explore monitoring sites, fish records, and human activities.</p>
-      <div class="atlas-meta"><p class="release-label" id="atlas-release" aria-live="polite"></p><span><span data-i18n="atlas-map-release">Website</span> v2.0.0</span><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
+      <div class="atlas-meta"><p class="release-label" id="atlas-release" aria-live="polite"></p><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
       <div class="map-views" role="group" aria-label="Map views">
         <button type="button" data-map-view="atlas" aria-controls="environmental-map" aria-pressed="true" data-i18n="atlas-view-project">Project atlas</button>
         <button type="button" data-map-view="nature" aria-controls="global-nature-watch" aria-pressed="false" data-i18n="atlas-view-gnw">Global Nature Watch</button>
@@ -28,6 +28,7 @@
       </div>
     </header>
     <section id="environmental-map" class="water-map" aria-label="Mekong atlas">
+    <p class="map-use-note" data-i18n="map-release-atlas">Select a monitoring station to open its source records and 3D view where coordinates are published. Fish symbols represent reported areas when exact event locations are unavailable.</p>
     <div id="map-workspace" class="map-workspace">
       <div class="map-toolbar">
         <form id="location-search" role="search">
@@ -212,7 +213,7 @@
       <div class="gnw-heading">
         <div>
           <h2 id="watershed-title" data-i18n="atlas-watershed-title">Mekong–Lancang watershed</h2>
-          <p data-i18n="atlas-watershed-intro">Select a point to see its sub-basin and read the digital elevation model (DEM).</p>
+          <p data-i18n="map-release-watershed">Select a sub-basin to inspect its elevation and export its boundary. Choose Elevation profile to draw a transect or switch to 3D buildings.</p>
         </div>
         <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
       </div>
@@ -367,6 +368,6 @@
     </p></details>
     <noscript><p>Enable JavaScript for the interactive atlas, or download the geographic data above.</p></noscript>
   </main>
-  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><div><a class="footer-brand" href="./">Mekong River Research Dashboard</a><p data-release>Public data release</p></div><a href="sources.html">Data Sources</a><a class="site-release-link" href="sources.html#public-release" data-i18n="public-release-title">Public Research Release 2</a></div></footer>
 </body>
 </html>

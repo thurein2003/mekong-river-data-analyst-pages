@@ -160,6 +160,7 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .atlas-page .atlas-header { padding-bottom: .9rem; }
 .atlas-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; font-size: .86rem; color: var(--muted); }
 .atlas-meta a { margin-inline-start: auto; }
+.map-use-note { margin: .45rem 0 .8rem; max-width: 85ch; color: var(--muted); font-size: .86rem; }
 .map-views { display: flex; flex-wrap: wrap; gap: .2rem; width: fit-content; max-width: 100%; margin-top: .85rem; padding: .18rem; border: 1px solid var(--line); border-radius: 8px; background: var(--pale); }
 .map-views button { min-height: 35px; padding: .3rem .64rem; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 5px; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
 .map-views button[aria-pressed="true"] { background: white; border-color: var(--line); color: var(--dark-red); }

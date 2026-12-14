@@ -1,4 +1,5 @@
 import {byId, count, countries, element, fetchFile, link, options, parseCSV, recordsFor, releaseInfo} from './common.js';
+import './staff-notes.js';
 import {dateMatches, evidenceLink, isLimit, isQuantified, materials, parameterLabel, plot, records, referenceFor, safe, showFailure, startFish, values, waterWindow, windowLabel} from './charts.js';
 import {t} from './language.js';
 
