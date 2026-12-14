@@ -213,7 +213,18 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .watershed-terrain-scene { width: 100%; height: clamp(395px, 66dvh, 690px); }
 #watershed-terrain-note a { margin-inline-start: .4rem; }
 .watershed-terrain-river { display: inline-flex; align-items: center; gap: .32rem; margin-inline-start: .4rem; }
-.watershed-view[data-display="terrain"] .watershed-actions { display: none; }
+.watershed-view:not([data-display="map"]) .watershed-actions { display: none; }
+#settlement-map { width: 100%; height: clamp(395px, 66dvh, 690px); background: #edf1ef; }
+#settlement-map .maplibregl-ctrl-attrib { max-width: 100%; }
+#settlement-note a { margin-inline-start: .4rem; }
+@media (max-width: 560px) {
+  #watershed-settlements-panel .watershed-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  #watershed-settlements-panel .watershed-controls label { display: grid; }
+  #watershed-settlements-panel select { width: 100%; }
+}
 .watershed-search { border-top: 1px solid var(--line); background: var(--pale); }
 #watershed-query { width: 8.5rem; max-width: 100%; padding: .4rem .55rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 5px; font: inherit; }
 #watershed-map { width: 100%; height: clamp(390px, 66dvh, 690px); background: var(--pale); font-family: inherit; }

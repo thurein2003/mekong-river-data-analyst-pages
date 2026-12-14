@@ -153,6 +153,9 @@ export async function startWatershedMap() {
   const terrainStatus = byId('watershed-terrain-status'), terrainNote = byId('watershed-terrain-note');
   const terrainScale = byId('watershed-terrain-scale'), terrainReset = byId('watershed-terrain-reset');
   const view2D = byId('watershed-show-map'), view3D = byId('watershed-show-terrain');
+  const viewBuildings = byId('watershed-show-settlements');
+  const settlementsPanel = byId('watershed-settlements-panel');
+  const views = {map: view2D, terrain: view3D, buildings: viewBuildings};
   const outline = L.geoJSON(basins.outline, {interactive: false, pane: 'watershed-outline',
     style: {color: '#163e56', weight: 2, fill: false}});
   const bounds = outline.getBounds();
@@ -188,7 +191,8 @@ export async function startWatershedMap() {
   let selected, point, elevation, elevationFailed = false, ready = false, representative = false;
   let upstreamUnits = [], highlighted = [];
   let exporting = false;
-  let terrain, terrainScope, terrainRevision = 0;
+  let terrain, terrainScope, viewRevision = 0;
+  let buildings, buildingsRequest;
 
   function labelTerrain() {
     if (!terrainScope) return;
@@ -200,18 +204,46 @@ export async function startWatershedMap() {
     }
   }
 
-  async function showTerrain(active3D) {
-    const revision = ++terrainRevision;
-    const isCurrent = () => revision === terrainRevision;
-    byId('watershed-map-panel').hidden = active3D;
-    byId('watershed-view').dataset.display = active3D ? 'terrain' : 'map';
-    terrainPanel.hidden = !active3D;
-    view2D.setAttribute('aria-pressed', String(!active3D));
-    view3D.setAttribute('aria-pressed', String(active3D));
+  async function showView(mode) {
+    const revision = ++viewRevision;
+    const isCurrent = () => revision === viewRevision;
+    byId('watershed-map-panel').hidden = mode !== 'map';
+    byId('watershed-view').dataset.display = mode;
+    terrainPanel.hidden = mode !== 'terrain';
+    settlementsPanel.hidden = mode !== 'buildings';
+    for (const [view, button] of Object.entries(views)) {
+      button.setAttribute('aria-pressed', String(mode === view));
+    }
     terrain?.dispose();
     terrain = undefined;
     terrainFrame.replaceChildren();
-    if (!active3D) return;
+    buildingsRequest?.abort();
+    buildings?.dispose();
+    buildings = undefined;
+    if (mode === 'buildings') {
+      const status = byId('settlement-status');
+      statusText(status, 'atlas-settlement-loading');
+      buildingsRequest = new AbortController();
+      const {signal} = buildingsRequest;
+      try {
+        const {showSettlements} = await import('./watershed-settlements.js');
+        if (isCurrent()) {
+          const extent = bounds.pad(.12);
+          const result = await showSettlements({
+            point: point && [point.lng, point.lat],
+            bounds: [[extent.getWest(), extent.getSouth()], [extent.getEast(), extent.getNorth()]],
+            signal,
+          });
+          if (isCurrent()) buildings = result;
+          else result?.dispose();
+        }
+      } catch (error) {
+        if (!isCurrent()) return;
+        console.error(error);
+        statusText(status, 'atlas-settlement-error');
+      }
+    }
+    if (mode !== 'terrain') return;
 
     const areas = selected ? [selected, ...highlighted] : [];
     const terrainBounds = areas.length ? L.latLngBounds(areas.flatMap(area =>
@@ -451,10 +483,12 @@ export async function startWatershedMap() {
   }
 
   map.on('click', event => inspect(event.latlng));
-  view2D.addEventListener('click', () => { if (!terrainPanel.hidden) showTerrain(false); });
-  view3D.addEventListener('click', () => { if (terrainPanel.hidden) showTerrain(true); });
-  view2D.disabled = false;
-  view3D.disabled = false;
+  for (const [view, button] of Object.entries(views)) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'false') showView(view);
+    });
+    button.disabled = false;
+  }
   terrainScale.addEventListener('change', () => terrain?.setScale(Number(terrainScale.value)));
   terrainReset.addEventListener('click', () => terrain?.reset());
   for (const button of exportButtons) {
@@ -521,7 +555,9 @@ export async function startWatershedMap() {
     tick.style.left = value / 65 + '%';
     return tick;
   }));
-  if (new URLSearchParams(location.search).get('terrain') === '3d') showTerrain(true);
+  const initialView = new URLSearchParams(location.search).get('terrain');
+  if (initialView === '3d') showView('terrain');
+  if (initialView === 'buildings') showView('buildings');
   try {
     elevation = await elevationPending;
     status.hidden = true;

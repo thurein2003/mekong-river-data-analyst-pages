@@ -207,7 +207,7 @@
       <p class="gnw-note"><span id="gnw-extent-note" data-i18n="atlas-forest-corridor-method">The corridor extends about 500 mi (805 km) from the mapped main channel, including land outside the drainage basin.</span> <span id="gnw-method" data-i18n="atlas-forest-loss-method">Tree-cover loss includes temporary disturbance. The canopy density threshold is 30%.</span></p>
     </section>
 
-    <section class="gnw-panel watershed-view" id="watershed-view" aria-labelledby="watershed-title" hidden>
+    <section class="gnw-panel watershed-view" id="watershed-view" data-display="map" aria-labelledby="watershed-title" hidden>
       <div class="gnw-heading">
         <div>
           <h2 id="watershed-title" data-i18n="atlas-watershed-title">Mekong–Lancang watershed</h2>
@@ -218,6 +218,7 @@
       <div class="gnw-controls watershed-view-bar" role="group" aria-label="Watershed display">
         <button id="watershed-show-map" class="button" type="button" aria-controls="watershed-map-panel" aria-pressed="true" data-i18n="atlas-watershed-2d" disabled>2D map</button>
         <button id="watershed-show-terrain" class="button" type="button" aria-controls="watershed-terrain-panel" aria-pressed="false" data-i18n="atlas-watershed-3d" disabled>3D terrain</button>
+        <button id="watershed-show-settlements" class="button" type="button" aria-controls="watershed-settlements-panel" aria-pressed="false" data-i18n="atlas-settlements" disabled>3D buildings</button>
       </div>
       <div id="watershed-map-panel">
       <div class="gnw-controls watershed-controls">
@@ -267,6 +268,41 @@
           <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
         </p>
       </section>
+      <section id="watershed-settlements-panel" aria-labelledby="watershed-show-settlements" hidden>
+        <div class="gnw-controls watershed-controls">
+          <label><span data-i18n="atlas-settlement-place">Go to</span>
+            <select id="settlement-place" disabled>
+              <option value="selection" data-i18n="atlas-settlement-selection" hidden>Selected map point</option>
+              <option value="nong-khai" data-i18n="atlas-settlement-nong-khai">Nong Khai · Thailand</option>
+              <option value="sop-ruak" data-i18n="atlas-settlement-sop-ruak">Ban Sop Ruak village · Thailand</option>
+              <option value="vientiane" data-i18n="atlas-settlement-vientiane">Vientiane · Laos</option>
+              <option value="jinghong" data-i18n="atlas-settlement-jinghong">Jinghong · China</option>
+            </select>
+          </label>
+          <label><span data-i18n="atlas-settlement-basemap">Basemap</span>
+            <select id="settlement-basemap" disabled>
+              <option value="satellite" data-i18n="atlas-settlement-satellite">Satellite · 2016</option>
+              <option value="streets" data-i18n="atlas-settlement-streets">Streets</option>
+            </select>
+          </label>
+          <label><span data-i18n="atlas-settlement-camera">Camera</span>
+            <select id="settlement-camera" disabled>
+              <option value="tilted" data-i18n="atlas-settlement-tilted">Tilted 3D</option>
+              <option value="overhead" data-i18n="atlas-settlement-overhead">Straight down</option>
+            </select>
+          </label>
+          <label><span data-i18n="atlas-settlement-scale">Terrain height</span>
+            <select id="settlement-scale" disabled>
+              <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option>
+            </select>
+          </label>
+        </div>
+        <div id="settlement-map" aria-describedby="settlement-note" hidden></div>
+        <p id="settlement-status" class="gnw-note" role="status" hidden></p>
+        <p id="settlement-note" class="gnw-note"><span data-i18n="atlas-settlement-note">Buildings use Overture Maps footprints, including outlines detected in aerial imagery. Some heights are estimated. Zoom in to see buildings where coverage is available.</span>
+          <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
+        </p>
+      </section>
       <p id="watershed-status" class="gnw-note" role="status" data-i18n="atlas-watershed-loading">Loading watershed and elevation data…</p>
       <p id="watershed-level-status" class="gnw-note" role="status" hidden></p>
       <details id="watershed-export" class="watershed-sources" hidden>
@@ -310,6 +346,7 @@
         <p>Linke et al. (2019) · <a href="https://doi.org/10.1038/s41597-019-0300-6">BasinATLAS methods</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
         <p>produced using Copernicus WorldDEM™-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.</p>
         <p>The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM™-90. <a href="https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf#page=19">Copernicus GLO-90 licence</a></p>
+        <p><strong data-i18n="atlas-settlements">3D buildings</strong> · <a href="https://docs.overturemaps.org/attribution/#buildings">Overture Maps buildings and source credits</a> · <a href="https://openfreemap.org/quick_start/">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://mapterhorn.com/attribution/">Mapterhorn</a> · <a href="https://cloudless.eox.at/documentation/faq">EOxCloudless 2016</a></p>
       </details>
     </section>
 
