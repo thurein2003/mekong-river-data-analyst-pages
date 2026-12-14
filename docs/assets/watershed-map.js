@@ -149,13 +149,9 @@ export async function startWatershedMap() {
   const lookupStatus = byId('watershed-lookup-status');
   const exportMenu = byId('watershed-export'), exportStatus = byId('watershed-export-status');
   const exportButtons = [...exportMenu.querySelectorAll('[data-watershed-export]')];
-  const terrainPanel = byId('watershed-terrain-panel'), terrainFrame = byId('watershed-terrain-frame');
-  const terrainStatus = byId('watershed-terrain-status'), terrainNote = byId('watershed-terrain-note');
-  const terrainScale = byId('watershed-terrain-scale'), terrainReset = byId('watershed-terrain-reset');
-  const view2D = byId('watershed-show-map'), view3D = byId('watershed-show-terrain');
-  const viewBuildings = byId('watershed-show-settlements');
+  const view2D = byId('watershed-show-map'), viewBuildings = byId('watershed-show-settlements');
   const settlementsPanel = byId('watershed-settlements-panel');
-  const views = {map: view2D, terrain: view3D, buildings: viewBuildings};
+  const views = {map: view2D, buildings: viewBuildings};
   const outline = L.geoJSON(basins.outline, {interactive: false, pane: 'watershed-outline',
     style: {color: '#163e56', weight: 2, fill: false}});
   const bounds = outline.getBounds();
@@ -191,103 +187,45 @@ export async function startWatershedMap() {
   let selected, point, elevation, elevationFailed = false, ready = false, representative = false;
   let upstreamUnits = [], highlighted = [];
   let exporting = false;
-  let terrain, terrainScope, viewRevision = 0;
   let buildings, buildingsRequest;
 
-  function labelTerrain() {
-    if (!terrainScope) return;
-    const suffix = terrainScope.id ? ' ' + terrainScope.id : '';
-    byId('watershed-terrain-scope').textContent = t(terrainScope.label) + suffix;
-    if (terrain) {
-      const spacing = new Intl.NumberFormat(locale()).format(terrain.spacingKm);
-      byId('watershed-terrain-grid').textContent = t('atlas-terrain-grid') + ' · ' + spacing + ' km.';
-    }
-  }
-
   async function showView(mode) {
-    const revision = ++viewRevision;
-    const isCurrent = () => revision === viewRevision;
-    byId('watershed-map-panel').hidden = mode !== 'map';
+    const showBuildings = mode === 'buildings';
+    byId('watershed-map-panel').hidden = showBuildings;
     byId('watershed-view').dataset.display = mode;
-    terrainPanel.hidden = mode !== 'terrain';
-    settlementsPanel.hidden = mode !== 'buildings';
+    settlementsPanel.hidden = !showBuildings;
     for (const [view, button] of Object.entries(views)) {
       button.setAttribute('aria-pressed', String(mode === view));
     }
-    terrain?.dispose();
-    terrain = undefined;
-    terrainFrame.replaceChildren();
+    const url = new URL(location.href);
+    if (showBuildings) url.searchParams.set('terrain', 'buildings');
+    else url.searchParams.delete('terrain');
+    history.replaceState(history.state, '', url);
+
     buildingsRequest?.abort();
     buildings?.dispose();
     buildings = undefined;
-    if (mode === 'buildings') {
-      const status = byId('settlement-status');
-      statusText(status, 'atlas-settlement-loading');
-      buildingsRequest = new AbortController();
-      const {signal} = buildingsRequest;
-      try {
-        const {showSettlements} = await import('./watershed-settlements.js');
-        if (isCurrent()) {
-          const extent = bounds.pad(.12);
-          const result = await showSettlements({
-            point: point && [point.lng, point.lat],
-            bounds: [[extent.getWest(), extent.getSouth()], [extent.getEast(), extent.getNorth()]],
-            signal,
-          });
-          if (isCurrent()) buildings = result;
-          else result?.dispose();
-        }
-      } catch (error) {
-        if (!isCurrent()) return;
-        console.error(error);
-        statusText(status, 'atlas-settlement-error');
-      }
-    }
-    if (mode !== 'terrain') return;
+    if (!showBuildings) return;
 
-    const areas = selected ? [selected, ...highlighted] : [];
-    const terrainBounds = areas.length ? L.latLngBounds(areas.flatMap(area =>
-      [area.getBounds().getSouthWest(), area.getBounds().getNorthEast()])) : bounds;
-    const label = highlighted.length ? 'atlas-terrain-upstream' : selected ? 'atlas-terrain-subbasin' : 'atlas-terrain-full';
-    terrainScope = {label, id: selected?.feature.id};
-    labelTerrain();
-    terrainScale.disabled = true;
-    terrainReset.disabled = true;
-    terrainNote.hidden = true;
-    statusText(terrainStatus, 'atlas-terrain-loading');
-
+    const status = byId('settlement-status');
+    statusText(status, 'atlas-settlement-loading');
+    buildingsRequest = new AbortController();
+    const {signal} = buildingsRequest;
     try {
-      const [grid, {renderTerrain}] = await Promise.all([elevationPending, import('./watershed-terrain.js')]);
-      if (!isCurrent()) return;
-      const scene = element('div', null, 'watershed-terrain-scene');
-      scene.tabIndex = 0;
-      scene.setAttribute('aria-label', t('atlas-watershed-3d'));
-      scene.setAttribute('aria-describedby', 'watershed-terrain-note');
-      terrainFrame.replaceChildren(scene);
-      const result = await renderTerrain(scene, {elevation: grid, bounds: terrainBounds,
-        geometries: areas.map(area => area.feature.geometry), rivers: mainstem, palette}, isCurrent);
-      if (!isCurrent()) {
-        result?.dispose();
-        return;
-      }
-      if (!result) {
-        terrainFrame.replaceChildren();
-        statusText(terrainStatus, 'atlas-terrain-empty');
-        return;
-      }
-      terrain = result;
-      terrainScale.value = String(terrain.exaggeration);
-      terrainScale.disabled = false;
-      terrainReset.disabled = false;
-      terrainStatus.hidden = true;
-      terrainNote.hidden = false;
-      byId('watershed-terrain-river').hidden = !terrain.riverVisible;
-      labelTerrain();
+      const {showSettlements} = await import('./watershed-settlements.js');
+      if (signal.aborted) return;
+      const extent = bounds.pad(.12);
+      const result = await showSettlements({
+        point: point && [point.lng, point.lat],
+        bounds: [[extent.getWest(), extent.getSouth()], [extent.getEast(), extent.getNorth()]],
+        signal,
+      });
+      if (signal.aborted) result?.dispose();
+      else buildings = result;
     } catch (error) {
-      if (!isCurrent()) return;
+      if (signal.aborted) return;
       console.error(error);
-      terrainFrame.replaceChildren();
-      statusText(terrainStatus, 'atlas-terrain-error');
+      statusText(status, 'atlas-settlement-error');
     }
   }
 
@@ -489,8 +427,6 @@ export async function startWatershedMap() {
     });
     button.disabled = false;
   }
-  terrainScale.addEventListener('change', () => terrain?.setScale(Number(terrainScale.value)));
-  terrainReset.addEventListener('click', () => terrain?.reset());
   for (const button of exportButtons) {
     button.addEventListener('click', () => exportShapefile(button.dataset.watershedExport));
   }
@@ -536,12 +472,7 @@ export async function startWatershedMap() {
   byId('watershed-view').addEventListener('click', event => {
     if (event.target.closest('a[href="#watershed-sources"]')) byId('watershed-sources').open = true;
   });
-  document.addEventListener('mekong-language', () => {
-    renderInspection();
-    labelTerrain();
-    terrain?.setLanguage();
-    terrainFrame.firstElementChild?.setAttribute('aria-label', t('atlas-watershed-3d'));
-  });
+  document.addEventListener('mekong-language', renderInspection);
   new ResizeObserver(resize).observe(node);
   resize();
   if (new URLSearchParams(location.search).get('level') === '8') {
@@ -556,8 +487,7 @@ export async function startWatershedMap() {
     return tick;
   }));
   const initialView = new URLSearchParams(location.search).get('terrain');
-  if (initialView === '3d') showView('terrain');
-  if (initialView === 'buildings') showView('buildings');
+  if (['buildings', '3d'].includes(initialView)) showView('buildings');
   try {
     elevation = await elevationPending;
     status.hidden = true;

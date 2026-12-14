@@ -207,12 +207,6 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 .watershed-view-bar { border-bottom: 1px solid var(--line); background: var(--pale); }
 .watershed-view-bar .button { min-height: 33px; padding: .3rem .65rem; font-size: .82rem; }
 .watershed-view-bar .button[aria-pressed="true"] { color: var(--dark-red); background: var(--pink); border-color: #c67171; }
-.watershed-terrain-controls p { flex: 1 1 14rem; margin: 0; color: var(--ink); font-weight: 650; }
-.watershed-terrain-frame { background: var(--pale); }
-.watershed-terrain-frame:empty { display: none; }
-.watershed-terrain-scene { width: 100%; height: clamp(395px, 66dvh, 690px); }
-#watershed-terrain-note a { margin-inline-start: .4rem; }
-.watershed-terrain-river { display: inline-flex; align-items: center; gap: .32rem; margin-inline-start: .4rem; }
 .watershed-view:not([data-display="map"]) .watershed-actions { display: none; }
 #settlement-map { width: 100%; height: clamp(395px, 66dvh, 690px); background: #edf1ef; }
 #settlement-map .maplibregl-ctrl-attrib { max-width: 100%; }
