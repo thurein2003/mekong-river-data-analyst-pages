@@ -1,5 +1,9 @@
 # Mekong River Water Quality and Fish Health
 
+## Guided video walkthrough
+
+1 min 37 sec · English narration and on-screen subtitles
+
 [Open the public GitHub Pages dashboard](https://thurein2003.github.io/mekong-river-data-analyst-pages/)
 
 **Public Research Release 2** is documented in the [website release notes](RELEASE_2.md), including coverage, validation and staff publishing instructions.
