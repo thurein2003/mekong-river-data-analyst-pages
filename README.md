@@ -2,6 +2,8 @@
 
 ## Guided video walkthrough
 
+https://github.com/user-attachments/assets/ca70ce57-3bf2-48c4-8fb9-9848a1adff74
+
 1 min 37 sec · English narration and on-screen subtitles
 
 [Open the public GitHub Pages dashboard](https://thurein2003.github.io/mekong-river-data-analyst-pages/)
