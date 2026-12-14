@@ -1,4 +1,6 @@
-import {byId} from './common.js';
+import {mapLink, readSettlementRecord, settlementLocation} from './atlas-data.js';
+import {locationName} from './atlas-visual.js';
+import {byId, countryLabel, element, link} from './common.js';
 import {t} from './language.js';
 
 const vendor = new URL('./vendor/maplibre-5.24.0/', import.meta.url);
@@ -88,16 +90,52 @@ function configureStyle(style, showSatellite, scale) {
   return style;
 }
 
-export async function showSettlements({point, bounds, signal}) {
+function readCamera(query, [[west, south], [east, north]]) {
+  const parts = query.get('camera')?.split(',');
+  if (parts?.length !== 5 || parts.some(part => !part.trim())) return;
+  const [lng, lat, zoom, pitch, bearing] = parts.map(Number);
+  if (lng >= west && lng <= east && lat >= south && lat <= north
+    && zoom >= 5 && zoom <= 19 && pitch >= 0 && pitch <= 75 && Math.abs(bearing) <= 180) {
+    return {center: [lng, lat], zoom, pitch, bearing};
+  }
+}
+
+function renderRecord(panel, row, feature) {
+  panel.hidden = !feature;
+  if (!row) {
+    panel.textContent = feature ? t('atlas-settlement-record-unavailable') : '';
+    return;
+  }
+  const date = row.date || [...new Set([row.startDate, row.endDate].filter(Boolean))].join(' – ');
+  const title = element('strong', locationName(row));
+  const details = element('p', [countryLabel(row.country || ''), row.river, date || t('Date unavailable'), t(row.evidence)].filter(Boolean).join(' · '));
+  const result = row.summary ? element('p', row.summary) : null;
+  const precision = element('p', row.coordinateScope);
+  const sources = element('p');
+  const atlas = element('a', t('atlas-settlement-atlas-record'));
+  atlas.href = mapLink(row.id);
+  sources.append(link(row.sourceUrl, t('Original source')), ...(row.sourceLocator ? [' · ', row.sourceLocator] : []), ' · ', atlas);
+  if (row.locationSourceUrl !== row.sourceUrl) sources.append(' · ', link(row.locationSourceUrl, t('Location reference')));
+  panel.replaceChildren(title, details, ...(result ? [result] : []), precision, sources);
+}
+
+export async function showSettlements({point, bounds, signal, query}) {
   const node = byId('settlement-map'), place = byId('settlement-place');
   const basemap = byId('settlement-basemap'), camera = byId('settlement-camera'), scale = byId('settlement-scale');
   const status = byId('settlement-status');
-  const controls = [place, basemap, camera, scale];
-  const query = new URLSearchParams(location.search);
+  const panel = byId('settlement-record'), share = byId('settlement-share');
+  const shareStatus = byId('settlement-share-status'), shareURL = byId('settlement-share-url');
+  const controls = [place, basemap, camera, scale, share];
+  panel.hidden = shareStatus.hidden = shareURL.hidden = true;
+  const feature = query.get('feature');
+  const recordPending = feature ? readSettlementRecord(feature).catch(error => console.error(error)) : undefined;
+  const view = readCamera(query, bounds);
   const selectedPlace = query.get('place');
-  place.querySelector('[value="selection"]').hidden = !point;
-  place.value = point ? 'selection' : Object.hasOwn(places, selectedPlace) ? selectedPlace : 'nong-khai';
-  const center = () => place.value === 'selection' ? point : places[place.value];
+  if (view) {
+    camera.value = view.pitch < 1 ? 'overhead' : 'tilted';
+    basemap.value = query.get('base') === 'streets' ? 'streets' : 'satellite';
+    scale.value = ['1', '2', '3'].includes(query.get('relief')) ? query.get('relief') : '1';
+  }
   const angle = () => camera.value === 'overhead' ? {pitch: 0, bearing: 0} : {pitch: 60, bearing: -16};
   const satelliteVisible = () => basemap.value === 'satellite';
   function showStatus(key) {
@@ -105,20 +143,30 @@ export async function showSettlements({point, bounds, signal}) {
     status.textContent = t(key);
     status.hidden = false;
   }
-  const [lib, baseStyle] = await Promise.all([
+  const [lib, baseStyle, record] = await Promise.all([
     loadLibrary(),
     fetch(styleURL, {signal: AbortSignal.any([signal, AbortSignal.timeout(20000)])}).then(response => {
       if (!response.ok) throw new Error('OpenFreeMap style request failed');
       return response.json();
     }),
+    recordPending,
   ]);
   if (signal.aborted) return;
+  const selectedOption = place.querySelector('[value="selection"]');
+  const recordPoint = record && [record.lon, record.lat];
+  const recordLocation = settlementLocation(record);
+  const focusPoint = recordPoint || point;
+  selectedOption.hidden = !focusPoint;
+  place.value = focusPoint ? 'selection' : Object.hasOwn(places, selectedPlace) ? selectedPlace : 'nong-khai';
+  const center = () => place.value === 'selection' ? focusPoint : places[place.value];
+  const zoom = () => place.value === 'selection' && recordLocation === 'area' ? 14 : 15.6;
   const style = configureStyle(baseStyle, satelliteVisible(), Number(scale.value));
   node.hidden = false;
   let map;
   try {
     map = new lib.Map({
-      container: node, style, center: center(), zoom: 15.6, ...angle(), maxBounds: bounds,
+      container: node, style, center: center(), zoom: zoom(),
+      ...angle(), ...view, maxBounds: bounds,
       minZoom: 5, maxZoom: 19, maxPitch: 75, scrollZoom: false, fadeDuration: 0,
       attributionControl: false,
     });
@@ -130,8 +178,18 @@ export async function showSettlements({point, bounds, signal}) {
   map.addControl(new lib.NavigationControl({visualizePitch: true}), 'top-right');
   map.addControl(new lib.ScaleControl(), 'top-left');
   map.addControl(new lib.AttributionControl({compact: false}), 'bottom-right');
+  let marker;
+  if (recordLocation === 'point') {
+    marker = new lib.Marker({color: '#17617a'})
+      .setLngLat(recordPoint).addTo(map);
+    marker.getElement().title = locationName(record);
+  }
   const canvas = map.getCanvas();
-  const localize = () => canvas.setAttribute('aria-label', t('atlas-settlements'));
+  const localize = () => {
+    canvas.setAttribute('aria-label', t('atlas-settlements'));
+    selectedOption.textContent = record ? locationName(record) : t('atlas-settlement-selection');
+    renderRecord(panel, record, feature);
+  };
   localize();
   document.addEventListener('mekong-language', localize, {signal});
   map.on('error', () => showStatus('atlas-settlement-tiles-error'));
@@ -144,16 +202,44 @@ export async function showSettlements({point, bounds, signal}) {
   function move(options) {
     map.easeTo({...options, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 550});
   }
-  place.addEventListener('change', () => move({center: center(), zoom: 15.6, ...angle()}), {signal});
+  place.addEventListener('change', () => move({center: center(), zoom: zoom(), ...angle()}), {signal});
   basemap.addEventListener('change', () => {
     map.setLayoutProperty(satellite, 'visibility', satelliteVisible() ? 'visible' : 'none');
     if (status.dataset.i18n === 'atlas-settlement-tiles-error') status.hidden = true;
   }, {signal});
   camera.addEventListener('change', () => move(angle()), {signal});
+  map.on('pitchend', () => { camera.value = map.getPitch() < 1 ? 'overhead' : 'tilted'; });
   scale.addEventListener('change', () => map.setTerrain({source: elevation, exaggeration: Number(scale.value)}), {signal});
+  share.addEventListener('click', async () => {
+    const url = new URL('map.html', location.href);
+    const {lng, lat} = map.getCenter();
+    const focus = [lng.toFixed(6), lat.toFixed(6), map.getZoom().toFixed(2), map.getPitch().toFixed(1), map.getBearing().toFixed(1)];
+    url.search = new URLSearchParams({
+      view: 'watershed', terrain: 'buildings', camera: focus.join(','), base: basemap.value, relief: scale.value,
+    });
+    if (record) url.searchParams.set('feature', record.id);
+    if (place.value !== 'selection') url.searchParams.set('place', place.value);
+    let key = 'atlas-forest-share-copied';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      if (signal.aborted) return;
+      shareURL.hidden = true;
+    } catch {
+      if (signal.aborted) return;
+      key = 'atlas-forest-share-manual';
+      shareURL.value = url.href;
+      shareURL.hidden = false;
+      shareURL.focus();
+      shareURL.select();
+    }
+    shareStatus.dataset.i18n = key;
+    shareStatus.textContent = t(key);
+    shareStatus.hidden = false;
+  }, {signal});
 
   return {
     dispose() {
+      marker?.remove();
       map.remove();
       node.hidden = true;
       for (const control of controls) control.disabled = true;

@@ -211,6 +211,17 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
 #settlement-map { width: 100%; height: clamp(395px, 66dvh, 690px); background: #edf1ef; }
 #settlement-map .maplibregl-ctrl-attrib { max-width: 100%; }
 #settlement-note a { margin-inline-start: .4rem; }
+.settlement-share { border-top: 1px solid var(--line); background: var(--pale); }
+.settlement-share input { flex: 1 1 14rem; max-width: 100%; min-width: 0; padding: .4rem; border: 1px solid var(--line); border-radius: 5px; font: inherit; }
+#settlement-record { padding-block: .65rem; background: var(--pale); }
+#settlement-record strong { color: var(--ink); font-size: .94rem; }
+#settlement-record p { margin: .25rem 0 0; overflow-wrap: anywhere; }
+#elevation-profile { border-top: 1px solid var(--line); }
+#elevation-profile h3 { margin: 0 auto 0 0; font-size: 1rem; }
+#elevation-profile-data p { margin: 0 0 .45rem; }
+#elevation-profile-data a { margin-inline-start: .45rem; }
+#elevation-profile-start[aria-pressed="true"] { background: var(--pink); color: var(--dark-red); }
+#watershed-map.profile-drawing, #watershed-map.profile-drawing .leaflet-interactive { cursor: crosshair; }
 @media (max-width: 560px) {
   #watershed-settlements-panel .watershed-controls {
     display: grid;
@@ -218,6 +229,7 @@ button.atlas-legend-entry[aria-pressed="false"] .atlas-icon { color: var(--icon-
   }
   #watershed-settlements-panel .watershed-controls label { display: grid; }
   #watershed-settlements-panel select { width: 100%; }
+  #watershed-settlements-panel .settlement-share input { grid-column: 1 / -1; width: 100%; }
 }
 .watershed-search { border-top: 1px solid var(--line); background: var(--pale); }
 #watershed-query { width: 8.5rem; max-width: 100%; padding: .4rem .55rem; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 5px; font: inherit; }

@@ -20,7 +20,7 @@
     <header class="atlas-header">
       <h1 data-i18n="atlas-page-title">Mekong Environmental and Biodiversity Atlas</h1>
       <p data-i18n="atlas-page-intro">Search the basin and explore monitoring sites, fish records, and human activities.</p>
-      <div class="atlas-meta"><p class="release-label" id="atlas-release" aria-live="polite"></p><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
+      <div class="atlas-meta"><p class="release-label" id="atlas-release" aria-live="polite"></p><span><span data-i18n="atlas-map-release">Website</span> v2.0.0</span><a href="atlas-coverage.html" data-i18n="atlas-coverage">Coverage and methods</a></div>
       <div class="map-views" role="group" aria-label="Map views">
         <button type="button" data-map-view="atlas" aria-controls="environmental-map" aria-pressed="true" data-i18n="atlas-view-project">Project atlas</button>
         <button type="button" data-map-view="nature" aria-controls="global-nature-watch" aria-pressed="false" data-i18n="atlas-view-gnw">Global Nature Watch</button>
@@ -116,6 +116,7 @@
           <div id="map-detail" class="map-detail" hidden>
             <div class="map-detail-top"><h3 id="map-detail-title" tabindex="-1"></h3><button id="map-detail-close" class="button" type="button">Close</button></div>
             <p class="map-view-analytics" hidden><a id="map-view-analytics" href="water-quality.html#water-analytics" data-i18n="wq-view-analytics">View related measurements</a></p>
+            <p class="map-view-analytics" hidden><a id="map-view-buildings" href="map.html?view=watershed&amp;terrain=buildings" data-i18n="atlas-settlement-view">View in 3D</a></p>
             <div id="map-detail-content"></div>
           </div>
           <div id="map-results" class="map-results"></div>
@@ -232,6 +233,7 @@
         <label><input id="watershed-show-tributaries" type="checkbox" aria-controls="watershed-map"><span data-i18n="atlas-watershed-tributaries">Major tributaries</span></label>
         <button class="button" type="button" id="watershed-center" data-i18n="atlas-watershed-center">Inspect map center</button>
         <button class="button" type="button" id="watershed-fit" data-i18n="Basin view">Basin view</button>
+        <button class="button" type="button" id="elevation-profile-start" aria-controls="elevation-profile" aria-pressed="false" data-i18n="atlas-profile-title" disabled>Elevation profile</button>
       </div>
       <form id="watershed-find" class="gnw-controls watershed-controls watershed-search" role="search">
         <label><span data-i18n="atlas-watershed-find">Sub-basin ID</span>
@@ -248,6 +250,22 @@
           <div id="watershed-ticks" class="watershed-ticks"></div>
         </div>
       </div>
+      <section id="elevation-profile" aria-labelledby="elevation-profile-title" hidden>
+        <div class="gnw-controls watershed-controls">
+          <h3 id="elevation-profile-title" data-i18n="atlas-profile-title">Elevation profile</h3>
+          <button class="button" type="button" id="elevation-profile-center" data-i18n="atlas-profile-center">Use map center</button>
+          <button class="button" type="button" id="elevation-profile-clear" data-i18n="atlas-profile-clear">Clear profile</button>
+        </div>
+        <p class="gnw-note" id="elevation-profile-status" role="status"></p>
+        <div id="elevation-profile-plot" role="group" aria-labelledby="elevation-profile-title" hidden></div>
+        <p class="gnw-note" id="elevation-profile-empty" role="status" hidden></p>
+        <div id="elevation-profile-data" class="gnw-note" hidden>
+          <p id="elevation-profile-coverage"></p>
+          <p data-i18n="atlas-profile-method">Surface elevation in metres above EGM2008 from the 1 km Web Mercator DEM. Gaps show cells without data.</p>
+          <button class="button" type="button" id="elevation-profile-csv" data-i18n="atlas-profile-csv">Download profile CSV</button>
+          <a href="#watershed-sources" data-i18n="resources-library">References and data sources</a>
+        </div>
+      </section>
       </div>
       <section id="watershed-settlements-panel" aria-labelledby="watershed-show-settlements" hidden>
         <div class="gnw-controls watershed-controls">
@@ -278,6 +296,12 @@
             </select>
           </label>
         </div>
+        <div class="gnw-controls watershed-controls settlement-share">
+          <button class="button" type="button" id="settlement-share" data-i18n="atlas-forest-share" disabled>Copy view link</button>
+          <span id="settlement-share-status" role="status" hidden></span>
+          <input type="url" id="settlement-share-url" aria-labelledby="settlement-share-status" readonly hidden>
+        </div>
+        <aside id="settlement-record" class="gnw-note" aria-label="Source record" hidden></aside>
         <div id="settlement-map" aria-describedby="settlement-note" hidden></div>
         <p id="settlement-status" class="gnw-note" role="status" hidden></p>
         <p id="settlement-note" class="gnw-note"><span data-i18n="atlas-settlement-note">Buildings use Overture Maps footprints, including outlines detected in aerial imagery. Some heights are estimated. Zoom in to see buildings where coverage is available.</span>
@@ -304,6 +328,7 @@
           <button id="watershed-zoom" class="button" type="button" data-i18n="atlas-watershed-zoom" hidden>Zoom to sub-basin</button>
           <button id="watershed-downstream" class="button" type="button" data-i18n="atlas-watershed-downstream" hidden>View downstream sub-basin</button>
           <button id="watershed-upstream" class="button" type="button" aria-controls="watershed-map" aria-pressed="false" data-i18n="atlas-watershed-trace" hidden>Highlight upstream units</button>
+          <button id="watershed-buildings-point" class="button" type="button" data-i18n="atlas-settlement-view" hidden>View in 3D</button>
         </div>
         <p id="watershed-trace-note" class="watershed-trace-note" hidden><span class="watershed-trace-key" aria-hidden="true"></span><span data-i18n="atlas-watershed-trace-note">Shaded units drain to the outlet of the selected sub-basin. The red outline marks the selected unit.</span></p>
         <details id="watershed-profile" class="watershed-profile" hidden>

@@ -1,5 +1,6 @@
 import {byId, downloadBlob, element, fetchFile, link} from './common.js';
 import {locale, t} from './language.js';
+import {elevationProfile} from './watershed-elevation-profile.js';
 
 const palette = [
   [0, [30, 87, 104]], [300, [44, 121, 105]], [800, [95, 145, 108]],
@@ -144,6 +145,7 @@ export async function startWatershedMap() {
   const node = byId('watershed-map'), status = byId('watershed-status');
   const demToggle = byId('watershed-show-dem'), basinToggle = byId('watershed-show-subbasins');
   const zoom = byId('watershed-zoom'), downstream = byId('watershed-downstream');
+  const pointBuildings = byId('watershed-buildings-point');
   const level = byId('watershed-level'), levelStatus = byId('watershed-level-status');
   const upstream = byId('watershed-upstream'), traceNote = byId('watershed-trace-note');
   const lookupStatus = byId('watershed-lookup-status');
@@ -176,7 +178,8 @@ export async function startWatershedMap() {
   L.geoJSON(mainstem, {pane: 'watershed-river', interactive: false, style: {weight: 3.5, color: '#f7fafc'}}).addTo(map);
   L.geoJSON(mainstem, {pane: 'watershed-river', interactive: false, style: {weight: 1.8, color: '#075c83'}}).addTo(map);
 
-  const overview = basinLayer(basins, inspect);
+  const profile = elevationProfile(map, () => elevation);
+  const overview = basinLayer(basins, selectPoint);
   let active = overview, detailed, levelRequest = 0;
   overview.layer.addTo(map);
   map.attributionControl.addAttribution(`<a href="${subbasinSource}">BasinATLAS</a> · <a href="${riverSource}">Natural Earth river line</a>`);
@@ -189,7 +192,7 @@ export async function startWatershedMap() {
   let exporting = false;
   let buildings, buildingsRequest;
 
-  async function showView(mode) {
+  async function showView(mode, restore = false) {
     const showBuildings = mode === 'buildings';
     byId('watershed-map-panel').hidden = showBuildings;
     byId('watershed-view').dataset.display = mode;
@@ -198,14 +201,18 @@ export async function startWatershedMap() {
       button.setAttribute('aria-pressed', String(mode === view));
     }
     const url = new URL(location.href);
+    const query = new URLSearchParams(restore ? url.search : '');
     if (showBuildings) url.searchParams.set('terrain', 'buildings');
-    else url.searchParams.delete('terrain');
+    else for (const key of ['terrain', 'camera', 'base', 'relief', 'place']) url.searchParams.delete(key);
     history.replaceState(history.state, '', url);
 
     buildingsRequest?.abort();
     buildings?.dispose();
     buildings = undefined;
-    if (!showBuildings) return;
+    if (!showBuildings) {
+      profile.refresh();
+      return;
+    }
 
     const status = byId('settlement-status');
     statusText(status, 'atlas-settlement-loading');
@@ -218,7 +225,7 @@ export async function startWatershedMap() {
       const result = await showSettlements({
         point: point && [point.lng, point.lat],
         bounds: [[extent.getWest(), extent.getSouth()], [extent.getEast(), extent.getNorth()]],
-        signal,
+        signal, query,
       });
       if (signal.aborted) result?.dispose();
       else buildings = result;
@@ -312,6 +319,7 @@ export async function startWatershedMap() {
       fields.append(element('dt', t('atlas-watershed-source')), source);
     }
     zoom.hidden = !selected;
+    pointBuildings.hidden = !selected;
     downstream.hidden = !record || !active.areas.has(nextBasin(record));
     upstream.hidden = upstreamUnits.length === 0;
     renderProfile(record, value => formatter.format(value));
@@ -339,6 +347,10 @@ export async function startWatershedMap() {
     syncExportControls();
   }
 
+  function selectPoint(latLng, area) {
+    if (!profile.pick(latLng)) inspect(latLng, area);
+  }
+
   function openArea(area) {
     const [lon, lat] = area.feature.properties.map_label_point;
     map.fitBounds(area.getBounds(), {padding: [22, 22], animate: false});
@@ -354,7 +366,7 @@ export async function startWatershedMap() {
     if (requested === 8) {
       statusText(levelStatus, 'atlas-watershed-detail-loading');
       detailed ??= fetchFile('data/mekong-watersheds-level8.geojson').then(response => response.json())
-        .then(data => basinLayer(data, inspect)).catch(error => { detailed = undefined; throw error; });
+        .then(data => basinLayer(data, selectPoint)).catch(error => { detailed = undefined; throw error; });
       try {
         dataset = await detailed;
       } catch (error) {
@@ -420,7 +432,7 @@ export async function startWatershedMap() {
     if (elevationFailed) statusText(status, 'atlas-watershed-dem-error');
   }
 
-  map.on('click', event => inspect(event.latlng));
+  map.on('click', event => selectPoint(event.latlng));
   for (const [view, button] of Object.entries(views)) {
     button.addEventListener('click', () => {
       if (button.getAttribute('aria-pressed') === 'false') showView(view);
@@ -434,6 +446,10 @@ export async function startWatershedMap() {
   exportMenu.hidden = false;
   byId('watershed-center').addEventListener('click', () => inspect(map.getCenter()));
   byId('watershed-fit').addEventListener('click', fitBasin);
+  pointBuildings.addEventListener('click', () => {
+    showView('buildings');
+    viewBuildings.focus();
+  });
   zoom.addEventListener('click', () => map.fitBounds(selected.getBounds(), {padding: [22, 22], animate: false}));
   downstream.addEventListener('click', () => openArea(active.areas.get(nextBasin(selected.feature.properties))));
   upstream.addEventListener('click', toggleUpstream);
@@ -487,9 +503,10 @@ export async function startWatershedMap() {
     return tick;
   }));
   const initialView = new URLSearchParams(location.search).get('terrain');
-  if (['buildings', '3d'].includes(initialView)) showView('buildings');
+  if (['buildings', '3d'].includes(initialView)) showView('buildings', true);
   try {
     elevation = await elevationPending;
+    byId('elevation-profile-start').disabled = false;
     status.hidden = true;
     syncElevation();
     renderInspection();

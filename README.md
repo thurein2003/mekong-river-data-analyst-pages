@@ -4,6 +4,14 @@
 
 The dashboard displays public measurements and fish-observation records for the Mekong–Lancang basin. The downloadable public edition is **v1.2.0**. It includes 12,435 environmental records, 14 fish-event index entries, and 100 mentions from 65 distinct articles. Myanmar has no public station chemistry in this edition. Its indexed fish-event report remains unresolved.
 
+## Website v2.0.0
+
+- Open **View in 3D** from an atlas monitoring station with published coordinates or from a selected watershed point. The station view retains the published measurement summary, sampling date or date range, evidence status, source locator, and coordinate reference. Documented fish observations with only a reported area open an area view. Their reference locations carry no observation pin.
+- In **Watershed & elevation → Elevation profile**, choose A and B on the map. To place either endpoint with the keyboard, pan the map and choose **Use map center**. The chart and CSV report the cell value over each interval where the projected line intersects the 1 km DEM grid. The distance axis sums ground distances between interval endpoints. Empty intervals and blank CSV elevations indicate NoData. Elevations describe the surface above EGM2008.
+- In **3D buildings**, **Copy view link** saves the map center, zoom, tilt, bearing, basemap, height scale, and any linked atlas record. If clipboard access is blocked, copy the displayed URL.
+
+The website version tracks the public interface. The [dataset editions and methods](ATLAS_RELEASE.md) document the underlying records.
+
 ## Preview locally
 
 Run `python3 -m http.server 8000 --directory docs`, then open `http://127.0.0.1:8000/`. The dashboard runs in the browser and ships with a pinned Plotly bundle. The separate research project retains the staff Streamlit application and complete research collection.

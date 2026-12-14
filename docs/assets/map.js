@@ -7,7 +7,7 @@ import {byId, countries, count, element, fetchFile, link, options, parseCSV, rel
 import {t} from './language.js';
 import {
   featureRecord, normalizePlace as normalize, positioned, readAtlas, riverKey,
-  speciesLocalityID, speciesRegionID, waterLink,
+  settlementLink, settlementLocation, speciesLocalityID, speciesRegionID, waterLink,
 } from './atlas-data.js';
 
 const geographical = {place: 'atlas-places', country: 'Countries', province: 'Provinces and states', basin: 'Mekong basin boundary', river: 'Mekong and tributaries', direction: 'Upstream and downstream'};
@@ -171,7 +171,11 @@ async function start() {
     const view = ['dam', 'reservoir'].includes(row.kind) ? 'hydrology' : row.kind === 'incident' ? 'events' : '';
     analytics.parentElement.hidden = row.kind !== 'station' && !view && !routes[row.id]?.some(route => lookup.get(route.id)?.kind === 'station');
     analytics.href = waterLink(row.id, view, '', row.matrix);
-
+    const buildings = byId('map-view-buildings'), location = settlementLocation(row);
+    buildings.parentElement.hidden = !location;
+    buildings.dataset.i18n = location === 'area' ? 'atlas-settlement-report-area' : 'atlas-settlement-view';
+    buildings.textContent = t(buildings.dataset.i18n);
+    if (location) buildings.href = settlementLink(row);
   }
 
   function updateSidebar() {
